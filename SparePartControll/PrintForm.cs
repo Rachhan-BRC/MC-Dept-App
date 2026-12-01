@@ -21,15 +21,17 @@ namespace MachineDeptApp.SparePartControll
     public partial class PrintForm : Form
     {
         SQLConnect con = new SQLConnect();
+        SQLConnectOBS conOBS = new SQLConnectOBS();
         string dept = "MC";
         string nextdocno = "";
         DataTable dtup = new DataTable();
-        
+
         public PrintForm(DataTable dtupdate)
         {
 
             dtup = dtupdate;
             con.Connection();
+            conOBS.Connection();
             InitializeComponent();
             this.btnAddColor.Click += BtnAddColor_Click;
             this.dgvTTL.CellClick += DgvTTL_CellClick;
@@ -137,6 +139,24 @@ namespace MachineDeptApp.SparePartControll
         { 
             btnSave.Enabled = true;
             btnSave.BringToFront();
+            if (dtup.Rows.Count > 0 && dgvTTL.Columns[e.ColumnIndex].Name == "Code")
+            {
+                var row = dgvTTL.Rows[e.RowIndex];
+                string oldCode = row.Tag?.ToString() ?? "";
+                string newCode = (row.Cells["code"].Value?.ToString() ?? "").Trim().ToUpper();
+                row.Cells["code"].Value = newCode;
+                row.Cells["code"].Style.BackColor = Color.Empty;
+                if (newCode != oldCode)
+                {
+                    string pono = row.Cells["mcdocno"].Value?.ToString() ?? "";
+                    string problem = CheckNewCode(newCode, pono);
+                    if (problem != "")
+                    {
+                        MessageBox.Show(problem, "Cannot change code", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        row.Cells["code"].Value = oldCode;
+                    }
+                }
+            }
             if (dgvTTL.Columns[e.ColumnIndex].Name == "qty")
 
             {
@@ -218,6 +238,8 @@ namespace MachineDeptApp.SparePartControll
                 {
                     foreach (DataGridViewRow row in dgvTTL.Rows)
                     {
+                        //Update mode: code can be changed, it is checked against OBS in CellEndEdit
+                        row.Cells["code"].ReadOnly = false;
                         row.Cells["eta"].ReadOnly = false;
                         row.Cells["qty"].ReadOnly = false;
                         row.Cells["unitprice"].ReadOnly = false;
@@ -231,6 +253,25 @@ namespace MachineDeptApp.SparePartControll
             Cursor = Cursors.WaitCursor;
             if (dtup.Rows.Count > 0)
             {
+                //changed code must have in OBS on this IPO, otherwise cannot save
+                foreach (DataGridViewRow row in dgvTTL.Rows)
+                {
+                    string newCode = row.Cells["code"].Value?.ToString() ?? "";
+                    string oldCode = row.Tag?.ToString() ?? newCode;
+                    if (newCode != oldCode)
+                    {
+                        string pono = row.Cells["mcdocno"].Value?.ToString() ?? "";
+                        string problem = CheckNewCode(newCode, pono);
+                        if (problem != "")
+                        {
+                            row.Cells["code"].Style.BackColor = Color.LightPink;
+                            Cursor = Cursors.Default;
+                            MessageBox.Show(problem, "Cannot save", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
+                    }
+                }
+                Cursor = Cursors.WaitCursor;
                 int error = 0;
                 try
                 {
@@ -238,15 +279,17 @@ namespace MachineDeptApp.SparePartControll
                     foreach (DataGridViewRow row in dgvTTL.Rows)
                     {
                         string code = row.Cells["code"].Value.ToString();
+                        string oldCode = row.Tag?.ToString() ?? code;
                         string mcdocno = row.Cells["mcdocno"].Value.ToString();
                         DateTime eta = Convert.ToDateTime(row.Cells["eta"].Value.ToString());
                         decimal qty = Convert.ToDecimal(row.Cells["qty"].Value.ToString());
                         decimal unitprice = Convert.ToDecimal(row.Cells["unitprice"].Value.ToString());
                         decimal amount = Convert.ToDecimal(row.Cells["amount"].Value.ToString());
-                        string queryUpdate = "UPDATE MCSparePartRequest SET ETA = @eta, Order_Qty = @orderqty, UnitPrice = @unitprice, Amount = @amount, Balance = @balance, RemainAmount = @reamount" +
-                       " WHERE Code = @code AND PO_No = @mcdocno";
+                        string queryUpdate = "UPDATE MCSparePartRequest SET Code = @code, ETA = @eta, Order_Qty = @orderqty, UnitPrice = @unitprice, Amount = @amount, Balance = @balance, RemainAmount = @reamount" +
+                       " WHERE Code = @oldcode AND PO_No = @mcdocno";
                         SqlCommand cmd = new SqlCommand(queryUpdate, con.con);
                         cmd.Parameters.AddWithValue("@code", code);
+                        cmd.Parameters.AddWithValue("@oldcode", oldCode);
                         cmd.Parameters.AddWithValue("@mcdocno", mcdocno);
                         cmd.Parameters.AddWithValue("@eta", eta);
                         cmd.Parameters.AddWithValue("@orderqty", qty);
@@ -491,6 +534,8 @@ namespace MachineDeptApp.SparePartControll
                     dgvTTL.Rows.Add();
                     dgvTTL.Rows[dgvTTL.Rows.Count - 1].Cells["status"].Value = "Printed";
                     dgvTTL.Rows[dgvTTL.Rows.Count -1].Cells["code"].Value = row["Code"].ToString();
+                    //keep the original code, it is the key used to find the row when saving
+                    dgvTTL.Rows[dgvTTL.Rows.Count - 1].Tag = row["Code"].ToString();
                     dgvTTL.Rows[dgvTTL.Rows.Count - 1].Cells["qty"].Value = row["Order_Qty"].ToString();
                     dgvTTL.Rows[dgvTTL.Rows.Count - 1].Cells["unitprice"].Value = row["UnitPrice"].ToString();
                     dgvTTL.Rows[dgvTTL.Rows.Count - 1].Cells["amount"].Value = row["Amount"].ToString();
@@ -790,6 +835,57 @@ namespace MachineDeptApp.SparePartControll
                 return;
             }
             Cursor = Cursors.Default;
+        }
+        //Returns "" when the new code can be used for this PO, otherwise the reason it cannot
+        private string CheckNewCode(string newCode, string pono)
+        {
+            if (newCode == "")
+            {
+                return "Code cannot be empty !";
+            }
+            Cursor = Cursors.WaitCursor;
+            string problem = "";
+            con.con.Close();
+            try
+            {
+                con.con.Open();
+                //must be received in OBS on this PO (same select as Receive Invoice)
+                DataTable dtOBS = new DataTable();
+                string queryselectOBS = "SELECT TOP 1 tbInvoice.ItemCode, tbInvoice.DONo, tbName.Part_Name, tbName.Part_No, tbPono.PurchaseNo " +
+                    "FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].[prgrecvresult] tbInvoice " +
+                    "INNER JOIN (SELECT Code, Part_Name, Part_No FROM MstMCSparePart) tbName ON tbInvoice.ItemCode = tbName.Code " +
+                    "INNER JOIN (SELECT ItemCode, ItemType FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].mstitem) tbType ON tbInvoice.ItemCode = tbType.ItemCode " +
+                    "INNER JOIN (SELECT PurchaseNo, PurchaseOrderCode FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].prgpurchaseorderheader) tbPono ON tbInvoice.PurchaseOrderCode = tbPono.PurchaseOrderCode " +
+                    "WHERE tbType.ItemType = 4 AND tbInvoice.ItemCode = @code AND tbPono.PurchaseNo = @pono";
+                SqlDataAdapter sdaOBS = new SqlDataAdapter(queryselectOBS, con.con);
+                sdaOBS.SelectCommand.Parameters.AddWithValue("@code", newCode);
+                sdaOBS.SelectCommand.Parameters.AddWithValue("@pono", pono);
+                sdaOBS.Fill(dtOBS);
+                if (dtOBS.Rows.Count == 0)
+                {
+                    problem = "Cannot change to code " + newCode + " because not have in IPO " + pono + " !";
+                }
+                else
+                {
+                    //must not be in this PO already, or the request would have 2 rows of the same code
+                    string queryDup = "SELECT COUNT(*) FROM MCSparePartRequest WHERE Code = @code AND PO_No = @pono AND Dept = @dept";
+                    SqlCommand cmdDup = new SqlCommand(queryDup, con.con);
+                    cmdDup.Parameters.AddWithValue("@code", newCode);
+                    cmdDup.Parameters.AddWithValue("@pono", pono);
+                    cmdDup.Parameters.AddWithValue("@dept", dept);
+                    if (Convert.ToInt32(cmdDup.ExecuteScalar()) > 0)
+                    {
+                        problem = "Code " + newCode + " already have in PO " + pono + " !";
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                problem = "Error while checking code in OBS !\n" + ex.Message;
+            }
+            con.con.Close();
+            Cursor = Cursors.Default;
+            return problem;
         }
         private string GetNextDocNo()
         {
