@@ -63,6 +63,7 @@
             this.nov = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dec = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panelHeader = new System.Windows.Forms.Panel();
+            this.btnExport = new System.Windows.Forms.Button();
             this.btnDeleteGray = new System.Windows.Forms.PictureBox();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnSearch = new System.Windows.Forms.Button();
@@ -260,6 +261,7 @@
             // panelHeader
             // 
             this.panelHeader.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.panelHeader.Controls.Add(this.btnExport);
             this.panelHeader.Controls.Add(this.btnDeleteGray);
             this.panelHeader.Controls.Add(this.btnDelete);
             this.panelHeader.Controls.Add(this.btnSearch);
@@ -273,6 +275,18 @@
             this.panelHeader.Name = "panelHeader";
             this.panelHeader.Size = new System.Drawing.Size(1013, 68);
             this.panelHeader.TabIndex = 60;
+            // 
+            // btnExport
+            // 
+            this.btnExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExport.BackColor = System.Drawing.Color.Transparent;
+            this.btnExport.BackgroundImage = global::MachineDeptApp.Properties.Resources.Export;
+            this.btnExport.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnExport.Location = new System.Drawing.Point(948, 6);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Size = new System.Drawing.Size(53, 56);
+            this.btnExport.TabIndex = 41;
+            this.btnExport.UseVisualStyleBackColor = false;
             // 
             // btnDeleteGray
             // 
@@ -312,7 +326,7 @@
             // 
             this.dtpyear.CustomFormat = "    yyyy";
             this.dtpyear.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpyear.Location = new System.Drawing.Point(292, 16);
+            this.dtpyear.Location = new System.Drawing.Point(312, 16);
             this.dtpyear.Name = "dtpyear";
             this.dtpyear.Size = new System.Drawing.Size(91, 32);
             this.dtpyear.TabIndex = 37;
@@ -443,6 +457,7 @@
         private System.Windows.Forms.Button btnSearch;
         private System.Windows.Forms.PictureBox btnDeleteGray;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnExport;
         private System.Windows.Forms.DataGridViewTextBoxColumn budgetyear;
         private System.Windows.Forms.DataGridViewTextBoxColumn budgettype;
         private System.Windows.Forms.DataGridViewTextBoxColumn jan;
