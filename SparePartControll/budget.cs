@@ -1,4 +1,5 @@
 ﻿using MachineDeptApp.Inventory.Inprocess;
+using MachineDeptApp.OtherClass;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -19,6 +20,7 @@ namespace MachineDeptApp
     public partial class budget : Form
     {
         SQLConnect con = new SQLConnect();
+        ExportAsCSVClass CSV = new ExportAsCSVClass();
         string dept = "MC";
        
         public budget()
@@ -34,7 +36,27 @@ namespace MachineDeptApp
             this.dgvBudget.CellEndEdit += DgvBudget_CellEndEdit;
             this.dtpyear.ValueChanged += Dtpyear_ValueChanged;
             this.btnDelete.Click += BtnDelete_Click;
-           
+            this.btnExport.Click += BtnExport_Click;
+        }
+
+        private void BtnExport_Click(object sender, EventArgs e)
+        {
+            if (dgvBudget.Rows.Count == 0)
+            {
+                MessageBox.Show("No data to export !", "Export", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            //finish any cell still in edit mode so the typed value is exported
+            dgvBudget.EndEdit();
+            CSV.CSVErrorT = "";
+            CSV.ExportAsCSV(this.dgvBudget, "SparePart_Budget_" + dtpyear.Value.Year, 0);
+            if (CSV.CSVErrorT.Trim() != "")
+            {
+                if (CSV.CSVErrorT.Trim() == "OK")
+                    MessageBox.Show("Export successfully !", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                else
+                    MessageBox.Show("Something went wrong !\n" + CSV.CSVErrorT, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         private void BtnDelete_Click(object sender, EventArgs e)
@@ -505,6 +527,7 @@ namespace MachineDeptApp
             DataTable dtRemain = new DataTable();
             DataTable dtReceive = new DataTable();
             DataTable dtRemark = new DataTable();
+
             Cursor = Cursors.WaitCursor;
             //Actual Order
             try
