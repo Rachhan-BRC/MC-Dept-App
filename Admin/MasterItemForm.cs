@@ -957,7 +957,10 @@ namespace MachineDeptApp.Admin
                 sda = new SqlDataAdapter("SELECT SLOTName FROM tbMasterSLOT ORDER BY SLOTName ASC", cnn.con);
                 dtMstSlot = new DataTable();
                 sda.Fill(dtMstSlot);
-                sda = new SqlDataAdapter("SELECT Applicator FROM tbMasterApplicator ORDER BY Applicator ASC", cnn.con);
+                sda = new SqlDataAdapter(@"SELECT Remarks AS Applicator FROM [MCA_DB].[dbo].mstEqpPressingApplicator WHERE IsActive = 1
+                    UNION
+                    SELECT Remarks AS Applicator FROM [MCA_DB].[dbo].mstEqpCrimpingApplicator WHERE IsActive = 1
+                    ORDER BY Remarks", cnn.con);
                 dtMstApplicator = new DataTable();
                 sda.Fill(dtMstApplicator);
             }

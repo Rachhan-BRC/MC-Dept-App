@@ -1270,29 +1270,6 @@ namespace MachineDeptApp
                     dtOpenForm.Rows.Add("SLOTMasterForm", "SLOT List");
                 }
             }
-            if (currentClkNode.Text == "Register Applicator")
-            {
-                //Check if already open >> Focus on that Form
-                int FoundOpened = 0;
-                for (int i = 0; i < dtOpenForm.Rows.Count; i++)
-                {
-                    if (treeViewMenu.SelectedNode.Text.ToString() == dtOpenForm.Rows[i][1].ToString())
-                    {
-                        tabControlOpenForm.SelectedIndex = i;
-                        FoundOpened++;
-                        break;
-                    }
-                }
-
-                if (FoundOpened == 0)
-                {
-                    RegisterApplicatorForm Raf = new RegisterApplicatorForm();
-                    Raf.MdiParent = MenuFormV2.ActiveForm;
-                    Raf.Show();
-                    tabControlOpenForm.TabPages.Add("Register Applicator");
-                    dtOpenForm.Rows.Add("RegisterApplicatorForm", "Register Applicator");
-                }
-            }
             if (currentClkNode.Text == "Master Check (MC vs Item)")
             {
                 //Check if already open >> Focus on that Form
@@ -2845,7 +2822,6 @@ namespace MachineDeptApp
             //The last one
             dtChildRoot.Rows.Add(dtRoot.Rows.Count -1 , "User Account", "UserForm");
             dtChildRoot.Rows.Add(dtRoot.Rows.Count - 1, "MC List", "MachineTypeMasterForm");
-            dtChildRoot.Rows.Add(dtRoot.Rows.Count - 1, "Register Applicator", "RegisterApplicatorForm");
             dtChildRoot.Rows.Add(dtRoot.Rows.Count - 1, "MC Type vs Item", "MasterItemForm");
             dtChildRoot.Rows.Add(dtRoot.Rows.Count - 1, "SLOT List", "SLOTMasterForm");
             dtChildRoot.Rows.Add(dtRoot.Rows.Count - 1, "Master Check (MC vs Item)", "MasterItemCheckForm");
