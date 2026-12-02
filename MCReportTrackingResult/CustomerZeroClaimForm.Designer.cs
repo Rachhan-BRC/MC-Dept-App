@@ -28,13 +28,20 @@ namespace MachineDeptApp.MCReportTrackingResult
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CustomerZeroClaimForm));
             System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
             System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
             System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
             System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CustomerZeroClaimForm));
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnExport = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnEdit = new System.Windows.Forms.Button();
             this.btnserch = new System.Windows.Forms.Button();
@@ -56,7 +63,6 @@ namespace MachineDeptApp.MCReportTrackingResult
             this.cbStartDate = new System.Windows.Forms.CheckBox();
             this.panel3 = new System.Windows.Forms.Panel();
             this.lbStatus = new System.Windows.Forms.Label();
-            this.btnDelete = new System.Windows.Forms.Button();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -68,6 +74,8 @@ namespace MachineDeptApp.MCReportTrackingResult
             // 
             // panel1
             // 
+            this.panel1.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.panel1.Controls.Add(this.btnExport);
             this.panel1.Controls.Add(this.btnDelete);
             this.panel1.Controls.Add(this.btnAdd);
             this.panel1.Controls.Add(this.btnEdit);
@@ -77,6 +85,31 @@ namespace MachineDeptApp.MCReportTrackingResult
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(890, 63);
             this.panel1.TabIndex = 0;
+            // 
+            // btnExport
+            // 
+            this.btnExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExport.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnExport.BackgroundImage = global::MachineDeptApp.Properties.Resources.Export;
+            this.btnExport.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnExport.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExport.Location = new System.Drawing.Point(832, 5);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Size = new System.Drawing.Size(55, 55);
+            this.btnExport.TabIndex = 5;
+            this.btnExport.UseVisualStyleBackColor = false;
+            // 
+            // btnDelete
+            // 
+            this.btnDelete.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnDelete.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnDelete.BackgroundImage")));
+            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnDelete.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDelete.Location = new System.Drawing.Point(195, 4);
+            this.btnDelete.Name = "btnDelete";
+            this.btnDelete.Size = new System.Drawing.Size(55, 55);
+            this.btnDelete.TabIndex = 4;
+            this.btnDelete.UseVisualStyleBackColor = false;
             // 
             // btnAdd
             // 
@@ -165,9 +198,24 @@ namespace MachineDeptApp.MCReportTrackingResult
             // 
             this.dgvCustomerZeroClaim.AllowUserToAddRows = false;
             this.dgvCustomerZeroClaim.AllowUserToDeleteRows = false;
+            this.dgvCustomerZeroClaim.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = System.Drawing.Color.Lavender;
             this.dgvCustomerZeroClaim.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            this.dgvCustomerZeroClaim.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvCustomerZeroClaim.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvCustomerZeroClaim.BackgroundColor = System.Drawing.Color.White;
+            this.dgvCustomerZeroClaim.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvCustomerZeroClaim.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.LightCyan;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.LightCyan;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCustomerZeroClaim.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
+            this.dgvCustomerZeroClaim.ColumnHeadersHeight = 40;
+            this.dgvCustomerZeroClaim.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvCustomerZeroClaim.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.SysNo,
             this.colCycle,
@@ -176,11 +224,25 @@ namespace MachineDeptApp.MCReportTrackingResult
             this.colEnd,
             this.colAchieveDay,
             this.colStatus});
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle6.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvCustomerZeroClaim.DefaultCellStyle = dataGridViewCellStyle6;
             this.dgvCustomerZeroClaim.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvCustomerZeroClaim.EnableHeadersVisualStyles = false;
+            this.dgvCustomerZeroClaim.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(210)))), ((int)(((byte)(224)))));
             this.dgvCustomerZeroClaim.Location = new System.Drawing.Point(3, 3);
+            this.dgvCustomerZeroClaim.MultiSelect = false;
             this.dgvCustomerZeroClaim.Name = "dgvCustomerZeroClaim";
             this.dgvCustomerZeroClaim.ReadOnly = true;
             this.dgvCustomerZeroClaim.RowHeadersVisible = false;
+            this.dgvCustomerZeroClaim.RowTemplate.Height = 36;
+            this.dgvCustomerZeroClaim.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvCustomerZeroClaim.Size = new System.Drawing.Size(884, 217);
             this.dgvCustomerZeroClaim.TabIndex = 0;
             // 
@@ -193,43 +255,65 @@ namespace MachineDeptApp.MCReportTrackingResult
             // 
             // colCycle
             // 
+            this.colCycle.FillWeight = 30F;
             this.colCycle.HeaderText = "Cycle";
+            this.colCycle.MinimumWidth = 140;
             this.colCycle.Name = "colCycle";
             this.colCycle.ReadOnly = true;
             // 
             // colCategory
             // 
+            this.colCategory.FillWeight = 20F;
             this.colCategory.HeaderText = "Category";
+            this.colCategory.MinimumWidth = 100;
             this.colCategory.Name = "colCategory";
             this.colCategory.ReadOnly = true;
             // 
             // colStart
             // 
-            this.colStart.HeaderText = "Start";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.Format = "dd-MMM-yyyy";
+            this.colStart.DefaultCellStyle = dataGridViewCellStyle3;
+            this.colStart.FillWeight = 14F;
+            this.colStart.HeaderText = "Start Date";
+            this.colStart.MinimumWidth = 100;
             this.colStart.Name = "colStart";
             this.colStart.ReadOnly = true;
             // 
             // colEnd
             // 
-            this.colEnd.HeaderText = "End";
+            this.colEnd.DefaultCellStyle = dataGridViewCellStyle3;
+            this.colEnd.FillWeight = 14F;
+            this.colEnd.HeaderText = "End Date";
+            this.colEnd.MinimumWidth = 100;
             this.colEnd.Name = "colEnd";
             this.colEnd.ReadOnly = true;
             // 
             // colAchieveDay
             // 
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(130)))), ((int)(((byte)(70)))));
+            this.colAchieveDay.DefaultCellStyle = dataGridViewCellStyle4;
+            this.colAchieveDay.FillWeight = 12F;
             this.colAchieveDay.HeaderText = "Achieve Day";
+            this.colAchieveDay.MinimumWidth = 90;
             this.colAchieveDay.Name = "colAchieveDay";
             this.colAchieveDay.ReadOnly = true;
-            this.colAchieveDay.Width = 120;
             // 
             // colStatus
             // 
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.colStatus.DefaultCellStyle = dataGridViewCellStyle5;
+            this.colStatus.FillWeight = 12F;
             this.colStatus.HeaderText = "Status";
+            this.colStatus.MinimumWidth = 90;
             this.colStatus.Name = "colStatus";
             this.colStatus.ReadOnly = true;
             // 
             // Condtion
             // 
+            this.Condtion.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.Condtion.Controls.Add(this.label1);
             this.Condtion.Controls.Add(this.dtpEnd);
             this.Condtion.Controls.Add(this.dtpStart);
@@ -240,7 +324,7 @@ namespace MachineDeptApp.MCReportTrackingResult
             this.Condtion.Size = new System.Drawing.Size(890, 70);
             this.Condtion.TabIndex = 0;
             this.Condtion.TabStop = false;
-            this.Condtion.Text = "groupBox1";
+            this.Condtion.Text = "Condition Search ";
             // 
             // label1
             // 
@@ -289,28 +373,19 @@ namespace MachineDeptApp.MCReportTrackingResult
             // lbStatus
             // 
             this.lbStatus.AutoSize = true;
-            this.lbStatus.Location = new System.Drawing.Point(773, 3);
+            this.lbStatus.Dock = System.Windows.Forms.DockStyle.Right;
+            this.lbStatus.Location = new System.Drawing.Point(865, 0);
             this.lbStatus.Name = "lbStatus";
-            this.lbStatus.Size = new System.Drawing.Size(13, 19);
+            this.lbStatus.Padding = new System.Windows.Forms.Padding(0, 4, 12, 0);
+            this.lbStatus.Size = new System.Drawing.Size(25, 23);
             this.lbStatus.TabIndex = 4;
             this.lbStatus.Text = "-";
-            // 
-            // btnDelete
-            // 
-            this.btnDelete.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnDelete.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnDelete.BackgroundImage")));
-            this.btnDelete.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnDelete.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDelete.Location = new System.Drawing.Point(195, 4);
-            this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(55, 55);
-            this.btnDelete.TabIndex = 4;
-            this.btnDelete.UseVisualStyleBackColor = false;
             // 
             // CustomerZeroClaimForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.ClientSize = new System.Drawing.Size(890, 608);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.panel1);
@@ -358,5 +433,6 @@ namespace MachineDeptApp.MCReportTrackingResult
         private System.Windows.Forms.DataGridViewTextBoxColumn colAchieveDay;
         private System.Windows.Forms.DataGridViewTextBoxColumn colStatus;
         private System.Windows.Forms.Button btnDelete;
+        private System.Windows.Forms.Button btnExport;
     }
 }

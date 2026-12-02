@@ -29,27 +29,33 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MonthlyCustomerClaimFrom));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea7 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend7 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series7 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel1 = new System.Windows.Forms.Panel();
+            this.btnExport = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.btnEdit = new System.Windows.Forms.Button();
             this.btnserch = new System.Windows.Forms.Button();
             this.panel2 = new System.Windows.Forms.Panel();
-            this.splitter1 = new System.Windows.Forms.Splitter();
             this.chartMonthlyCustomerClaim = new System.Windows.Forms.DataVisualization.Charting.Chart();
+            this.splitter1 = new System.Windows.Forms.Splitter();
             this.dgvMonthlyCustomerClaim = new System.Windows.Forms.DataGridView();
+            this.colNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.label1 = new System.Windows.Forms.Label();
             this.dtpEnd = new System.Windows.Forms.DateTimePicker();
             this.dtpStart = new System.Windows.Forms.DateTimePicker();
             this.cbStartDate = new System.Windows.Forms.CheckBox();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.colNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colCategory = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.colType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.panel1.SuspendLayout();
             this.panel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.chartMonthlyCustomerClaim)).BeginInit();
@@ -59,6 +65,7 @@
             // 
             // panel1
             // 
+            this.panel1.Controls.Add(this.btnExport);
             this.panel1.Controls.Add(this.btnDelete);
             this.panel1.Controls.Add(this.btnAdd);
             this.panel1.Controls.Add(this.btnEdit);
@@ -68,6 +75,19 @@
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(972, 63);
             this.panel1.TabIndex = 2;
+            // 
+            // btnExport
+            // 
+            this.btnExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExport.BackColor = System.Drawing.SystemColors.ButtonHighlight;
+            this.btnExport.BackgroundImage = global::MachineDeptApp.Properties.Resources.Export;
+            this.btnExport.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnExport.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExport.Location = new System.Drawing.Point(914, 5);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Size = new System.Drawing.Size(55, 55);
+            this.btnExport.TabIndex = 5;
+            this.btnExport.UseVisualStyleBackColor = false;
             // 
             // btnDelete
             // 
@@ -119,9 +139,9 @@
             // 
             // panel2
             // 
-            this.panel2.Controls.Add(this.dgvMonthlyCustomerClaim);
-            this.panel2.Controls.Add(this.splitter1);
             this.panel2.Controls.Add(this.chartMonthlyCustomerClaim);
+            this.panel2.Controls.Add(this.splitter1);
+            this.panel2.Controls.Add(this.dgvMonthlyCustomerClaim);
             this.panel2.Controls.Add(this.groupBox1);
             this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel2.Location = new System.Drawing.Point(0, 63);
@@ -129,48 +149,108 @@
             this.panel2.Size = new System.Drawing.Size(972, 627);
             this.panel2.TabIndex = 3;
             // 
+            // chartMonthlyCustomerClaim
+            // 
+            chartArea3.Name = "ChartArea1";
+            this.chartMonthlyCustomerClaim.ChartAreas.Add(chartArea3);
+            this.chartMonthlyCustomerClaim.Dock = System.Windows.Forms.DockStyle.Fill;
+            legend3.Name = "Legend1";
+            this.chartMonthlyCustomerClaim.Legends.Add(legend3);
+            this.chartMonthlyCustomerClaim.Location = new System.Drawing.Point(0, 232);
+            this.chartMonthlyCustomerClaim.Name = "chartMonthlyCustomerClaim";
+            series3.ChartArea = "ChartArea1";
+            series3.Legend = "Legend1";
+            series3.Name = "Series1";
+            this.chartMonthlyCustomerClaim.Series.Add(series3);
+            this.chartMonthlyCustomerClaim.Size = new System.Drawing.Size(972, 395);
+            this.chartMonthlyCustomerClaim.TabIndex = 2;
+            this.chartMonthlyCustomerClaim.Text = "chart1";
+            // 
             // splitter1
             // 
-            this.splitter1.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.splitter1.Location = new System.Drawing.Point(0, 108);
+            this.splitter1.Dock = System.Windows.Forms.DockStyle.Top;
+            this.splitter1.Location = new System.Drawing.Point(0, 222);
             this.splitter1.Name = "splitter1";
             this.splitter1.Size = new System.Drawing.Size(972, 10);
             this.splitter1.TabIndex = 3;
             this.splitter1.TabStop = false;
             // 
-            // chartMonthlyCustomerClaim
-            // 
-            chartArea7.Name = "ChartArea1";
-            this.chartMonthlyCustomerClaim.ChartAreas.Add(chartArea7);
-            this.chartMonthlyCustomerClaim.Dock = System.Windows.Forms.DockStyle.Bottom;
-            legend7.Name = "Legend1";
-            this.chartMonthlyCustomerClaim.Legends.Add(legend7);
-            this.chartMonthlyCustomerClaim.Location = new System.Drawing.Point(0, 118);
-            this.chartMonthlyCustomerClaim.Name = "chartMonthlyCustomerClaim";
-            series7.ChartArea = "ChartArea1";
-            series7.Legend = "Legend1";
-            series7.Name = "Series1";
-            this.chartMonthlyCustomerClaim.Series.Add(series7);
-            this.chartMonthlyCustomerClaim.Size = new System.Drawing.Size(972, 509);
-            this.chartMonthlyCustomerClaim.TabIndex = 2;
-            this.chartMonthlyCustomerClaim.Text = "chart1";
-            // 
             // dgvMonthlyCustomerClaim
             // 
             this.dgvMonthlyCustomerClaim.AllowUserToAddRows = false;
             this.dgvMonthlyCustomerClaim.AllowUserToDeleteRows = false;
-            this.dgvMonthlyCustomerClaim.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvMonthlyCustomerClaim.AllowUserToResizeRows = false;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.Lavender;
+            this.dgvMonthlyCustomerClaim.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle11;
+            this.dgvMonthlyCustomerClaim.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dgvMonthlyCustomerClaim.BackgroundColor = System.Drawing.Color.White;
+            this.dgvMonthlyCustomerClaim.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dgvMonthlyCustomerClaim.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.Single;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.LightCyan;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle12.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle12.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.Color.LightCyan;
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvMonthlyCustomerClaim.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle12;
+            this.dgvMonthlyCustomerClaim.ColumnHeadersHeight = 40;
+            this.dgvMonthlyCustomerClaim.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             this.dgvMonthlyCustomerClaim.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colNo,
             this.colCategory,
             this.colType});
-            this.dgvMonthlyCustomerClaim.Dock = System.Windows.Forms.DockStyle.Fill;
+            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle15.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle15.Font = new System.Drawing.Font("Khmer OS Battambang", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle15.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvMonthlyCustomerClaim.DefaultCellStyle = dataGridViewCellStyle15;
+            this.dgvMonthlyCustomerClaim.Dock = System.Windows.Forms.DockStyle.Top;
+            this.dgvMonthlyCustomerClaim.EnableHeadersVisualStyles = false;
+            this.dgvMonthlyCustomerClaim.GridColor = System.Drawing.Color.FromArgb(((int)(((byte)(204)))), ((int)(((byte)(210)))), ((int)(((byte)(224)))));
             this.dgvMonthlyCustomerClaim.Location = new System.Drawing.Point(0, 54);
+            this.dgvMonthlyCustomerClaim.MultiSelect = false;
             this.dgvMonthlyCustomerClaim.Name = "dgvMonthlyCustomerClaim";
             this.dgvMonthlyCustomerClaim.ReadOnly = true;
             this.dgvMonthlyCustomerClaim.RowHeadersVisible = false;
-            this.dgvMonthlyCustomerClaim.Size = new System.Drawing.Size(972, 54);
+            this.dgvMonthlyCustomerClaim.RowTemplate.Height = 36;
+            this.dgvMonthlyCustomerClaim.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
+            this.dgvMonthlyCustomerClaim.Size = new System.Drawing.Size(972, 168);
             this.dgvMonthlyCustomerClaim.TabIndex = 1;
+            // 
+            // colNo
+            // 
+            this.colNo.FillWeight = 45F;
+            this.colNo.HeaderText = "No.";
+            this.colNo.MinimumWidth = 50;
+            this.colNo.Name = "colNo";
+            this.colNo.ReadOnly = true;
+            // 
+            // colCategory
+            // 
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Segoe UI Semibold", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.colCategory.DefaultCellStyle = dataGridViewCellStyle13;
+            this.colCategory.FillWeight = 150F;
+            this.colCategory.HeaderText = "Category";
+            this.colCategory.MinimumWidth = 140;
+            this.colCategory.Name = "colCategory";
+            this.colCategory.ReadOnly = true;
+            // 
+            // colType
+            // 
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Segoe UI", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.colType.DefaultCellStyle = dataGridViewCellStyle14;
+            this.colType.FillWeight = 80F;
+            this.colType.HeaderText = "Type";
+            this.colType.MinimumWidth = 80;
+            this.colType.Name = "colType";
+            this.colType.ReadOnly = true;
             // 
             // groupBox1
             // 
@@ -184,7 +264,7 @@
             this.groupBox1.Size = new System.Drawing.Size(972, 54);
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "groupBox1";
+            this.groupBox1.Text = "Condition Search";
             // 
             // label1
             // 
@@ -229,28 +309,11 @@
             this.panel3.Size = new System.Drawing.Size(972, 10);
             this.panel3.TabIndex = 4;
             // 
-            // colNo
-            // 
-            this.colNo.HeaderText = "No .";
-            this.colNo.Name = "colNo";
-            this.colNo.ReadOnly = true;
-            // 
-            // colCategory
-            // 
-            this.colCategory.HeaderText = "Category";
-            this.colCategory.Name = "colCategory";
-            this.colCategory.ReadOnly = true;
-            // 
-            // colType
-            // 
-            this.colType.HeaderText = "";
-            this.colType.Name = "colType";
-            this.colType.ReadOnly = true;
-            // 
             // MonthlyCustomerClaimFrom
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 19F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.ClientSize = new System.Drawing.Size(972, 690);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.panel2);
@@ -290,5 +353,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn colNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn colCategory;
         private System.Windows.Forms.DataGridViewTextBoxColumn colType;
+        private System.Windows.Forms.Button btnExport;
     }
 }

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Data.SqlClient;
+using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Security.Policy;
@@ -14,13 +15,13 @@ using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.DataVisualization.Charting;
 using System.Windows.Media.Animation;
+using Excel = Microsoft.Office.Interop.Excel;
 
 namespace MachineDeptApp
 {
     public partial class budget : Form
     {
         SQLConnect con = new SQLConnect();
-        ExportAsCSVClass CSV = new ExportAsCSVClass();
         string dept = "MC";
        
         public budget()
@@ -48,15 +49,260 @@ namespace MachineDeptApp
             }
             //finish any cell still in edit mode so the typed value is exported
             dgvBudget.EndEdit();
-            CSV.CSVErrorT = "";
-            CSV.ExportAsCSV(this.dgvBudget, "SparePart_Budget_" + dtpyear.Value.Year, 0);
-            if (CSV.CSVErrorT.Trim() != "")
+
+            SaveFileDialog saveDialog = new SaveFileDialog();
+            saveDialog.Filter = "Excel file (*.xlsx)|*.xlsx";
+            saveDialog.FileName = "SparePart_Budget_" + dtpyear.Value.Year + ".xlsx";
+            if (saveDialog.ShowDialog() != DialogResult.OK)
             {
-                if (CSV.CSVErrorT.Trim() == "OK")
-                    MessageBox.Show("Export successfully !", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                else
-                    MessageBox.Show("Something went wrong !\n" + CSV.CSVErrorT, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
             }
+
+            Cursor = Cursors.WaitCursor;
+            string error = ExportBudgetToExcel(saveDialog.FileName);
+            Cursor = Cursors.Default;
+            if (error == "")
+            {
+                MessageBox.Show("Export successfully !", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Process.Start(saveDialog.FileName);
+            }
+            else
+            {
+                MessageBox.Show("Something went wrong !\n(If the file is open in Excel, close it and export again.)\n" + error, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        //Excel colour = R + G*256 + B*65536 (ColorTranslator.ToOle gives a system-colour code for SystemColors, so build it ourselves)
+        private static int XlColor(Color c)
+        {
+            return c.R | (c.G << 8) | (c.B << 16);
+        }
+
+        //Build an Excel sheet that looks like the form: title, budget chart (Safety / Target / Actual Order), then the budget table.
+        //The chart is a real Excel chart linked to the table cells, so editing a value in Excel also updates the chart.
+        //Returns "" when OK, otherwise the error message.
+        private string ExportBudgetToExcel(string filePath)
+        {
+            string[] months = { "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec" };
+            int year = dtpyear.Value.Year;
+            int colCount = 2 + months.Length;          //Budget Year, Budget Type, Jan..Dec
+            int rowCount = dgvBudget.Rows.Count;
+
+            //sheet layout
+            const int titleRow = 1;
+            const int subTitleRow = 2;
+            const int chartTopRow = 4;
+            const int chartBottomRow = 22;
+            const int headerRow = 24;
+            int firstDataRow = headerRow + 1;
+            int lastDataRow = headerRow + rowCount;
+
+            //Excel row of each budget type, used for the chart series and the remark (text) row
+            Dictionary<string, int> typeRow = new Dictionary<string, int>();
+            object[,] data = new object[rowCount + 1, colCount];
+            for (int c = 0; c < colCount; c++)
+            {
+                data[0, c] = dgvBudget.Columns[c].HeaderText.Trim();
+            }
+            for (int r = 0; r < rowCount; r++)
+            {
+                DataGridViewRow row = dgvBudget.Rows[r];
+                string type = row.Cells["budgettype"].Value?.ToString() ?? "";
+                if (type != "" && !typeRow.ContainsKey(type))
+                {
+                    typeRow.Add(type, firstDataRow + r);
+                }
+                string yearText = row.Cells["budgetyear"].Value?.ToString() ?? "";
+                int yearNum;
+                data[r + 1, 0] = int.TryParse(yearText, out yearNum) ? (object)yearNum : yearText;
+                data[r + 1, 1] = type;
+                for (int m = 0; m < months.Length; m++)
+                {
+                    object val = row.Cells[months[m]].Value;
+                    if (type == "Remark")
+                    {
+                        data[r + 1, m + 2] = val?.ToString() ?? "";
+                    }
+                    else
+                    {
+                        double num;
+                        double.TryParse(val?.ToString(), out num);
+                        data[r + 1, m + 2] = num;
+                    }
+                }
+            }
+
+            Excel.Application app = null;
+            Excel.Workbook wb = null;
+            Excel.Worksheet ws = null;
+            string error = "";
+            try
+            {
+                app = new Excel.Application();
+                app.Visible = false;
+                app.DisplayAlerts = false;
+                wb = app.Workbooks.Add(Excel.XlWBATemplate.xlWBATWorksheet);
+                ws = (Excel.Worksheet)wb.Worksheets[1];
+                ws.Name = "Budget " + year;
+                ws.Cells.Font.Name = "Khmer OS Battambang";
+                ws.Cells.Font.Size = 10;
+
+                //column widths first, the chart size is taken from them
+                ((Excel.Range)ws.Columns[1]).ColumnWidth = 13;
+                ((Excel.Range)ws.Columns[2]).ColumnWidth = 17;
+                ws.Range[ws.Cells[1, 3], ws.Cells[1, colCount]].EntireColumn.ColumnWidth = 13;
+
+                //title
+                Excel.Range title = ws.Range[ws.Cells[titleRow, 1], ws.Cells[titleRow, colCount]];
+                title.Merge();
+                title.Value2 = "Spare Part Budget " + year + " (" + dept + ")";
+                title.Font.Size = 16;
+                title.Font.Bold = true;
+                title.Font.Color = XlColor(Color.RoyalBlue);
+                title.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+                title.RowHeight = 32;
+
+                Excel.Range subTitle = ws.Range[ws.Cells[subTitleRow, 1], ws.Cells[subTitleRow, colCount]];
+                subTitle.Merge();
+                subTitle.Value2 = "Exported: " + DateTime.Now.ToString("dd-MMM-yyyy HH:mm");
+                subTitle.Font.Size = 9;
+                subTitle.Font.Color = XlColor(Color.Gray);
+                subTitle.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+
+                //table (same look as dgvBudget)
+                Excel.Range table = ws.Range[ws.Cells[headerRow, 1], ws.Cells[lastDataRow, colCount]];
+                Excel.Range header = ws.Range[ws.Cells[headerRow, 1], ws.Cells[headerRow, colCount]];
+                Excel.Range body = ws.Range[ws.Cells[firstDataRow, 1], ws.Cells[lastDataRow, colCount]];
+                Excel.Range amounts = ws.Range[ws.Cells[firstDataRow, 3], ws.Cells[lastDataRow, colCount]];
+
+                amounts.NumberFormat = "$#,##0.00";
+                amounts.HorizontalAlignment = Excel.XlHAlign.xlHAlignRight;
+                if (typeRow.ContainsKey("Remark"))
+                {
+                    //remark can be text, keep it as text (e.g. "001" stays "001")
+                    ws.Range[ws.Cells[typeRow["Remark"], 3], ws.Cells[typeRow["Remark"], colCount]].NumberFormat = "@";
+                }
+                table.Value2 = data;
+
+                header.Interior.Color = XlColor(Color.FromArgb(185, 209, 234));   //GradientActiveCaption
+                header.Font.Bold = true;
+                header.Font.Color = XlColor(Color.Black);
+                header.HorizontalAlignment = Excel.XlHAlign.xlHAlignCenter;
+                header.RowHeight = 24;
+
+                body.Font.Color = XlColor(Color.Blue);
+                body.RowHeight = 22;
+                ws.Range[ws.Cells[firstDataRow, 1], ws.Cells[lastDataRow, 2]].HorizontalAlignment = Excel.XlHAlign.xlHAlignLeft;
+                for (int r = 1; r < rowCount; r += 2)
+                {
+                    //alternating rows like the grid
+                    ws.Range[ws.Cells[firstDataRow + r, 1], ws.Cells[firstDataRow + r, colCount]].Interior.Color = XlColor(Color.Lavender);
+                }
+                table.VerticalAlignment = Excel.XlVAlign.xlVAlignCenter;
+                table.Borders.LineStyle = Excel.XlLineStyle.xlContinuous;
+                table.Borders.Color = XlColor(Color.Silver);
+
+                //chart (same as chart1 on the form)
+                Excel.Range chartPlace = ws.Range[ws.Cells[chartTopRow, 1], ws.Cells[chartBottomRow, colCount]];
+                Excel.ChartObjects chartObjects = (Excel.ChartObjects)ws.ChartObjects(Type.Missing);
+                Excel.ChartObject chartObject = chartObjects.Add((double)chartPlace.Left, (double)chartPlace.Top, (double)chartPlace.Width, (double)chartPlace.Height);
+                Excel.Chart chart = chartObject.Chart;
+                Excel.SeriesCollection seriesList = (Excel.SeriesCollection)chart.SeriesCollection(Type.Missing);
+                while (seriesList.Count > 0)
+                {
+                    seriesList.Item(1).Delete();
+                }
+
+                Excel.Range monthHeader = ws.Range[ws.Cells[headerRow, 3], ws.Cells[headerRow, colCount]];
+                Excel.Series AddSeries(string type, Excel.XlChartType chartType)
+                {
+                    if (!typeRow.ContainsKey(type)) return null;
+                    int row = typeRow[type];
+                    Excel.Series s = seriesList.NewSeries();
+                    s.Name = type;
+                    s.Values = ws.Range[ws.Cells[row, 3], ws.Cells[row, colCount]];
+                    s.XValues = monthHeader;
+                    s.ChartType = chartType;
+                    return s;
+                }
+
+                Excel.Series safety = AddSeries("Safety", Excel.XlChartType.xlLine);
+                if (safety != null)
+                {
+                    safety.Format.Line.ForeColor.RGB = XlColor(Color.Gold);
+                    safety.Format.Line.Weight = 2.25f;
+                    safety.MarkerStyle = Excel.XlMarkerStyle.xlMarkerStyleNone;
+                }
+                Excel.Series target = AddSeries("Target", Excel.XlChartType.xlLine);
+                if (target != null)
+                {
+                    target.Format.Line.ForeColor.RGB = XlColor(Color.Red);
+                    target.Format.Line.Weight = 2.25f;
+                    target.MarkerStyle = Excel.XlMarkerStyle.xlMarkerStyleNone;
+                }
+                Excel.Series actual = AddSeries("Actual Order", Excel.XlChartType.xlColumnClustered);
+                if (actual != null)
+                {
+                    actual.Format.Fill.ForeColor.RGB = XlColor(Color.LightGreen);
+                    actual.HasDataLabels = true;
+                    Excel.DataLabels labels = (Excel.DataLabels)actual.DataLabels(Type.Missing);
+                    labels.NumberFormat = "$#,##0";
+                    labels.Font.Color = XlColor(Color.Blue);
+                    labels.Font.Bold = true;
+                    labels.Font.Size = 9;
+                    labels.Position = Excel.XlDataLabelPosition.xlLabelPositionOutsideEnd;
+                }
+
+                chart.HasTitle = true;
+                chart.ChartTitle.Text = "Budget Chart " + year;
+                chart.ChartTitle.Font.Bold = true;
+                chart.ChartTitle.Font.Size = 14;
+                chart.HasLegend = true;
+                chart.Legend.Position = Excel.XlLegendPosition.xlLegendPositionRight;
+
+                Excel.Axis xAxis = (Excel.Axis)chart.Axes(Excel.XlAxisType.xlCategory, Excel.XlAxisGroup.xlPrimary);
+                xAxis.HasMajorGridlines = false;
+                xAxis.MajorTickMark = Excel.XlTickMark.xlTickMarkNone;
+                Excel.Axis yAxis = (Excel.Axis)chart.Axes(Excel.XlAxisType.xlValue, Excel.XlAxisGroup.xlPrimary);
+                yAxis.HasMajorGridlines = true;
+                yAxis.MajorGridlines.Format.Line.ForeColor.RGB = XlColor(Color.Gainsboro);
+                yAxis.TickLabels.NumberFormat = "$#,##0";
+
+                //print on one landscape page (needs a printer driver, so skip it if there is none)
+                try
+                {
+                    ws.PageSetup.Orientation = Excel.XlPageOrientation.xlLandscape;
+                    ws.PageSetup.Zoom = false;
+                    ws.PageSetup.FitToPagesWide = 1;
+                    ws.PageSetup.FitToPagesTall = 1;
+                    ws.PageSetup.CenterHorizontally = true;
+                    ws.PageSetup.PrintArea = "$A$" + titleRow + ":$N$" + lastDataRow;     //column N = Dec
+                }
+                catch { }
+                try
+                {
+                    app.ActiveWindow.DisplayGridlines = false;
+                }
+                catch { }
+
+                wb.SaveAs(filePath, Excel.XlFileFormat.xlOpenXMLWorkbook);
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+            finally
+            {
+                //close Excel and release COM objects so EXCEL.EXE does not stay open in the background
+                try { if (wb != null) wb.Close(false); } catch { }
+                try { if (app != null) app.Quit(); } catch { }
+                if (ws != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(ws);
+                if (wb != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(wb);
+                if (app != null) System.Runtime.InteropServices.Marshal.ReleaseComObject(app);
+                GC.Collect();
+                GC.WaitForPendingFinalizers();
+            }
+            return error;
         }
 
         private void BtnDelete_Click(object sender, EventArgs e)
