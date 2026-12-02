@@ -147,20 +147,21 @@ namespace MachineDeptApp.SparePartControll
                         worksheet.Cells[startRow + i, 2] = row.Cells["Code"].Value?.ToString();
                         worksheet.Cells[startRow + i, 3] = row.Cells["Pno"].Value?.ToString();
                         worksheet.Cells[startRow + i, 4] = row.Cells["Pname"].Value?.ToString();
-                        worksheet.Cells[startRow + i, 8] = Convert.ToDateTime(row.Cells["eta"].Value).ToString("01-MMM-yyyy");
-                        worksheet.Cells[startRow + i, 9] = row.Cells["orderqty"].Value?.ToString();
-                        worksheet.Cells[startRow + i, 11] = row.Cells["unitprice"].Value?.ToString();
-                        worksheet.Cells[startRow + i, 12] = row.Cells["amount"].Value?.ToString();
-                        worksheet.Cells[startRow + i + 1, 12] = totalAmount.ToString();
+                        worksheet.Cells[startRow + i, 9] = Convert.ToDateTime(row.Cells["eta"].Value).ToString("01-MMM-yyyy");
+                        worksheet.Cells[startRow + i, 10] = row.Cells["orderqty"].Value?.ToString();
+                        worksheet.Cells[startRow + i, 12] = row.Cells["unitprice"].Value?.ToString();
+                        worksheet.Cells[startRow + i, 13] = row.Cells["amount"].Value?.ToString();
+                        worksheet.Cells[startRow + i + 1, 13] = totalAmount.ToString();
                         DataTable dtmaster = new DataTable();
-                        string querymaster = "SELECT Use_For, Supplier, Maker FROM MstMCSparePart WHERE Code = '" + code + "'";
+                        string querymaster = "SELECT Use_For, Supplier, Maker, Description FROM MstMCSparePart WHERE Code = '" + code + "'";
                         SqlDataAdapter sda = new SqlDataAdapter(querymaster, con.con);
                         sda.Fill(dtmaster);
                         if (dtmaster.Rows.Count > 0)
                         {
-                            worksheet.Cells[startRow + i, 5] = dtmaster.Rows[0]["Use_For"].ToString();
-                            worksheet.Cells[startRow + i, 6] = dtmaster.Rows[0]["Supplier"].ToString();
-                            worksheet.Cells[startRow + i, 7] = dtmaster.Rows[0]["Maker"].ToString();
+                            worksheet.Cells[startRow + i, 5] = dtmaster.Rows[0]["Description"].ToString();
+                            worksheet.Cells[startRow + i, 6] = dtmaster.Rows[0]["Use_For"].ToString();
+                            worksheet.Cells[startRow + i, 7] = dtmaster.Rows[0]["Supplier"].ToString();
+                            worksheet.Cells[startRow + i, 8] = dtmaster.Rows[0]["Maker"].ToString();
                         }
                     }
 
@@ -170,7 +171,7 @@ namespace MachineDeptApp.SparePartControll
 
                     string fullPath = Path.Combine(SavePath, fileName);
 
-                    worksheet.Cells[3, 7] = docid.Trim();
+                    worksheet.Cells[3, 8] = docid.Trim();
                     worksheet.Cells[3, 4] = "Expend In: " + month;
                     worksheet.Cells[3, 2] = "MC";
                     worksheet.Cells[2, 2] = DateExcel;
