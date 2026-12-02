@@ -61,6 +61,8 @@
             this.label13 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.cbstatus = new System.Windows.Forms.ComboBox();
+            this.label15 = new System.Windows.Forms.Label();
+            this.txtdescription = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // btnSave
@@ -467,14 +469,35 @@
             this.cbstatus.Name = "cbstatus";
             this.cbstatus.Size = new System.Drawing.Size(85, 32);
             this.cbstatus.TabIndex = 4;
-            // 
+            //
+            // label15
+            //
+            this.label15.AutoSize = true;
+            this.label15.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label15.Location = new System.Drawing.Point(62, 448);
+            this.label15.Name = "label15";
+            this.label15.Size = new System.Drawing.Size(79, 24);
+            this.label15.TabIndex = 6;
+            this.label15.Text = "Description";
+            //
+            // txtdescription
+            //
+            this.txtdescription.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtdescription.Location = new System.Drawing.Point(64, 475);
+            this.txtdescription.MaxLength = 255;
+            this.txtdescription.Name = "txtdescription";
+            this.txtdescription.Size = new System.Drawing.Size(350, 32);
+            this.txtdescription.TabIndex = 3;
+            //
             // RegUpdateForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoValidate = System.Windows.Forms.AutoValidate.EnableAllowFocusChange;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(0)))), ((int)(((byte)(192)))), ((int)(((byte)(192)))));
-            this.ClientSize = new System.Drawing.Size(530, 471);
+            this.ClientSize = new System.Drawing.Size(530, 530);
+            this.Controls.Add(this.txtdescription);
+            this.Controls.Add(this.label15);
             this.Controls.Add(this.chkupjp);
             this.Controls.Add(this.chkupcn);
             this.Controls.Add(this.chkup);
@@ -551,5 +574,7 @@
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label14;
         private System.Windows.Forms.ComboBox cbstatus;
+        private System.Windows.Forms.Label label15;
+        private System.Windows.Forms.TextBox txtdescription;
     }
 }

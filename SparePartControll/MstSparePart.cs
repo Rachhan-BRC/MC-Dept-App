@@ -253,6 +253,7 @@ namespace MachineDeptApp
                 string code = row["Code"]?.ToString() ?? "";
                 string Pno = row["Part_No"]?.ToString() ?? "";
                 string Pname = row["Part_Name"]?.ToString() ?? "";
+                string description = row["Description"]?.ToString() ?? "";
                 string Category = row["Category"]?.ToString() ?? "";
                 string Maker = row["Maker"]?.ToString() ?? "";
                 string use = row["Use_For"]?.ToString() ?? "";
@@ -270,6 +271,7 @@ namespace MachineDeptApp
                 dgvMst.Rows[dgvMst.Rows.Count -1].Cells["code"].Value = code;
                 dgvMst.Rows[dgvMst.Rows.Count - 1].Cells["Pno"].Value = Pno;
                 dgvMst.Rows[dgvMst.Rows.Count - 1].Cells["Pname"].Value = Pname;
+                dgvMst.Rows[dgvMst.Rows.Count - 1].Cells["description"].Value = description;
                 dgvMst.Rows[dgvMst.Rows.Count - 1].Cells["category"].Value = Category;
                 dgvMst.Rows[dgvMst.Rows.Count - 1].Cells["maker"].Value = Maker;
                 dgvMst.Rows[dgvMst.Rows.Count - 1].Cells["usefor"].Value = use;

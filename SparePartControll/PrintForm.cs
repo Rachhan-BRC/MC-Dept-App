@@ -666,6 +666,8 @@ namespace MachineDeptApp.SparePartControll
             Cursor = Cursors.WaitCursor;
             try
             {
+                Dictionary<string, string> descriptions = GetDescriptions();
+
                 // Ensure folder exists
                 string SavePath = Path.Combine(Environment.CurrentDirectory, @"Report\SparePartRequestSheetIPO");
                 Directory.CreateDirectory(SavePath);
@@ -703,14 +705,16 @@ namespace MachineDeptApp.SparePartControll
                     worksheet.Cells[startRow + i, 2] = row.Cells["Code"].Value?.ToString();
                     worksheet.Cells[startRow + i, 3] = row.Cells["partno"].Value?.ToString();
                     worksheet.Cells[startRow + i, 4] = row.Cells["partname"].Value?.ToString();
-                    worksheet.Cells[startRow + i, 5] = row.Cells["machinename"].Value?.ToString();
-                    worksheet.Cells[startRow + i, 6] = row.Cells["supplier"].Value?.ToString();
-                    worksheet.Cells[startRow + i, 7] = row.Cells["maker"].Value?.ToString();
-                    worksheet.Cells[startRow + i, 8] = Convert.ToDateTime(row.Cells["eta"].Value).ToString("01-MMM-yyyy");
-                    worksheet.Cells[startRow + i, 9] = row.Cells["qty"].Value?.ToString();
-                    worksheet.Cells[startRow + i, 11] = row.Cells["unitprice"].Value?.ToString();
-                    worksheet.Cells[startRow + i, 12] = rowAmount.ToString();
-                    worksheet.Cells[startRow + i + 1, 12] = totalAmount.ToString();
+                    string code = row.Cells["Code"].Value?.ToString().Trim() ?? "";
+                    worksheet.Cells[startRow + i, 5] = descriptions.TryGetValue(code, out string description) ? description : "";
+                    worksheet.Cells[startRow + i, 6] = row.Cells["machinename"].Value?.ToString();
+                    worksheet.Cells[startRow + i, 7] = row.Cells["supplier"].Value?.ToString();
+                    worksheet.Cells[startRow + i, 8] = row.Cells["maker"].Value?.ToString();
+                    worksheet.Cells[startRow + i, 9] = Convert.ToDateTime(row.Cells["eta"].Value).ToString("01-MMM-yyyy");
+                    worksheet.Cells[startRow + i, 10] = row.Cells["qty"].Value?.ToString();
+                    worksheet.Cells[startRow + i, 12] = row.Cells["unitprice"].Value?.ToString();
+                    worksheet.Cells[startRow + i, 13] = rowAmount.ToString();
+                    worksheet.Cells[startRow + i + 1, 13] = totalAmount.ToString();
                 }
                 // Save Excel
 
@@ -719,7 +723,7 @@ namespace MachineDeptApp.SparePartControll
 
                 string fullPath = Path.Combine(SavePath, fileName);
 
-                worksheet.Cells[3, 6] = nextdocno;
+                worksheet.Cells[3, 8] = nextdocno;
                 worksheet.Cells[3, 4] = "Expend In: "+month;
                 worksheet.Cells[3, 2] = "MC";
                 worksheet.Cells[2, 2] = DateExcel;
@@ -746,6 +750,20 @@ namespace MachineDeptApp.SparePartControll
                 return;
             }
             Cursor = Cursors.Default;
+        }
+        //Description of each part from the master, by code
+        private Dictionary<string, string> GetDescriptions()
+        {
+            DataTable dtDesc = new DataTable();
+            SqlDataAdapter sda = new SqlDataAdapter("SELECT Code, Description FROM MstMCSparePart WHERE Dept = @dept", con.con);
+            sda.SelectCommand.Parameters.AddWithValue("@dept", dept);
+            sda.Fill(dtDesc);
+            Dictionary<string, string> descriptions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            foreach (DataRow row in dtDesc.Rows)
+            {
+                descriptions[row["Code"].ToString().Trim()] = row["Description"]?.ToString() ?? "";
+            }
+            return descriptions;
         }
         private void ExportToExcelFromTemplateMTH()
         {

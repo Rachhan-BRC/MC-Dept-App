@@ -161,7 +161,8 @@ namespace MachineDeptApp
             string maker = cbmaker.Text;    
             string LT = txtleadtime.Text;
             string safe = txtsafetystock.Text;
-            string moq = txtmoq.Text;   
+            string moq = txtmoq.Text;
+            string description = txtdescription.Text.Trim();
             double up = 0;
             double upcn = 0;
             double upjp = 0;
@@ -198,8 +199,8 @@ namespace MachineDeptApp
                     try
                     {
                         con.con.Open();
-                        string query = "INSERT INTO MstMCSparePart (Code, Part_No, Part_Name, Dept, Category, Maker, Use_For, Supplier, Safety_Stock, Lead_Time_Week, MOQ, Unit_Price, Unit_Price_CN, Unit_Price_JP, Remark, Status, Box) " +
-                                               " VALUES (@code, @pno, @pname,  @dept, @cate, @maker, @usefor, @sup, @safe, @LT, @moq, @up, @upcn, @upjp, @rm, @st, @box)";
+                        string query = "INSERT INTO MstMCSparePart (Code, Part_No, Part_Name, Dept, Category, Maker, Use_For, Supplier, Safety_Stock, Lead_Time_Week, MOQ, Unit_Price, Unit_Price_CN, Unit_Price_JP, Remark, Status, Box, Description) " +
+                                               " VALUES (@code, @pno, @pname,  @dept, @cate, @maker, @usefor, @sup, @safe, @LT, @moq, @up, @upcn, @upjp, @rm, @st, @box, @desc)";
                         SqlCommand cmd = new SqlCommand(query, con.con);
                         cmd.Parameters.AddWithValue("@code", Code);
                         cmd.Parameters.AddWithValue("@pno", pnum);
@@ -218,12 +219,14 @@ namespace MachineDeptApp
                         cmd.Parameters.AddWithValue("@rm", "New Item" + date);
                         cmd.Parameters.AddWithValue("@st", cbstatus.Text);
                         cmd.Parameters.AddWithValue("@box", txtbox.Text);
+                        cmd.Parameters.AddWithValue("@desc", description);
                         cmd.ExecuteNonQuery();
                         MessageBox.Show("Register Successfully.", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                         dgvMain.Rows.Add();
                         dgvMain.Rows[dgvMain.Rows.Count - 1].Cells["code"].Value = Code;
                         dgvMain.Rows[dgvMain.Rows.Count - 1].Cells["Pno"].Value = pnum;
                         dgvMain.Rows[dgvMain.Rows.Count - 1].Cells["Pname"].Value = pname;
+                        dgvMain.Rows[dgvMain.Rows.Count - 1].Cells["description"].Value = description;
                         dgvMain.Rows[dgvMain.Rows.Count - 1].Cells["category"].Value = cate;
                         dgvMain.Rows[dgvMain.Rows.Count - 1].Cells["maker"].Value = maker;
                         dgvMain.Rows[dgvMain.Rows.Count - 1].Cells["usefor"].Value = use;
@@ -295,7 +298,7 @@ namespace MachineDeptApp
 
                         con.con.Open();
                         string queryUpdate = "UPDATE MstMCSparePart SET Part_No = @pno, Part_Name = @pname, Category = @cate, Maker = @maker, Use_For = @usefor, " +
-                            "Supplier = @sup, Safety_Stock = @safe, Lead_Time_Week = @LT, MOQ = @moq, Remark = @rm, "+ Up + " = @up, Box = @box, Status = @st WHERE Code = @code AND Dept = @dept";
+                            "Supplier = @sup, Safety_Stock = @safe, Lead_Time_Week = @LT, MOQ = @moq, Remark = @rm, "+ Up + " = @up, Box = @box, Status = @st, Description = @desc WHERE Code = @code AND Dept = @dept";
                         SqlCommand cmd = new SqlCommand(queryUpdate, con.con);
                         cmd.Parameters.AddWithValue("@code", Code);
                         cmd.Parameters.AddWithValue("@pno", pnum);
@@ -312,11 +315,13 @@ namespace MachineDeptApp
                         cmd.Parameters.AddWithValue("@up", upUPDATE);
                         cmd.Parameters.AddWithValue("@box", txtbox.Text);
                         cmd.Parameters.AddWithValue("@st", cbstatus.Text);
+                        cmd.Parameters.AddWithValue("@desc", description);
                         cmd.ExecuteNonQuery();
                         //Update the DataGridView
                         dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["code"].Value = Code;
                         dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["Pno"].Value = pnum;
                         dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["Pname"].Value = pname;
+                        dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["description"].Value = description;
                         dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["category"].Value = cate;
                         dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["maker"].Value = maker;
                         dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["usefor"].Value = use;
@@ -353,6 +358,7 @@ namespace MachineDeptApp
            
             txtpname.Text = "";
             txtpnumber.Text = "";
+            txtdescription.Text = "";
             txtleadtime.Text =  "";
             txtmoq.Text = "";
             txtsafetystock.Text = "";
@@ -388,6 +394,7 @@ namespace MachineDeptApp
                  txtunitprice.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["unitprice"].Value.ToString();
                 txtbox.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["box"].Value.ToString();
                 cbstatus.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["status"].Value.ToString();
+                txtdescription.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["description"].Value?.ToString() ?? "";
             }
         }
     }
