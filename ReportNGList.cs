@@ -40,6 +40,7 @@ namespace MachineDeptApp
             this.dgvpic.CellClick += Dgvpic_CellClick;
         }
 
+
         private void Dgvpic_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && e.ColumnIndex >=0)
@@ -549,7 +550,8 @@ namespace MachineDeptApp
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["shift"].Value = period;
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["regdate"].Value = Convert.ToDateTime(row["RegDate"]);
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["regby"].Value = row["RegBy"].ToString();
-                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["update"].Value = Convert.ToDateTime(row["UpdateDate"]);
+                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["update"].Value = row["UpdateDate"] == DBNull.Value ? (object)null : Convert.ToDateTime(row["UpdateDate"]);
+                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["duration"].Value = FormatDuration(row["RegDate"], row["UpdateDate"]);
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["upby"].Value = row["UpdateBy"].ToString();
                     if (dtsearch.Columns.Contains("StaffComment"))
                     {
@@ -598,15 +600,16 @@ namespace MachineDeptApp
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["pic2"].Value = row["PIC"].ToString();
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["regdate2"].Value = Convert.ToDateTime(row["RegDate"]);
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["regby2"].Value = row["RegBy"].ToString();
-                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["updatedate2"].Value = Convert.ToDateTime(row["UpdateDate"]);
+                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["updatedate2"].Value = row["UpdateDate"] == DBNull.Value ? (object)null : Convert.ToDateTime(row["UpdateDate"]);
+                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["duration2"].Value = FormatDuration(row["RegDate"], row["UpdateDate"]);
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["updateby2"].Value = row["UpdateBy"].ToString();
                     ttlCostNG += costNG;
                     totalrm += ttlqty;
                 }
-                lbttlqty.Text = totalqty.ToString();
+                lbttlqty.Text = totalqty.ToString("#,##0.####");
                 lbsubprice.Text = totalsubprice.ToString("N4");
                 lbcostNG.Text = ttlCostNG.ToString("N4");
-                lbRMqty.Text = totalrm.ToString();
+                lbRMqty.Text = totalrm.ToString("#,##0.####");
 
             }
             catch (Exception ex)
@@ -616,6 +619,15 @@ namespace MachineDeptApp
             con.con.Close();
             dgvList.ClearSelection();
             dgvCost.ClearSelection();
+        }
+
+        // Duration = End Time (UpdateDate) - Start Time (RegDate), shown as HH:mm:ss (hours can exceed 24)
+        private string FormatDuration(object start, object end)
+        {
+            if (start == DBNull.Value || end == DBNull.Value) return "";
+            TimeSpan ts = Convert.ToDateTime(end) - Convert.ToDateTime(start);
+            if (ts < TimeSpan.Zero) return "";
+            return ((int)ts.TotalHours).ToString("00") + ":" + ts.Minutes.ToString("00") + ":" + ts.Seconds.ToString("00");
         }
 
     }
