@@ -61,6 +61,8 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle30 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle31 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle32 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle33 = new System.Windows.Forms.DataGridViewCellStyle();
             this.searchcbstop = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -128,6 +130,7 @@
             this.regdate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.upby = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.update = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.duration = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.staffcomment = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.staffname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.delete = new System.Windows.Forms.DataGridViewImageColumn();
@@ -146,6 +149,7 @@
             this.regdate2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.updateby2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.updatedate2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.duration2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.dgvpic = new System.Windows.Forms.DataGridView();
             this.searchpic = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -781,10 +785,11 @@
             this.position,
             this.machine,
             this.shift,
-            this.regby,
             this.regdate,
-            this.upby,
             this.update,
+            this.duration,
+            this.regby,
+            this.upby,
             this.staffcomment,
             this.staffname,
             this.delete});
@@ -903,42 +908,52 @@
             this.regby.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.regby.DefaultCellStyle = dataGridViewCellStyle13;
-            this.regby.HeaderText = "Register By";
+            this.regby.HeaderText = "Start By";
             this.regby.Name = "regby";
             this.regby.ReadOnly = true;
             this.regby.Width = 120;
-            // 
+            //
             // regdate
-            // 
+            //
             this.regdate.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle14.Format = "dd-MM-yyyy hh:mm";
+            dataGridViewCellStyle14.Format = "dd-MM-yyyy HH:mm:ss";
             this.regdate.DefaultCellStyle = dataGridViewCellStyle14;
-            this.regdate.HeaderText = "Register Date";
+            this.regdate.HeaderText = "Start Time";
             this.regdate.Name = "regdate";
             this.regdate.ReadOnly = true;
-            this.regdate.Width = 120;
-            // 
+            this.regdate.Width = 150;
+            //
             // upby
-            // 
+            //
             this.upby.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.upby.DefaultCellStyle = dataGridViewCellStyle15;
-            this.upby.HeaderText = "Update By";
+            this.upby.HeaderText = "End By";
             this.upby.Name = "upby";
             this.upby.ReadOnly = true;
             this.upby.Width = 120;
-            // 
+            //
             // update
-            // 
+            //
             this.update.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle16.Format = "dd-MM-yyyy hh:mm";
+            dataGridViewCellStyle16.Format = "dd-MM-yyyy HH:mm:ss";
             this.update.DefaultCellStyle = dataGridViewCellStyle16;
-            this.update.HeaderText = "Update Date";
+            this.update.HeaderText = "End Time";
             this.update.Name = "update";
             this.update.ReadOnly = true;
-            this.update.Width = 120;
+            this.update.Width = 150;
+            //
+            // duration
+            //
+            this.duration.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle32.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.duration.DefaultCellStyle = dataGridViewCellStyle32;
+            this.duration.HeaderText = "Durations";
+            this.duration.Name = "duration";
+            this.duration.ReadOnly = true;
+            this.duration.Width = 100;
             //
             // staffcomment
             //
@@ -1003,10 +1018,11 @@
             this.qty2,
             this.price2,
             this.pic2,
-            this.regby2,
             this.regdate2,
-            this.updateby2,
-            this.updatedate2});
+            this.updatedate2,
+            this.duration2,
+            this.regby2,
+            this.updateby2});
             this.dgvCost.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dgvCost.EnableHeadersVisualStyles = false;
             this.dgvCost.Location = new System.Drawing.Point(3, 3);
@@ -1107,42 +1123,52 @@
             this.regby2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle28.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.regby2.DefaultCellStyle = dataGridViewCellStyle28;
-            this.regby2.HeaderText = "Register By";
+            this.regby2.HeaderText = "Start By";
             this.regby2.Name = "regby2";
             this.regby2.ReadOnly = true;
             this.regby2.Width = 120;
-            // 
+            //
             // regdate2
-            // 
+            //
             this.regdate2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle29.Format = "dd-MM-yyyy hh:mm";
+            dataGridViewCellStyle29.Format = "dd-MM-yyyy HH:mm:ss";
             this.regdate2.DefaultCellStyle = dataGridViewCellStyle29;
-            this.regdate2.HeaderText = "Register Date";
+            this.regdate2.HeaderText = "Start Time";
             this.regdate2.Name = "regdate2";
             this.regdate2.ReadOnly = true;
-            this.regdate2.Width = 120;
-            // 
+            this.regdate2.Width = 150;
+            //
             // updateby2
-            // 
+            //
             this.updateby2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle30.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.updateby2.DefaultCellStyle = dataGridViewCellStyle30;
-            this.updateby2.HeaderText = "Update By";
+            this.updateby2.HeaderText = "End By";
             this.updateby2.Name = "updateby2";
             this.updateby2.ReadOnly = true;
             this.updateby2.Width = 120;
-            // 
+            //
             // updatedate2
-            // 
+            //
             this.updatedate2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             dataGridViewCellStyle31.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle31.Format = "dd-MM-yyyy hh:mm";
+            dataGridViewCellStyle31.Format = "dd-MM-yyyy HH:mm:ss";
             this.updatedate2.DefaultCellStyle = dataGridViewCellStyle31;
-            this.updatedate2.HeaderText = "Update Date";
+            this.updatedate2.HeaderText = "End Time";
             this.updatedate2.Name = "updatedate2";
             this.updatedate2.ReadOnly = true;
-            this.updatedate2.Width = 120;
+            this.updatedate2.Width = 150;
+            //
+            // duration2
+            //
+            this.duration2.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle33.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.duration2.DefaultCellStyle = dataGridViewCellStyle33;
+            this.duration2.HeaderText = "Durations";
+            this.duration2.Name = "duration2";
+            this.duration2.ReadOnly = true;
+            this.duration2.Width = 100;
             // 
             // dgvpic
             // 
@@ -1267,6 +1293,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn regdate2;
         private System.Windows.Forms.DataGridViewTextBoxColumn updateby2;
         private System.Windows.Forms.DataGridViewTextBoxColumn updatedate2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn duration2;
         private System.Windows.Forms.DataGridViewTextBoxColumn sysno;
         private System.Windows.Forms.DataGridViewTextBoxColumn posc;
         private System.Windows.Forms.DataGridViewTextBoxColumn code;
@@ -1282,6 +1309,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn regdate;
         private System.Windows.Forms.DataGridViewTextBoxColumn upby;
         private System.Windows.Forms.DataGridViewTextBoxColumn update;
+        private System.Windows.Forms.DataGridViewTextBoxColumn duration;
         private System.Windows.Forms.DataGridViewTextBoxColumn staffcomment;
         private System.Windows.Forms.DataGridViewTextBoxColumn staffname;
         private System.Windows.Forms.DataGridViewImageColumn delete;
