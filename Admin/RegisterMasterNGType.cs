@@ -31,13 +31,24 @@ namespace MachineDeptApp
             this.dgvData.CellClick += DgvData_CellClick;
             this.tabControl.SelectedIndexChanged += TabControl_SelectedIndexChanged;
             this.txtid.KeyDown += Txtid_KeyDown;
+            this.txtnfc.KeyDown += Txtnfc_KeyDown;
+        }
+
+        private void Txtnfc_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Enter)
+            {
+                e.SuppressKeyPress = true;
+                cbposition.Focus();
+                cbposition.DroppedDown = true;
+            }
         }
 
         private void Txtid_KeyDown(object sender, KeyEventArgs e)
         {
            if (e.KeyCode == Keys.Enter)
             {
-                nfc.Text = "";
+                txtnfc.Text = "";
                 Cursor = Cursors.WaitCursor;
                 con.con.Open();
                 if (txtid.Text.Trim() != "")
@@ -55,9 +66,17 @@ namespace MachineDeptApp
                         {
                             txtid.Text = dtname.Rows[0]["Staff_No"].ToString();
                             txtname.Text = dtname.Rows[0]["Khmer_Name"].ToString();
-                            nfc.Text= dtname.Rows[0]["Card_ID"].ToString();
-                            cbposition.Focus();
-                            cbposition.DroppedDown = true;
+                            txtnfc.Text = dtname.Rows[0]["Card_ID"].ToString().Trim();
+                            if (txtnfc.Text == "")
+                            {
+                                // No card on file in Employee_List - let the user scan / type it
+                                txtnfc.Focus();
+                            }
+                            else
+                            {
+                                cbposition.Focus();
+                                cbposition.DroppedDown = true;
+                            }
                         }
                         else
                         {
@@ -84,6 +103,7 @@ namespace MachineDeptApp
                 dgvData.Columns["khmer"].HeaderText = "ID";
                 dgvData.Columns["type"].HeaderText = "Name";
                 dgvData.Columns["funct"].HeaderText = "Position";
+                dgvData.Columns["nfccol"].Visible = true;
                 search();
             }
             else
@@ -91,6 +111,7 @@ namespace MachineDeptApp
                 dgvData.Columns["khmer"].HeaderText = "Type (Khmer)";
                 dgvData.Columns["type"].HeaderText = "Type (English)";
                 dgvData.Columns["funct"].HeaderText = "Function";
+                dgvData.Columns["nfccol"].Visible = false;
                 search();
             }
         }
@@ -228,7 +249,7 @@ namespace MachineDeptApp
                                     SqlCommand cmd = new SqlCommand(queryadd, con.con);
                                     cmd.Parameters.AddWithValue("@Name", txtname.Text.Trim());
                                     cmd.Parameters.AddWithValue("@id", txtid.Text.Trim());
-                                    cmd.Parameters.AddWithValue("@nfc", nfc.Text.Trim());
+                                    cmd.Parameters.AddWithValue("@nfc", txtnfc.Text.Trim());
                                     cmd.Parameters.AddWithValue("@Type", cbposition.Text.Trim());
                                     cmd.Parameters.AddWithValue("@RegDate", DateTime.Now);
                                     cmd.Parameters.AddWithValue("@RegBy", MenuFormV2.UserForNextForm);
@@ -239,6 +260,7 @@ namespace MachineDeptApp
                                     MessageBox.Show("Row added successfully.", "Add Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
                                     txtname.Text = "";
                                     txtid.Text = "";
+                                    txtnfc.Text = "";
                                     cbposition.SelectedIndex = 0;
                                     txtid.Focus();
                                 }
@@ -306,6 +328,10 @@ namespace MachineDeptApp
                 {
                     dtcond.Rows.Add("Name Like '%" + txtname.Text.Trim() + "%'");
                 }
+                if (txtnfc.Text.Trim() != "")
+                {
+                    dtcond.Rows.Add("NFC Like '%" + txtnfc.Text.Trim().Replace("'", "''") + "%'");
+                }
                 if (cbfunct.Text.Trim() != "")
                 {
                     int cb = 0;
@@ -340,6 +366,7 @@ namespace MachineDeptApp
                     dgvData.Rows[dgvData.Rows.Count - 1].Cells["type"].Value = row["Name"].ToString();
                     dgvData.Rows[dgvData.Rows.Count - 1].Cells["khmer"].Value = row["ID"].ToString();
                     dgvData.Rows[dgvData.Rows.Count - 1].Cells["funct"].Value = row["Type"].ToString();
+                    dgvData.Rows[dgvData.Rows.Count - 1].Cells["nfccol"].Value = row["NFC"].ToString();
                     dgvData.Rows[dgvData.Rows.Count - 1].Cells["regdate"].Value = row["RegDate"].ToString();
                     dgvData.Rows[dgvData.Rows.Count - 1].Cells["regby"].Value = row["RegBy"].ToString();
                     dgvData.Rows[dgvData.Rows.Count - 1].Cells["update"].Value = row["UpdateDate"].ToString();
