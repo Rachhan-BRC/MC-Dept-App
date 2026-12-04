@@ -39,6 +39,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panel2 = new System.Windows.Forms.Panel();
             this.picsearch = new System.Windows.Forms.PictureBox();
             this.btnSearchAdd = new System.Windows.Forms.Button();
@@ -58,7 +59,9 @@
             this.txttype = new System.Windows.Forms.TextBox();
             this.tabPage2 = new System.Windows.Forms.TabPage();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
-            this.nfc = new System.Windows.Forms.Label();
+            this.txtnfc = new System.Windows.Forms.TextBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label14 = new System.Windows.Forms.Label();
             this.cbposition = new System.Windows.Forms.ComboBox();
             this.label10 = new System.Windows.Forms.Label();
             this.label6 = new System.Windows.Forms.Label();
@@ -75,6 +78,7 @@
             this.Khmer = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.type = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.funct = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.nfccol = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.regby = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.regdate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.upby = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -295,7 +299,9 @@
             // 
             // groupBox3
             // 
-            this.groupBox3.Controls.Add(this.nfc);
+            this.groupBox3.Controls.Add(this.txtnfc);
+            this.groupBox3.Controls.Add(this.label13);
+            this.groupBox3.Controls.Add(this.label14);
             this.groupBox3.Controls.Add(this.cbposition);
             this.groupBox3.Controls.Add(this.label10);
             this.groupBox3.Controls.Add(this.label6);
@@ -313,16 +319,35 @@
             this.groupBox3.TabStop = false;
             this.groupBox3.Text = "Input Data";
             // 
-            // nfc
-            // 
-            this.nfc.AutoSize = true;
-            this.nfc.Font = new System.Drawing.Font("Kh Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nfc.Location = new System.Drawing.Point(529, 62);
-            this.nfc.Name = "nfc";
-            this.nfc.Size = new System.Drawing.Size(0, 24);
-            this.nfc.TabIndex = 3;
-            this.nfc.Visible = false;
-            // 
+            // txtnfc
+            //
+            this.txtnfc.Font = new System.Drawing.Font("Kh Battambang", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtnfc.Location = new System.Drawing.Point(592, 32);
+            this.txtnfc.Name = "txtnfc";
+            this.txtnfc.Size = new System.Drawing.Size(200, 43);
+            this.txtnfc.TabIndex = 3;
+            this.txtnfc.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            //
+            // label13
+            //
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Kh Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.Location = new System.Drawing.Point(527, 33);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(52, 24);
+            this.label13.TabIndex = 1;
+            this.label13.Text = "លេខកាត";
+            //
+            // label14
+            //
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Kh Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.Location = new System.Drawing.Point(536, 51);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(34, 24);
+            this.label14.TabIndex = 1;
+            this.label14.Text = "NFC";
+            //
             // cbposition
             // 
             this.cbposition.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
@@ -451,6 +476,7 @@
             this.Khmer,
             this.type,
             this.funct,
+            this.nfccol,
             this.regby,
             this.regdate,
             this.upby,
@@ -501,7 +527,18 @@
             this.funct.HeaderText = "Function";
             this.funct.Name = "funct";
             this.funct.ReadOnly = true;
-            // 
+            //
+            // nfccol
+            //
+            this.nfccol.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.nfccol.DefaultCellStyle = dataGridViewCellStyle10;
+            this.nfccol.HeaderText = "NFC";
+            this.nfccol.Name = "nfccol";
+            this.nfccol.ReadOnly = true;
+            this.nfccol.Visible = false;
+            this.nfccol.Width = 120;
+            //
             // regby
             // 
             this.regby.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
@@ -615,11 +652,14 @@
         private System.Windows.Forms.Label label12;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.TextBox txtkhmer;
-        private System.Windows.Forms.Label nfc;
+        private System.Windows.Forms.TextBox txtnfc;
+        private System.Windows.Forms.Label label13;
+        private System.Windows.Forms.Label label14;
         private System.Windows.Forms.DataGridViewTextBoxColumn sysno;
         private System.Windows.Forms.DataGridViewTextBoxColumn Khmer;
         private System.Windows.Forms.DataGridViewTextBoxColumn type;
         private System.Windows.Forms.DataGridViewTextBoxColumn funct;
+        private System.Windows.Forms.DataGridViewTextBoxColumn nfccol;
         private System.Windows.Forms.DataGridViewTextBoxColumn regby;
         private System.Windows.Forms.DataGridViewTextBoxColumn regdate;
         private System.Windows.Forms.DataGridViewTextBoxColumn upby;
