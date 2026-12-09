@@ -1,0 +1,18 @@
+ - 26-1101462 : Stock not enough : 3048|UL10272-26 VLT(7/0.16)(HR)AMP
+ - 26-1101783 : Stock not enough : 0335|9-292112-1, 0650|2355088-8
+ - 26-1101980 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1101981 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1101986 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1101989 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102003 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102004 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+Operation cancelled by user.
+The statement has been terminated.
+ - 26-1102070 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102084 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102085 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102133 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102135 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102145 : Execution Timeout Expired.  The timeout period elapsed prior to completion of the operation or the server is not responding.
+ - 26-1102193 : Stock not enough : 3354|UL11079-26 WHT(7/0.16)(HR)JST
+ - 26-1103042 : Stock not enough : 0017|08CZ-6H, 0665|25GX-6S
