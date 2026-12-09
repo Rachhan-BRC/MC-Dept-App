@@ -20,7 +20,7 @@ namespace MachineDeptApp.Inventory.MCNM
     //  - ទិន្នន័យឡាប៊ែល (Label Data) : every label of the codes shown, the deleted ones too (pink). Print label reprints the chosen one.
     //  - Export Excel : the template Template\MCNMInventoryReportTemplate.xlsx, made like this form (InventoryReportExcel) :
     //    "Inv vs OBS" (the tiles and every code) and "All-Inventory Data" (every label)
-    //The numbers are the ones of the view vwMCNMInventoryCompareOBS (SQL\vwMCNMInventoryCompareOBS.sql). As in the RM report there is
+    //The view MCA_DB.dbo.vw_GetMC_MCNMInventoryVsOBS (Inventory\MCNM\MCNMInventory_CreateView.sql) gives the same numbers. As in the RM report there is
     //no date range : every Active label counts, so the labels of an old stock count must be deleted before a new one.
     //RM Type = PEDeptDB.dbo.tbRawMaterial.Type (as the RM report), else the type on the label / in OBS.
     //OBS stock is "now"; it is read again by Calculate / F5, and when the tab is shown again after 2 minutes.

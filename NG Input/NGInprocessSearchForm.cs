@@ -1,6 +1,5 @@
 ﻿using MachineDeptApp.MsgClass;
 using System;
-using System.Collections.Generic;
 using System.Data;
 using System.Data.SqlClient;
 using System.Linq;
@@ -310,15 +309,19 @@ namespace MachineDeptApp.NG_Input
                     "\nLEFT JOIN (SELECT * FROM tbPOSDetailofMC) T2 ON TBNG.PosCNo=T2.PosCNo " +
                     "\nLEFT JOIN (SELECT * FROM tbMasterItem WHERE ItemType = 'Material') TBMaster ON TBNG.RMCode=TBMaster.ItemCode " +
                     "\nLEFT JOIN (SELECT  MAX(SysNo) AS SDNo,POSNo FROM tbSDAllocateStock GROUP BY POSNo) TBSD ON TBNG.PosCNo = TBSD.POSNo " +
-                    //SD last receive date: one row per SD Doc + POS (an SD Doc has many item lines -> without GROUP BY every NG row was repeated)
-                    "\nLEFT JOIN (SELECT H.DocumentNo, H.POSNo, MAX(D.LastRDate) AS SDLastTransfer FROM tbSDAllocateReturnH H " +
-                    "\r\nLEFT JOIN (SELECT DocumentNo, MAX(LastRDate) AS LastRDate FROM vw_SDRecInfo GROUP BY DocumentNo) D ON H.DocumentNo = D.DocumentNo " +
-                    "\r\nWHERE H.DocumentNo LIKE 'SD%' GROUP BY H.DocumentNo, H.POSNo) T5 ON TBSD.SDNo=T5.DocumentNo AND TBSD.POSNo = T5.POSNo  \n" + SQLConds;
-                //MAXDOP 1: a parallel plan on vw_SDRecInfo can run for minutes (Execution Timeout); serial runs in a few seconds
-                SQLQuery += " ORDER BY PosCNo ASC, MCSeqNo ASC, ItemCode ASC OPTION (MAXDOP 1)";
-                //Console.WriteLine(SQLQuery);
+                    "\nLEFT JOIN (SELECT H.DocumentNo, POSNo, D.LastRDate AS SDLastTransfer FROM tbSDAllocateReturnH H " +
+                    "\r\nLEFT JOIN " +
+                    "\r\n(" +
+                    "\r\n\tSELECT F.[DocumentNo], MAX(R.[LastRDate]) AS [LastRDate], COUNT(F.Code) AS TTLItems , " +
+                    "\r\n\tCOUNT(R.[LastRDate]) TTLRec, COUNT(N.[LastRDate]) TTLNotYet FROM vw_SDRecInfo F " +
+                    "\r\n\tLEFT JOIN vw_SDRecInfo R ON  F.[DocumentNo] = R.[DocumentNo] AND R.[LastRDate] IS NOT NULL " +
+                    "\r\n\tLEFT JOIN vw_SDRecInfo N ON  F.[DocumentNo] = N.[DocumentNo] AND N.[LastRDate] IS NULL " +
+                    "\r\n\tGROUP BY F.[DocumentNo] " +
+                    "\r\n) D ON H.DocumentNo = D.DocumentNo AND D.TTLItems = D.TTLRec " +
+                    "\r\nWHERE H.[DocumentNo] LIKE 'SD%') T5 ON TBSD.SDNo=T5.DocumentNo AND TBSD.POSNo = T5.POSNo  \n" + SQLConds;
+                SQLQuery += " ORDER BY PosCNo ASC, MCSeqNo ASC, ItemCode ASC";
+                Console.WriteLine(SQLQuery);
                 SqlDataAdapter sda = new SqlDataAdapter(SQLQuery, cnn.con);
-                sda.SelectCommand.CommandTimeout = 120;
                 sda.Fill(dtSearchResult);
             }
             catch (Exception ex)
@@ -348,13 +351,12 @@ namespace MachineDeptApp.NG_Input
                 DataTable dtOBS = new DataTable();
                 try
                 {
-                    //Latest price is optional: an item with no price yet still keeps MatCalcFlag/MatTypeName (price 0)
-                    string SQLQuery = "SELECT T1.ItemCode, ItemName, T2.EffDate , COALESCE(T2.UnitPrice,0) AS UnitPrice, MatCalcFlag, MatTypeName FROM " +
+                    string SQLQuery = "SELECT T1.ItemCode, ItemName, T3.EffDate , COALESCE(T2.UnitPrice,0) AS UnitPrice, MatCalcFlag, MatTypeName FROM " +
                         "\n(SELECT ItemCode, ItemName, MatCalcFlag, MatTypeCode FROM mstitem WHERE DelFlag=0 AND ItemType=2) T1 " +
-                        "\nLEFT JOIN (SELECT P.ItemCode, P.UnitPrice, P.EffDate FROM mstpurchaseprice P " +
-                        "\n\tINNER JOIN (SELECT ItemCode, MAX(EffDate) AS EffDate FROM mstpurchaseprice WHERE DelFlag=0 GROUP BY ItemCode) T3 " +
-                        "\n\tON P.ItemCode=T3.ItemCode AND P.EffDate=T3.EffDate WHERE P.DelFlag=0) T2 " +
+                        "\nLEFT JOIN (SELECT ItemCode, UnitPrice, EffDate FROM mstpurchaseprice WHERE DelFlag=0) T2 " +
                         "\nON T1.ItemCode=T2.ItemCode " +
+                        "\nINNER JOIN (SELECT ItemCode, MAX(EffDate) AS EffDate FROM mstpurchaseprice WHERE DelFlag=0 GROUP BY ItemCode) T3 " +
+                        "\nON T2.ItemCode=T3.ItemCode AND T2.EffDate=T3.EffDate " +
                         "\nLEFT JOIN (SELECT * FROM MstMatType WHERE DelFlag = 0) T4 ON T1.MatTypeCode=T4.MatTypeCode " +
                         "\nWHERE T1.ItemCode IN (" + RMCodeIN + ") " +
                         "\nORDER BY ItemCode ASC ";
@@ -371,29 +373,24 @@ namespace MachineDeptApp.NG_Input
                 dtSearchResult.Columns.Add("UP");
                 dtSearchResult.Columns.Add("Amount");
                 dtSearchResult.Columns.Add("SpacialCase");
-                //Index OBS rows by ItemCode (first row wins) instead of scanning all of them for every search row
-                Dictionary<string, DataRow> OBSByCode = new Dictionary<string, DataRow>();
-                foreach (DataRow rowOBS in dtOBS.Rows)
-                {
-                    string ItemCode = rowOBS["ItemCode"].ToString();
-                    if (OBSByCode.ContainsKey(ItemCode) == false)
-                        OBSByCode.Add(ItemCode, rowOBS);
-                }
                 foreach (DataRow row in dtSearchResult.Rows)
                 {
                     double UP = 0;
                     double Amount = 0;
                     string Spacial = "";
                     string RMCode = row["RMCode"].ToString();
-                    DataRow rowOBS;
-                    if (OBSByCode.TryGetValue(RMCode, out rowOBS))
+                    foreach (DataRow rowOBS in dtOBS.Rows)
                     {
-                        UP = Convert.ToDouble(rowOBS["UnitPrice"]);
-                        UP = Convert.ToDouble(UP.ToString("N4"));
-                        Amount = (Convert.ToDouble(row["TotalQty"].ToString())) * UP;
-                        Amount = Convert.ToDouble(Amount.ToString("N3"));
-                        if (Convert.ToDouble(RMCode.Substring(RMCode.Length - 4, 4)) > 2000 && rowOBS["MatCalcFlag"].ToString() == "1" && rowOBS["MatTypeName"].ToString() == "Other")
-                            Spacial = "Tube";
+                        if ( RMCode == rowOBS["ItemCode"].ToString())
+                        {
+                            UP = NumberOf(rowOBS["UnitPrice"]);
+                            UP = Convert.ToDouble(UP.ToString("N4"));
+                            Amount = NumberOf(row["TotalQty"]) * UP;
+                            Amount = Convert.ToDouble(Amount.ToString("N3"));
+                            if (Convert.ToDouble(RMCode.Substring(RMCode.Length - 4, 4)) > 2000 && rowOBS["MatCalcFlag"].ToString() == "1" && rowOBS["MatTypeName"].ToString() == "Other")
+                                Spacial = "Tube";
+                            break;
+                        }
                     }
                     row["UP"] = UP;
                     row["Amount"] = Amount;
@@ -406,66 +403,49 @@ namespace MachineDeptApp.NG_Input
             //Add to DGV 
             if (ErrorText.Trim() == "" && dtSearchResult.Rows.Count > 0)
             {
-                //Build all rows first, then add them in one go (adding row by row took minutes for "ALL" and froze the screen)
-                int cChk = dgvSearchResult.Columns["ChkForPrint"].Index;
-                int cDelDate = dgvSearchResult.Columns["PosPDelDate"].Index;
-                int cPosCNo = dgvSearchResult.Columns["PosCNo"].Index;
-                int cMCSeqNo = dgvSearchResult.Columns["MCSeqNo"].Index;
-                int cMCName = dgvSearchResult.Columns["MCName"].Index;
-                int cRMCode = dgvSearchResult.Columns["RMCode"].Index;
-                int cRMName = dgvSearchResult.Columns["RMName"].Index;
-                int cQty = dgvSearchResult.Columns["Qty"].Index;
-                int cStatus = dgvSearchResult.Columns["PrintStatus"].Index;
-                int cRegDate = dgvSearchResult.Columns["RegDate"].Index;
-                int cSDLastRec = dgvSearchResult.Columns["SDLastRecDate"].Index;
-                int cUP = dgvSearchResult.Columns["UP"].Index;
-                int cAmount = dgvSearchResult.Columns["Amount"].Index;
-                int cSpacial = dgvSearchResult.Columns["SpacialCase"].Index;
-
-                DataGridViewRow[] dgvRows = new DataGridViewRow[dtSearchResult.Rows.Count];
-                for (int i = 0; i < dtSearchResult.Rows.Count; i++)
+                foreach (DataRow row in dtSearchResult.Rows)
                 {
-                    DataRow row = dtSearchResult.Rows[i];
-                    object[] Values = new object[dgvSearchResult.Columns.Count];
-                    Values[cChk] = false;
-
+                    dgvSearchResult.Rows.Add();
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["ChkForPrint"].Value = false;
                     Nullable<DateTime> DelDate = null;
                     if (row["PosPDelDate"].ToString() != "")
                         DelDate = Convert.ToDateTime(row["PosPDelDate"]);
-                    Values[cDelDate] = DelDate;
-                    Values[cPosCNo] = row["PosCNo"].ToString();
-                    Values[cMCSeqNo] = row["MCSeqNo"].ToString();
-                    Values[cMCName] = row["MCName"].ToString();
-                    Values[cRMCode] = row["RMCode"].ToString();
-                    Values[cRMName] = row["ItemName"].ToString();
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["PosPDelDate"].Value = DelDate;
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["PosCNo"].Value = row["PosCNo"].ToString();
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["MCSeqNo"].Value = row["MCSeqNo"].ToString();
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["MCName"].Value = row["MCName"].ToString();
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["RMCode"].Value = row["RMCode"].ToString();
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["RMName"].Value = row["ItemName"].ToString();
 
-                    double Qty = Convert.ToDouble(row["TotalQty"]);
+                    double Qty = NumberOf(row["TotalQty"]);
                     Qty = Convert.ToDouble(Qty.ToString("N4"));
-                    Values[cQty] = Qty;
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["Qty"].Value = Qty;
 
                     string Status = "NOT YET";
                     if (row["ReqStatus"].ToString() == "1")
                     {
                         Status = "OK";
                     }
-                    Values[cStatus] = Status;
-                    Values[cRegDate] = Convert.ToDateTime(row["RegDate"]);
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["PrintStatus"].Value = Status;
+
+                    Nullable<DateTime> RegDate = null;
+                    if (row["RegDate"].ToString() != "")
+                        RegDate = Convert.ToDateTime(row["RegDate"]);
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["RegDate"].Value = RegDate;
 
                     Nullable<DateTime> SDLastRec = null;
                     if (row["SDLastTransfer"].ToString() != "")
                         SDLastRec = Convert.ToDateTime(row["SDLastTransfer"]);
-                    Values[cSDLastRec] = SDLastRec;
-                    Values[cUP] = Convert.ToDouble(row["UP"]);
-                    Values[cAmount] = Convert.ToDouble(row["Amount"]);
-                    Values[cSpacial] = row["SpacialCase"];
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["SDLastRecDate"].Value = SDLastRec;
 
-                    DataGridViewRow dgvRow = (DataGridViewRow)dgvSearchResult.RowTemplate.Clone();
-                    dgvRow.CreateCells(dgvSearchResult, Values);
-                    dgvRows[i] = dgvRow;
+                    double UP = NumberOf(row["UP"]);
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["UP"].Value = UP;
+
+                    double Amount = NumberOf(row["Amount"]);
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["Amount"].Value = Amount;
+
+                    dgvSearchResult.Rows[dgvSearchResult.Rows.Count - 1].Cells["SpacialCase"].Value = row["SpacialCase"];
                 }
-                dgvSearchResult.Visible = false;
-                dgvSearchResult.Rows.AddRange(dgvRows);
-                dgvSearchResult.Visible = true;
             }
 
             Cursor = Cursors.Default;
@@ -657,7 +637,6 @@ namespace MachineDeptApp.NG_Input
                     DataTable dtPOSAndMCIN = new DataTable();
                     DataTable dtPOSStock = new DataTable();
                     DataTable dtOtherStock = new DataTable();
-                    DataTable dtMasterRM = new DataTable();
                     string RMCodeIN = "";
                     try
                     {
@@ -730,12 +709,6 @@ namespace MachineDeptApp.NG_Input
                             sda = new SqlDataAdapter(SQLQuery, cnn.con);
                             sda.Fill(dtOtherStock);
 
-                            //Local master: backup Name/Type for items OBS does not return
-                            SQLQuery = "SELECT ItemCode, ItemName, RMTypeName FROM tbMasterItem " +
-                                                            "\nWHERE ItemType='Material' AND ItemCode IN (" + RMCodeIN + ")";
-                            sda = new SqlDataAdapter(SQLQuery, cnn.con);
-                            sda.Fill(dtMasterRM);
-
                         }
                     }
                     catch (Exception ex)
@@ -758,11 +731,10 @@ namespace MachineDeptApp.NG_Input
                                      "\n(SELECT * FROM mstitem WHERE DelFlag=0 AND ItemType=2) T1 " +
                                      "\nLEFT JOIN (SELECT * FROM MstMatType) T2 " +
                                      "\nON T1.MatTypeCode=T2.MatTypeCode " +
-                                     //Latest price is optional: a new item with no price yet still keeps its name, maker and type (price 0)
-                                     "\nLEFT JOIN (SELECT P.ItemCode, P.UnitPrice FROM mstpurchaseprice P " +
-                                     "\n\tINNER JOIN (SELECT ItemCode, MAX(EffDate) AS EffDate FROM mstpurchaseprice GROUP BY ItemCode) T4 " +
-                                     "\n\tON P.ItemCode=T4.ItemCode AND P.EffDate=T4.EffDate) T3 " +
+                                     "\nLEFT JOIN (SELECT ItemCode, EffDate, UnitPrice FROM mstpurchaseprice) T3 " +
                                      "\nON T1.ItemCode=T3.ItemCode " +
+                                     "\nLEFT JOIN (SELECT ItemCode, MAX(EffDate) AS EffDate FROM mstpurchaseprice GROUP BY ItemCode) T4 " +
+                                     "\nON T3.ItemCode=T4.ItemCode AND T3.EffDate=T4.EffDate " +
                                      "\nWHERE T1.ItemCode IN (" + RMCodeIN + ") " +
                                      "\nORDER BY RMCode ASC ";
                                 //Console.WriteLine(SQLQuery);
@@ -778,7 +750,7 @@ namespace MachineDeptApp.NG_Input
                             foreach (DataRow row in dtNGQtyTemp.Rows)
                             {
                                 string RMCode = row["RMCode"].ToString();
-                                double Qty = Convert.ToDouble(row["Qty"]);
+                                double Qty = NumberOf(row["Qty"]);
                                 int Found = 0;
                                 foreach (DataRow rowOBS in dtOBSRM.Rows)
                                 {
@@ -793,15 +765,6 @@ namespace MachineDeptApp.NG_Input
                                 {
                                     dtOBSRM.Rows.Add();
                                     dtOBSRM.Rows[dtOBSRM.Rows.Count - 1]["RMCode"] = RMCode;
-                                    foreach (DataRow rowMst in dtMasterRM.Rows)
-                                    {
-                                        if (RMCode == rowMst["ItemCode"].ToString())
-                                        {
-                                            dtOBSRM.Rows[dtOBSRM.Rows.Count - 1]["ItemName"] = rowMst["ItemName"].ToString();
-                                            dtOBSRM.Rows[dtOBSRM.Rows.Count - 1]["MatTypeName"] = rowMst["RMTypeName"].ToString();
-                                            break;
-                                        }
-                                    }
                                     dtOBSRM.Rows[dtOBSRM.Rows.Count - 1]["MatCalcFlag"] = 0;
                                     dtOBSRM.Rows[dtOBSRM.Rows.Count - 1]["UnitPrice"] = 0;
                                     dtOBSRM.Rows[dtOBSRM.Rows.Count - 1]["Qty"] = Qty;
@@ -819,9 +782,9 @@ namespace MachineDeptApp.NG_Input
                             string NotEnoughStock = "";
                             foreach (DataRow row in dtNGQtyTemp.Rows)
                             {
-                                string RMCode = row["RMCode"].ToString();
-                                string RMName = row["ItemName"].ToString();
-                                double NGQty = Convert.ToDouble(row["Qty"]);
+                                string RMCode = TextOf(row["RMCode"]);
+                                string RMName = TextOf(row["ItemName"]);
+                                double NGQty = NumberOf(row["Qty"]);
                                 double StockOutRemain = NGQty;
 
                                 //POS
@@ -829,10 +792,10 @@ namespace MachineDeptApp.NG_Input
                                 {
                                     if (StockOutRemain > 0)
                                     {
-                                        if (RMCode == rowPOS["Code"].ToString() && Convert.ToDouble(rowPOS["StockValue"].ToString()) > 0)
+                                        if (RMCode == TextOf(rowPOS["Code"]) && NumberOf(rowPOS["StockValue"]) > 0)
                                         {
-                                            string LotOrPOSNo = rowPOS["LotNo"].ToString();
-                                            double StockRemain = Convert.ToDouble(rowPOS["StockValue"].ToString());
+                                            string LotOrPOSNo = TextOf(rowPOS["LotNo"]);
+                                            double StockRemain = NumberOf(rowPOS["StockValue"]);
                                             if (StockRemain >= StockOutRemain)
                                             {
                                                 dtCuttingStock.Rows.Add();
@@ -865,10 +828,10 @@ namespace MachineDeptApp.NG_Input
                                 {
                                     if (StockOutRemain > 0)
                                     {
-                                        if (RMCode == rowOther["Code"].ToString() && Convert.ToDouble(rowOther["StockValue"].ToString()) > 0)
+                                        if (RMCode == TextOf(rowOther["Code"]) && NumberOf(rowOther["StockValue"]) > 0)
                                         {
                                             string LotOrPOSNo = "";
-                                            double StockRemain = Convert.ToDouble(rowOther["StockValue"].ToString());
+                                            double StockRemain = NumberOf(rowOther["StockValue"]);
                                             if (StockRemain >= StockOutRemain)
                                             {
                                                 dtCuttingStock.Rows.Add();
@@ -979,8 +942,8 @@ namespace MachineDeptApp.NG_Input
                                     cmd.Parameters.AddWithValue("@Cd", row["Code"].ToString());
                                     cmd.Parameters.AddWithValue("@Rmd", row["RMName"].ToString());
                                     cmd.Parameters.AddWithValue("@Rqty", 0);
-                                    cmd.Parameters.AddWithValue("@Tqty", Convert.ToDouble(row["Qty"].ToString()));
-                                    cmd.Parameters.AddWithValue("@SV", Convert.ToDouble(row["Qty"].ToString()) * (-1));
+                                    cmd.Parameters.AddWithValue("@Tqty", NumberOf(row["Qty"]));
+                                    cmd.Parameters.AddWithValue("@SV", NumberOf(row["Qty"]) * (-1));
                                     cmd.Parameters.AddWithValue("@Rd", RegDate);
                                     cmd.Parameters.AddWithValue("@Rb", RegBy);
                                     cmd.Parameters.AddWithValue("@Cs", 0);
@@ -1002,30 +965,30 @@ namespace MachineDeptApp.NG_Input
                                     int Found = 0;
                                     foreach (DataRow rowFPE in dtForPrintExcel.Rows)
                                     {
-                                        if (row["RMCode"].ToString() == rowFPE["RMCode"].ToString())
+                                        if (TextOf(row["RMCode"]) == TextOf(rowFPE["RMCode"]))
                                         {
                                             Found++;
-                                            rowFPE["Qty"] = Convert.ToDouble(rowFPE["Qty"]) + Convert.ToDouble(row["Qty"]);
+                                            rowFPE["Qty"] = NumberOf(rowFPE["Qty"]) + NumberOf(row["Qty"]);
                                             break;
                                         }
                                     }
                                     if (Found == 0)
                                     {
                                         dtForPrintExcel.Rows.Add();
-                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["RMCode"] = row["RMCode"].ToString();
-                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["ItemName"] = row["ItemName"].ToString();
-                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["MatTypeName"] = row["MatTypeName"].ToString();
-                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["MatCalcFlag"] = row["MatCalcFlag"].ToString();
-                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["Maker"] = row["Maker"].ToString();
-                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["UnitPrice"] = Convert.ToDouble(row["UnitPrice"].ToString());
-                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["Qty"] = Convert.ToDouble(row["Qty"].ToString());
+                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["RMCode"] = TextOf(row["RMCode"]);
+                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["ItemName"] = TextOf(row["ItemName"]);
+                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["MatTypeName"] = TextOf(row["MatTypeName"]);
+                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["MatCalcFlag"] = TextOf(row["MatCalcFlag"]);
+                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["Maker"] = TextOf(row["Maker"]);
+                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["UnitPrice"] = NumberOf(row["UnitPrice"]);
+                                        dtForPrintExcel.Rows[dtForPrintExcel.Rows.Count - 1]["Qty"] = NumberOf(row["Qty"]);
                                     }
                                     dtForPrintExcel.AcceptChanges();
                                 }
                                 //Delete Less than 0.5
                                 for (int row = dtForPrintExcel.Rows.Count - 1; row > -1; row--)
                                 {
-                                    if (Convert.ToDouble(dtForPrintExcel.Rows[row]["Qty"]) < 0.50)
+                                    if (NumberOf(dtForPrintExcel.Rows[row]["Qty"]) < 0.50)
                                     {
                                         dtForPrintExcel.Rows.RemoveAt(row);
                                     }
@@ -1100,12 +1063,12 @@ namespace MachineDeptApp.NG_Input
                                 if (row["MatCalcFlag"].ToString() == "0")
                                 {
                                     worksheetCountable.Cells[WriteCellsIndex, 1] = (WriteCellsIndex - 14) + 1;
-                                    worksheetCountable.Cells[WriteCellsIndex, 4] = row["RMCode"].ToString();
-                                    worksheetCountable.Cells[WriteCellsIndex, 5] = row["ItemName"].ToString();
-                                    worksheetCountable.Cells[WriteCellsIndex, 7] = row["Maker"].ToString();
-                                    worksheetCountable.Cells[WriteCellsIndex, 8] = row["MatTypeName"].ToString();
-                                    worksheetCountable.Cells[WriteCellsIndex, 9] = row["Qty"].ToString();
-                                    worksheetCountable.Cells[WriteCellsIndex, 10] = row["UnitPrice"].ToString();
+                                    worksheetCountable.Cells[WriteCellsIndex, 4] = TextOf(row["RMCode"]);
+                                    worksheetCountable.Cells[WriteCellsIndex, 5] = TextOf(row["ItemName"]);
+                                    worksheetCountable.Cells[WriteCellsIndex, 7] = TextOf(row["Maker"]);
+                                    worksheetCountable.Cells[WriteCellsIndex, 8] = TextOf(row["MatTypeName"]);
+                                    worksheetCountable.Cells[WriteCellsIndex, 9] = NumberOf(row["Qty"]);
+                                    worksheetCountable.Cells[WriteCellsIndex, 10] = NumberOf(row["UnitPrice"]);
                                     worksheetCountable.Cells[WriteCellsIndex, 11] = "=I" + WriteCellsIndex + "*J" + WriteCellsIndex;
 
                                     WriteCellsIndex = WriteCellsIndex + 1;
@@ -1122,12 +1085,12 @@ namespace MachineDeptApp.NG_Input
                                 if (row["MatCalcFlag"].ToString() == "0")
                                 {
                                     worksheetCountable.Cells[14, 1] = 1;
-                                    worksheetCountable.Cells[14, 4] = row["RMCode"].ToString();
-                                    worksheetCountable.Cells[14, 5] = row["ItemName"].ToString();
-                                    worksheetCountable.Cells[14, 7] = row["Maker"].ToString();
-                                    worksheetCountable.Cells[14, 8] = row["MatTypeName"].ToString();
-                                    worksheetCountable.Cells[14, 9] = row["Qty"].ToString();
-                                    worksheetCountable.Cells[14, 10] = row["UnitPrice"].ToString();
+                                    worksheetCountable.Cells[14, 4] = TextOf(row["RMCode"]);
+                                    worksheetCountable.Cells[14, 5] = TextOf(row["ItemName"]);
+                                    worksheetCountable.Cells[14, 7] = TextOf(row["Maker"]);
+                                    worksheetCountable.Cells[14, 8] = TextOf(row["MatTypeName"]);
+                                    worksheetCountable.Cells[14, 9] = NumberOf(row["Qty"]);
+                                    worksheetCountable.Cells[14, 10] = NumberOf(row["UnitPrice"]);
                                     worksheetCountable.Cells[14, 11] = "=I14*J14";
 
                                 }
@@ -1168,12 +1131,12 @@ namespace MachineDeptApp.NG_Input
                                 if (row["MatCalcFlag"].ToString() != "0")
                                 {
                                     worksheetUncountable.Cells[WriteCellsIndex, 1] = (WriteCellsIndex - 14) + 1;
-                                    worksheetUncountable.Cells[WriteCellsIndex, 4] = row["RMCode"].ToString();
-                                    worksheetUncountable.Cells[WriteCellsIndex, 5] = row["ItemName"].ToString();
-                                    worksheetUncountable.Cells[WriteCellsIndex, 7] = row["Maker"].ToString();
-                                    worksheetUncountable.Cells[WriteCellsIndex, 8] = row["MatTypeName"].ToString();
-                                    worksheetUncountable.Cells[WriteCellsIndex, 9] = row["Qty"].ToString();
-                                    worksheetUncountable.Cells[WriteCellsIndex, 10] = row["UnitPrice"].ToString();
+                                    worksheetUncountable.Cells[WriteCellsIndex, 4] = TextOf(row["RMCode"]);
+                                    worksheetUncountable.Cells[WriteCellsIndex, 5] = TextOf(row["ItemName"]);
+                                    worksheetUncountable.Cells[WriteCellsIndex, 7] = TextOf(row["Maker"]);
+                                    worksheetUncountable.Cells[WriteCellsIndex, 8] = TextOf(row["MatTypeName"]);
+                                    worksheetUncountable.Cells[WriteCellsIndex, 9] = NumberOf(row["Qty"]);
+                                    worksheetUncountable.Cells[WriteCellsIndex, 10] = NumberOf(row["UnitPrice"]);
                                     worksheetUncountable.Cells[WriteCellsIndex, 11] = "=I" + WriteCellsIndex + "*J" + WriteCellsIndex;
 
                                     WriteCellsIndex = WriteCellsIndex + 1;
@@ -1191,12 +1154,12 @@ namespace MachineDeptApp.NG_Input
                                 if (row["MatCalcFlag"].ToString() != "0")
                                 {
                                     worksheetUncountable.Cells[14, 1] = 1;
-                                    worksheetUncountable.Cells[14, 4] = row["RMCode"].ToString();
-                                    worksheetUncountable.Cells[14, 5] = row["ItemName"].ToString();
-                                    worksheetUncountable.Cells[14, 7] = row["Maker"].ToString();
-                                    worksheetUncountable.Cells[14, 8] = row["MatTypeName"].ToString();
-                                    worksheetUncountable.Cells[14, 9] = row["Qty"].ToString();
-                                    worksheetUncountable.Cells[14, 10] = row["UnitPrice"].ToString();
+                                    worksheetUncountable.Cells[14, 4] = TextOf(row["RMCode"]);
+                                    worksheetUncountable.Cells[14, 5] = TextOf(row["ItemName"]);
+                                    worksheetUncountable.Cells[14, 7] = TextOf(row["Maker"]);
+                                    worksheetUncountable.Cells[14, 8] = TextOf(row["MatTypeName"]);
+                                    worksheetUncountable.Cells[14, 9] = NumberOf(row["Qty"]);
+                                    worksheetUncountable.Cells[14, 10] = NumberOf(row["UnitPrice"]);
                                     worksheetUncountable.Cells[14, 11] = "=I14*J14";
                                 }
                             }
@@ -1325,6 +1288,25 @@ namespace MachineDeptApp.NG_Input
             dtForPrintExcel.Columns.Add("MatTypeName");
             dtForPrintExcel.Columns.Add("Qty");
             dtForPrintExcel.Columns.Add("UnitPrice");
+        }
+
+        //A value of the database as text : NULL -> ""
+        private static string TextOf(object Value)
+        {
+            return Value == null || Value is DBNull ? "" : Value.ToString();
+        }
+
+        //A value of the database as a number : NULL, "" or not a number -> 0 (Convert.ToDouble crashes on NULL)
+        private static double NumberOf(object Value)
+        {
+            if (Value == null || Value is DBNull)
+                return 0;
+            if (Value is string)
+            {
+                double Number;
+                return double.TryParse((string)Value, out Number) ? Number : 0;
+            }
+            return Convert.ToDouble(Value);
         }
     }
 }
