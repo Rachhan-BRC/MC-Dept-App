@@ -5,6 +5,7 @@ using MachineDeptApp.Inventory;
 using MachineDeptApp.Inventory.Inprocess;
 using MachineDeptApp.Inventory.KIT;
 using MachineDeptApp.Inventory.MC_SD;
+using MachineDeptApp.Inventory.MCNM;
 using MachineDeptApp.MCPlans;
 using MachineDeptApp.MCReportTrackingResult;
 using MachineDeptApp.MCSDControl;
@@ -1848,6 +1849,98 @@ namespace MachineDeptApp
                     dtOpenForm.Rows.Add("InprocessInventoryDataForm", "ទិន្នន័យរាប់ស្តុក (MC Inprocess)");
                 }
             }
+            if (currentClkNode.Text == "បញ្ចូលរាប់ស្តុក (MCNM)")
+            {
+                //Check if already open >> Focus on that Form
+                int FoundOpened = 0;
+                for (int i = 0; i < dtOpenForm.Rows.Count; i++)
+                {
+                    if (treeViewMenu.SelectedNode.Text.ToString() == dtOpenForm.Rows[i][1].ToString())
+                    {
+                        tabControlOpenForm.SelectedIndex = i;
+                        FoundOpened++;
+                        break;
+                    }
+                }
+
+                if (FoundOpened == 0)
+                {
+                    MCNMInventoryInputForm Uf = new MCNMInventoryInputForm();
+                    Uf.MdiParent = MenuFormV2.ActiveForm;
+                    Uf.Show();
+                    tabControlOpenForm.TabPages.Add("បញ្ចូលរាប់ស្តុក (MCNM)");
+                    dtOpenForm.Rows.Add("MCNMInventoryInputForm", "បញ្ចូលរាប់ស្តុក (MCNM)");
+                }
+            }
+            if (currentClkNode.Text == "កែប្រែ/លុបរាប់ស្តុក (MCNM)")
+            {
+                //Check if already open >> Focus on that Form
+                int FoundOpened = 0;
+                for (int i = 0; i < dtOpenForm.Rows.Count; i++)
+                {
+                    if (treeViewMenu.SelectedNode.Text.ToString() == dtOpenForm.Rows[i][1].ToString())
+                    {
+                        tabControlOpenForm.SelectedIndex = i;
+                        FoundOpened++;
+                        break;
+                    }
+                }
+
+                if (FoundOpened == 0)
+                {
+                    MCNMInventoryScanEditForm Uf = new MCNMInventoryScanEditForm();
+                    Uf.MdiParent = MenuFormV2.ActiveForm;
+                    Uf.Show();
+                    tabControlOpenForm.TabPages.Add("កែប្រែ/លុបរាប់ស្តុក (MCNM)");
+                    dtOpenForm.Rows.Add("MCNMInventoryScanEditForm", "កែប្រែ/លុបរាប់ស្តុក (MCNM)");
+                }
+            }
+            if (currentClkNode.Text == "ទិន្នន័យរាប់ស្តុក (MCNM)")
+            {
+                //Check if already open >> Focus on that Form
+                int FoundOpened = 0;
+                for (int i = 0; i < dtOpenForm.Rows.Count; i++)
+                {
+                    if (treeViewMenu.SelectedNode.Text.ToString() == dtOpenForm.Rows[i][1].ToString())
+                    {
+                        tabControlOpenForm.SelectedIndex = i;
+                        FoundOpened++;
+                        break;
+                    }
+                }
+
+                if (FoundOpened == 0)
+                {
+                    MCNMInventoryListForm Uf = new MCNMInventoryListForm();
+                    Uf.MdiParent = MenuFormV2.ActiveForm;
+                    Uf.Show();
+                    tabControlOpenForm.TabPages.Add("ទិន្នន័យរាប់ស្តុក (MCNM)");
+                    dtOpenForm.Rows.Add("MCNMInventoryListForm", "ទិន្នន័យរាប់ស្តុក (MCNM)");
+                }
+            }
+            if (currentClkNode.Text == "របាយការណ៍រាប់ស្តុក (MCNM)")
+            {
+                //Check if already open >> Focus on that Form
+                int FoundOpened = 0;
+                for (int i = 0; i < dtOpenForm.Rows.Count; i++)
+                {
+                    if (treeViewMenu.SelectedNode.Text.ToString() == dtOpenForm.Rows[i][1].ToString())
+                    {
+                        tabControlOpenForm.SelectedIndex = i;
+                        FoundOpened++;
+                        break;
+                    }
+                }
+
+                if (FoundOpened == 0)
+                {
+                    MCNMInventoryReportForm Uf = new MCNMInventoryReportForm();
+                    Uf.MdiParent = MenuFormV2.ActiveForm;
+                    Uf.Show();
+                    tabControlOpenForm.TabPages.Add("របាយការណ៍រាប់ស្តុក (MCNM)");
+                    dtOpenForm.Rows.Add("MCNMInventoryReportForm", "របាយការណ៍រាប់ស្តុក (MCNM)");
+                }
+            }
             if (currentClkNode.Text == "Combine Inventory")
             {
                 //Check if already open >> Focus on that Form
@@ -2765,6 +2858,7 @@ namespace MachineDeptApp
             dtChildRoot.Rows.Add(7, "MC Kitting Inventory", "");
             dtChildRoot.Rows.Add(7, "MC SD  Inventory", "");
             dtChildRoot.Rows.Add(7, "MC Inprocess Inventory", "");
+            dtChildRoot.Rows.Add(7, "MCNM Inventory", "");
             dtChildRoot.Rows.Add(7, "Combine Inventory", "InventoryCombineForm");
          
             //9
@@ -2869,6 +2963,12 @@ namespace MachineDeptApp
             dtChildRootofChild.Rows.Add(7, 2, "អាប់ដេតរាប់ស្តុក (MC Inprocess)", "InprocessUpdateForm");
             dtChildRootofChild.Rows.Add(7, 2, "លុបរាប់ស្តុក (MC Inprocess)", "InprocessDeleteForm");
             dtChildRootofChild.Rows.Add(7, 2, "ទិន្នន័យរាប់ស្តុក (MC Inprocess)", "InprocessInventoryDataForm");
+
+            //8,4 : OBS location MCNM (MC None Movement), cloned from the QC app's Inventory
+            dtChildRootofChild.Rows.Add(7, 3, "បញ្ចូលរាប់ស្តុក (MCNM)", "MCNMInventoryInputForm");
+            dtChildRootofChild.Rows.Add(7, 3, "កែប្រែ/លុបរាប់ស្តុក (MCNM)", "MCNMInventoryScanEditForm");
+            dtChildRootofChild.Rows.Add(7, 3, "ទិន្នន័យរាប់ស្តុក (MCNM)", "MCNMInventoryListForm");
+            dtChildRootofChild.Rows.Add(7, 3, "របាយការណ៍រាប់ស្តុក (MCNM)", "MCNMInventoryReportForm");
 
 
             foreach (DataRow row2 in dtChildRootofChild.Rows)
