@@ -729,10 +729,11 @@ namespace MachineDeptApp.NG_Input
                                      "\n(SELECT * FROM mstitem WHERE DelFlag=0 AND ItemType=2) T1 " +
                                      "\nLEFT JOIN (SELECT * FROM MstMatType) T2 " +
                                      "\nON T1.MatTypeCode=T2.MatTypeCode " +
-                                     "\nLEFT JOIN (SELECT ItemCode, EffDate, UnitPrice FROM mstpurchaseprice) T3 " +
+                                     //Latest price is optional: a new item with no price yet still keeps its name, maker and type (price 0)
+                                     "\nLEFT JOIN (SELECT P.ItemCode, P.UnitPrice FROM mstpurchaseprice P " +
+                                     "\n\tINNER JOIN (SELECT ItemCode, MAX(EffDate) AS EffDate FROM mstpurchaseprice GROUP BY ItemCode) T4 " +
+                                     "\n\tON P.ItemCode=T4.ItemCode AND P.EffDate=T4.EffDate) T3 " +
                                      "\nON T1.ItemCode=T3.ItemCode " +
-                                     "\nINNER JOIN (SELECT ItemCode, MAX(EffDate) AS EffDate FROM mstpurchaseprice GROUP BY ItemCode) T4 " +
-                                     "\nON T3.ItemCode=T4.ItemCode AND T3.EffDate=T4.EffDate " +
                                      "\nWHERE T1.ItemCode IN (" + RMCodeIN + ") " +
                                      "\nORDER BY RMCode ASC ";
                                 //Console.WriteLine(SQLQuery);
