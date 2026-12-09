@@ -36,6 +36,9 @@
     <ApplicationIcon>Boeun Rachhan System_logo.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Guna.UI2, Version=2.0.4.8, Culture=neutral, PublicKeyToken=8b9d14aa5142e261, processorArchitecture=MSIL">
+      <HintPath>packages\Guna.UI2.WinForms.2.0.4.8\lib\net472\Guna.UI2.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
       <HintPath>packages\Microsoft.Office.Interop.Excel.15.0.4795.1001\lib\net20\Microsoft.Office.Interop.Excel.dll</HintPath>
       <EmbedInteropTypes>True</EmbedInteropTypes>
@@ -203,8 +206,42 @@
     <Compile Include="MCSDControl\SDRec\OBSMatRequestImportForm.Designer.cs">
       <DependentUpon>OBSMatRequestImportForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Inventory\MCNM\InventoryExcel.cs" />
+    <Compile Include="Inventory\MCNM\InventoryLabelPrinter.cs" />
+    <Compile Include="Inventory\MCNM\InventoryReportExcel.cs" />
+    <Compile Include="Inventory\MCNM\InventoryRowActions.cs" />
+    <Compile Include="Inventory\MCNM\InventoryUi.cs" />
+    <Compile Include="Inventory\MCNM\MaterialSuggestBox.cs" />
+    <Compile Include="Inventory\MCNM\MCNMInventoryData.cs" />
+    <Compile Include="Inventory\MCNM\MCNMInventoryInputForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\MCNM\MCNMInventoryInputForm.Designer.cs">
+      <DependentUpon>MCNMInventoryInputForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\MCNM\MCNMInventoryListForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\MCNM\MCNMInventoryListForm.Designer.cs">
+      <DependentUpon>MCNMInventoryListForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\MCNM\MCNMInventoryReportForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\MCNM\MCNMInventoryReportForm.Designer.cs">
+      <DependentUpon>MCNMInventoryReportForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Inventory\MCNM\MCNMInventoryScanEditForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Inventory\MCNM\MCNMInventoryScanEditForm.Designer.cs">
+      <DependentUpon>MCNMInventoryScanEditForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="OtherClass\ConsoleDatatableClass.cs" />
     <Compile Include="OtherClass\OBSMatReqPrintClass.cs" />
+    <Compile Include="OtherClass\SafeGradientPanel.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="SemiPress\MasterLabeSemiPrint.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1089,6 +1126,18 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Inventory\MC_SD\MCSDCountingForm.resx">
       <DependentUpon>MCSDCountingForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\MCNM\MCNMInventoryInputForm.resx">
+      <DependentUpon>MCNMInventoryInputForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\MCNM\MCNMInventoryListForm.resx">
+      <DependentUpon>MCNMInventoryListForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\MCNM\MCNMInventoryReportForm.resx">
+      <DependentUpon>MCNMInventoryReportForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Inventory\MCNM\MCNMInventoryScanEditForm.resx">
+      <DependentUpon>MCNMInventoryScanEditForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MCSDControl\SDRec\OBSMatRequestForm.resx">
       <DependentUpon>OBSMatRequestForm.cs</DependentUpon>
