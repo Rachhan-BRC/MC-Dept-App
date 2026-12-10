@@ -119,7 +119,7 @@ namespace MachineDeptApp.Inventory.MCNM
         {
             bool On = chkPrint.Checked && chkPrint.Enabled;
             nudCopies.Enabled = On;
-            lblCopies.ForeColor = On ? Color.FromArgb(91, 33, 182) : InventoryUi.FaintFore;
+            lblCopies.ForeColor = On ? InventoryUi.BlueFore : InventoryUi.FaintFore;
         }
 
         private void Form_KeyDown(object sender, KeyEventArgs e)

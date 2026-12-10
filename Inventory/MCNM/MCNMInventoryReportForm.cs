@@ -79,7 +79,7 @@ namespace MachineDeptApp.Inventory.MCNM
         {
             picBadge.Image = InventoryUi.DrawChip(InventoryUi.IconKind.Chart, Color.Transparent, Color.White);
             InventoryUi.SetButtonIcon(btnCalculate, InventoryUi.IconKind.Calculator, InventoryUi.BlueFore);
-            InventoryUi.SetButtonIcon(btnPrint, InventoryUi.IconKind.Print, InventoryUi.VioletFore);
+            InventoryUi.SetButtonIcon(btnPrint, InventoryUi.IconKind.Print, InventoryUi.BlueFore);
             InventoryUi.SetButtonIcon(btnExport, InventoryUi.IconKind.Export, InventoryUi.GreenFore);
             btnTabCompare.Image = InventoryUi.DrawIcon(InventoryUi.IconKind.Layers, 32, InventoryUi.BlueFore, 2.4F);
             btnTabLabel.Image = InventoryUi.DrawIcon(InventoryUi.IconKind.Tag, 32, InventoryUi.BlueFore, 2.4F);
@@ -566,9 +566,9 @@ namespace MachineDeptApp.Inventory.MCNM
 
         private static void StyleTab(Guna.UI2.WinForms.Guna2Button Tab, bool Chosen)
         {
-            Tab.FillColor = Chosen ? Color.White : Color.FromArgb(236, 247, 240);
+            Tab.FillColor = Chosen ? Color.White : Color.FromArgb(235, 238, 252);
             Tab.ForeColor = Chosen ? InventoryUi.BlueFore : InventoryUi.MutedFore;
-            Tab.BorderColor = Chosen ? Color.FromArgb(147, 197, 253) : Color.FromArgb(205, 234, 217);
+            Tab.BorderColor = Chosen ? Color.FromArgb(147, 197, 253) : Color.FromArgb(200, 208, 240);
         }
 
         private void ShowEmpty()

@@ -104,8 +104,8 @@
             this.pnlBackground.Controls.Add(this.pnlGapTop);
             this.pnlBackground.Controls.Add(this.pnlHeader);
             this.pnlBackground.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlBackground.FillColor = System.Drawing.Color.FromArgb(220, 244, 231);
-            this.pnlBackground.FillColor2 = System.Drawing.Color.FromArgb(244, 251, 246);
+            this.pnlBackground.FillColor = System.Drawing.Color.FromArgb(230, 230, 250);
+            this.pnlBackground.FillColor2 = System.Drawing.Color.FromArgb(248, 248, 255);
             this.pnlBackground.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
             this.pnlBackground.Location = new System.Drawing.Point(0, 0);
             this.pnlBackground.Name = "pnlBackground";
@@ -132,7 +132,7 @@
             // pnlInputCard
             //
             this.pnlInputCard.BackColor = System.Drawing.Color.Transparent;
-            this.pnlInputCard.BorderColor = System.Drawing.Color.FromArgb(205, 234, 217);
+            this.pnlInputCard.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
             this.pnlInputCard.BorderRadius = 18;
             this.pnlInputCard.BorderThickness = 1;
             this.pnlInputCard.Controls.Add(this.lblCopies);
@@ -465,13 +465,13 @@
             this.pnlTotal.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlTotal.BackColor = System.Drawing.Color.Transparent;
-            this.pnlTotal.BorderColor = System.Drawing.Color.FromArgb(187, 247, 208);
+            this.pnlTotal.BorderColor = System.Drawing.Color.FromArgb(175, 238, 238);
             this.pnlTotal.BorderRadius = 12;
             this.pnlTotal.BorderThickness = 1;
             this.pnlTotal.Controls.Add(this.lblTotalUnit);
             this.pnlTotal.Controls.Add(this.lblTotalValue);
             this.pnlTotal.Controls.Add(this.lblTotalCaption);
-            this.pnlTotal.FillColor = System.Drawing.Color.FromArgb(240, 253, 244);
+            this.pnlTotal.FillColor = System.Drawing.Color.FromArgb(224, 255, 255);
             this.pnlTotal.Location = new System.Drawing.Point(18, 312);
             this.pnlTotal.Name = "pnlTotal";
             this.pnlTotal.Size = new System.Drawing.Size(282, 80);
@@ -482,7 +482,7 @@
             //
             this.lblTotalCaption.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalCaption.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalCaption.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
+            this.lblTotalCaption.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
             this.lblTotalCaption.Location = new System.Drawing.Point(14, 4);
             this.lblTotalCaption.Name = "lblTotalCaption";
             this.lblTotalCaption.Size = new System.Drawing.Size(200, 24);
@@ -524,13 +524,13 @@
             this.btnSave.DisabledState.FillColor = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnSave.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnSave.DisabledState.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
-            this.btnSave.FillColor = System.Drawing.Color.FromArgb(34, 197, 94);
-            this.btnSave.FillColor2 = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnSave.FillColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.btnSave.FillColor2 = System.Drawing.Color.FromArgb(37, 99, 235);
             this.btnSave.Font = new System.Drawing.Font("Khmer OS Battambang", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnSave.ForeColor = System.Drawing.Color.White;
             this.btnSave.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Horizontal;
-            this.btnSave.HoverState.FillColor = System.Drawing.Color.FromArgb(22, 163, 74);
-            this.btnSave.HoverState.FillColor2 = System.Drawing.Color.FromArgb(21, 128, 61);
+            this.btnSave.HoverState.FillColor = System.Drawing.Color.FromArgb(37, 99, 235);
+            this.btnSave.HoverState.FillColor2 = System.Drawing.Color.FromArgb(29, 78, 216);
             this.btnSave.Location = new System.Drawing.Point(310, 312);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(217, 48);
@@ -544,18 +544,18 @@
             this.chkPrint.BackColor = System.Drawing.Color.Transparent;
             this.chkPrint.Checked = true;
             this.chkPrint.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.chkPrint.CheckedState.BorderColor = System.Drawing.Color.FromArgb(124, 58, 237);
+            this.chkPrint.CheckedState.BorderColor = System.Drawing.Color.FromArgb(37, 99, 235);
             this.chkPrint.CheckedState.BorderRadius = 4;
             this.chkPrint.CheckedState.BorderThickness = 0;
-            this.chkPrint.CheckedState.FillColor = System.Drawing.Color.FromArgb(124, 58, 237);
+            this.chkPrint.CheckedState.FillColor = System.Drawing.Color.FromArgb(37, 99, 235);
             this.chkPrint.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkPrint.ForeColor = System.Drawing.Color.FromArgb(91, 33, 182);
+            this.chkPrint.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
             this.chkPrint.Location = new System.Drawing.Point(316, 366);
             this.chkPrint.Name = "chkPrint";
             this.chkPrint.Size = new System.Drawing.Size(104, 26);
             this.chkPrint.TabIndex = 9;
             this.chkPrint.Text = "ព្រីនឡាប៊ែល";
-            this.chkPrint.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(167, 139, 250);
+            this.chkPrint.UncheckedState.BorderColor = System.Drawing.Color.FromArgb(147, 197, 253);
             this.chkPrint.UncheckedState.BorderRadius = 4;
             this.chkPrint.UncheckedState.BorderThickness = 1;
             this.chkPrint.UncheckedState.FillColor = System.Drawing.Color.White;
@@ -565,13 +565,13 @@
             //
             this.nudCopies.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.nudCopies.BackColor = System.Drawing.Color.Transparent;
-            this.nudCopies.BorderColor = System.Drawing.Color.FromArgb(196, 181, 253);
+            this.nudCopies.BorderColor = System.Drawing.Color.FromArgb(191, 219, 254);
             this.nudCopies.BorderRadius = 8;
             this.nudCopies.Cursor = System.Windows.Forms.Cursors.IBeam;
             this.nudCopies.FillColor = System.Drawing.Color.White;
-            this.nudCopies.FocusedState.BorderColor = System.Drawing.Color.FromArgb(124, 58, 237);
+            this.nudCopies.FocusedState.BorderColor = System.Drawing.Color.FromArgb(37, 99, 235);
             this.nudCopies.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudCopies.ForeColor = System.Drawing.Color.FromArgb(91, 33, 182);
+            this.nudCopies.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
             this.nudCopies.Location = new System.Drawing.Point(424, 364);
             this.nudCopies.Maximum = new decimal(new int[] {
             10,
@@ -586,8 +586,8 @@
             this.nudCopies.Name = "nudCopies";
             this.nudCopies.Size = new System.Drawing.Size(54, 30);
             this.nudCopies.TabIndex = 20;
-            this.nudCopies.UpDownButtonFillColor = System.Drawing.Color.FromArgb(237, 233, 254);
-            this.nudCopies.UpDownButtonForeColor = System.Drawing.Color.FromArgb(91, 33, 182);
+            this.nudCopies.UpDownButtonFillColor = System.Drawing.Color.FromArgb(219, 234, 254);
+            this.nudCopies.UpDownButtonForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
             this.nudCopies.Value = new decimal(new int[] {
             2,
             0,
@@ -599,7 +599,7 @@
             this.lblCopies.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblCopies.BackColor = System.Drawing.Color.Transparent;
             this.lblCopies.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblCopies.ForeColor = System.Drawing.Color.FromArgb(91, 33, 182);
+            this.lblCopies.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
             this.lblCopies.Location = new System.Drawing.Point(482, 366);
             this.lblCopies.Name = "lblCopies";
             this.lblCopies.Size = new System.Drawing.Size(45, 26);
@@ -610,7 +610,7 @@
             // pnlTodayCard
             //
             this.pnlTodayCard.BackColor = System.Drawing.Color.Transparent;
-            this.pnlTodayCard.BorderColor = System.Drawing.Color.FromArgb(205, 234, 217);
+            this.pnlTodayCard.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
             this.pnlTodayCard.BorderRadius = 18;
             this.pnlTodayCard.BorderThickness = 1;
             this.pnlTodayCard.Controls.Add(this.lblTodayEmpty);
@@ -780,8 +780,8 @@
             this.pnlBadge.BackColor = System.Drawing.Color.Transparent;
             this.pnlBadge.BorderRadius = 14;
             this.pnlBadge.Controls.Add(this.picBadge);
-            this.pnlBadge.FillColor = System.Drawing.Color.FromArgb(74, 222, 128);
-            this.pnlBadge.FillColor2 = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.pnlBadge.FillColor = System.Drawing.Color.FromArgb(96, 165, 250);
+            this.pnlBadge.FillColor2 = System.Drawing.Color.FromArgb(37, 99, 235);
             this.pnlBadge.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.ForwardDiagonal;
             this.pnlBadge.Location = new System.Drawing.Point(0, 7);
             this.pnlBadge.Name = "pnlBadge";
@@ -827,7 +827,7 @@
             //
             this.pnlUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.pnlUser.BackColor = System.Drawing.Color.Transparent;
-            this.pnlUser.BorderColor = System.Drawing.Color.FromArgb(187, 247, 208);
+            this.pnlUser.BorderColor = System.Drawing.Color.FromArgb(191, 219, 254);
             this.pnlUser.BorderRadius = 16;
             this.pnlUser.BorderThickness = 1;
             this.pnlUser.Controls.Add(this.lblUser);
@@ -844,7 +844,7 @@
             this.lblUser.BackColor = System.Drawing.Color.Transparent;
             this.lblUser.Dock = System.Windows.Forms.DockStyle.Fill;
             this.lblUser.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUser.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
+            this.lblUser.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
             this.lblUser.Location = new System.Drawing.Point(0, 0);
             this.lblUser.Name = "lblUser";
             this.lblUser.Padding = new System.Windows.Forms.Padding(10, 0, 10, 0);
@@ -856,7 +856,7 @@
             // MCNMInventoryInputForm
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 251, 246);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 248, 255);
             this.ClientSize = new System.Drawing.Size(1025, 520);
             this.Controls.Add(this.pnlBackground);
             this.KeyPreview = true;
