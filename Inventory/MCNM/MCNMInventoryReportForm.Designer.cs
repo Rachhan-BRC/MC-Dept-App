@@ -121,8 +121,8 @@
             this.pnlBackground.Controls.Add(this.pnlSearch);
             this.pnlBackground.Controls.Add(this.pnlHeader);
             this.pnlBackground.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlBackground.FillColor = System.Drawing.Color.FromArgb(220, 244, 231);
-            this.pnlBackground.FillColor2 = System.Drawing.Color.FromArgb(244, 251, 246);
+            this.pnlBackground.FillColor = System.Drawing.Color.FromArgb(230, 230, 250);
+            this.pnlBackground.FillColor2 = System.Drawing.Color.FromArgb(248, 248, 255);
             this.pnlBackground.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
             this.pnlBackground.Location = new System.Drawing.Point(0, 0);
             this.pnlBackground.Name = "pnlBackground";
@@ -227,13 +227,13 @@
             this.btnPrint.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(226, 232, 240);
             this.btnPrint.DisabledState.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
             this.btnPrint.Enabled = false;
-            this.btnPrint.FillColor = System.Drawing.Color.FromArgb(237, 233, 254);
-            this.btnPrint.FillColor2 = System.Drawing.Color.FromArgb(221, 214, 254);
+            this.btnPrint.FillColor = System.Drawing.Color.FromArgb(219, 234, 254);
+            this.btnPrint.FillColor2 = System.Drawing.Color.FromArgb(191, 219, 254);
             this.btnPrint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnPrint.ForeColor = System.Drawing.Color.FromArgb(91, 33, 182);
+            this.btnPrint.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
             this.btnPrint.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Horizontal;
-            this.btnPrint.HoverState.FillColor = System.Drawing.Color.FromArgb(221, 214, 254);
-            this.btnPrint.HoverState.FillColor2 = System.Drawing.Color.FromArgb(196, 181, 253);
+            this.btnPrint.HoverState.FillColor = System.Drawing.Color.FromArgb(191, 219, 254);
+            this.btnPrint.HoverState.FillColor2 = System.Drawing.Color.FromArgb(147, 197, 253);
             this.btnPrint.Location = new System.Drawing.Point(735, 8);
             this.btnPrint.Name = "btnPrint";
             this.btnPrint.Size = new System.Drawing.Size(118, 36);
@@ -268,7 +268,7 @@
             // pnlSearch
             //
             this.pnlSearch.BackColor = System.Drawing.Color.Transparent;
-            this.pnlSearch.BorderColor = System.Drawing.Color.FromArgb(205, 234, 217);
+            this.pnlSearch.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
             this.pnlSearch.BorderRadius = 14;
             this.pnlSearch.BorderThickness = 1;
             this.pnlSearch.Controls.Add(this.cboRMType);
@@ -492,8 +492,8 @@
             this.pnlTileTotal.Controls.Add(this.lblTotalTitle);
             this.pnlTileTotal.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pnlTileTotal.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlTileTotal.FillColor = System.Drawing.Color.FromArgb(129, 140, 248);
-            this.pnlTileTotal.FillColor2 = System.Drawing.Color.FromArgb(79, 70, 229);
+            this.pnlTileTotal.FillColor = System.Drawing.Color.FromArgb(96, 165, 250);
+            this.pnlTileTotal.FillColor2 = System.Drawing.Color.FromArgb(37, 99, 235);
             this.pnlTileTotal.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Horizontal;
             this.pnlTileTotal.Location = new System.Drawing.Point(0, 0);
             this.pnlTileTotal.Margin = new System.Windows.Forms.Padding(0, 0, 10, 0);
@@ -534,7 +534,7 @@
             this.lblTotalRate.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblTotalRate.BackColor = System.Drawing.Color.Transparent;
             this.lblTotalRate.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTotalRate.ForeColor = System.Drawing.Color.FromArgb(224, 231, 255);
+            this.lblTotalRate.ForeColor = System.Drawing.Color.FromArgb(219, 234, 254);
             this.lblTotalRate.Location = new System.Drawing.Point(118, 38);
             this.lblTotalRate.Name = "lblTotalRate";
             this.lblTotalRate.Size = new System.Drawing.Size(110, 30);
@@ -747,7 +747,7 @@
             //
             this.btnTabCompare.Animated = true;
             this.btnTabCompare.BackColor = System.Drawing.Color.Transparent;
-            this.btnTabCompare.BorderColor = System.Drawing.Color.FromArgb(205, 234, 217);
+            this.btnTabCompare.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
             this.btnTabCompare.BorderRadius = 12;
             this.btnTabCompare.BorderThickness = 1;
             this.btnTabCompare.FillColor = System.Drawing.Color.White;
@@ -767,10 +767,10 @@
             //
             this.btnTabLabel.Animated = true;
             this.btnTabLabel.BackColor = System.Drawing.Color.Transparent;
-            this.btnTabLabel.BorderColor = System.Drawing.Color.FromArgb(205, 234, 217);
+            this.btnTabLabel.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
             this.btnTabLabel.BorderRadius = 12;
             this.btnTabLabel.BorderThickness = 1;
-            this.btnTabLabel.FillColor = System.Drawing.Color.FromArgb(236, 247, 240);
+            this.btnTabLabel.FillColor = System.Drawing.Color.FromArgb(235, 238, 252);
             this.btnTabLabel.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnTabLabel.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.btnTabLabel.HoverState.FillColor = System.Drawing.Color.FromArgb(239, 246, 255);
@@ -802,7 +802,7 @@
             // pnlGridCard
             //
             this.pnlGridCard.BackColor = System.Drawing.Color.Transparent;
-            this.pnlGridCard.BorderColor = System.Drawing.Color.FromArgb(205, 234, 217);
+            this.pnlGridCard.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
             this.pnlGridCard.BorderRadius = 14;
             this.pnlGridCard.BorderThickness = 1;
             this.pnlGridCard.Controls.Add(this.lblEmpty);
@@ -1044,7 +1044,7 @@
             // MCNMInventoryReportForm
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 251, 246);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 248, 255);
             this.ClientSize = new System.Drawing.Size(1025, 520);
             this.Controls.Add(this.pnlBackground);
             this.KeyPreview = true;

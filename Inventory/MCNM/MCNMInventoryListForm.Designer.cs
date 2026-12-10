@@ -75,8 +75,8 @@
             this.pnlBackground.Controls.Add(this.pnlGapTop);
             this.pnlBackground.Controls.Add(this.pnlHeader);
             this.pnlBackground.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.pnlBackground.FillColor = System.Drawing.Color.FromArgb(220, 244, 231);
-            this.pnlBackground.FillColor2 = System.Drawing.Color.FromArgb(244, 251, 246);
+            this.pnlBackground.FillColor = System.Drawing.Color.FromArgb(230, 230, 250);
+            this.pnlBackground.FillColor2 = System.Drawing.Color.FromArgb(248, 248, 255);
             this.pnlBackground.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
             this.pnlBackground.Location = new System.Drawing.Point(0, 0);
             this.pnlBackground.Name = "pnlBackground";
@@ -275,7 +275,7 @@
             // pnlCard
             //
             this.pnlCard.BackColor = System.Drawing.Color.Transparent;
-            this.pnlCard.BorderColor = System.Drawing.Color.FromArgb(205, 234, 217);
+            this.pnlCard.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
             this.pnlCard.BorderRadius = 18;
             this.pnlCard.BorderThickness = 1;
             this.pnlCard.Controls.Add(this.lblEmpty);
@@ -527,7 +527,7 @@
             // MCNMInventoryListForm
             //
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.BackColor = System.Drawing.Color.FromArgb(244, 251, 246);
+            this.BackColor = System.Drawing.Color.FromArgb(248, 248, 255);
             this.ClientSize = new System.Drawing.Size(1025, 520);
             this.Controls.Add(this.pnlBackground);
             this.KeyPreview = true;

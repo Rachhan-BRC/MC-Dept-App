@@ -30,10 +30,6 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MCSDInventoryDataForm));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -47,28 +43,56 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
-            this.panelHeader = new System.Windows.Forms.Panel();
-            this.btnExport = new System.Windows.Forms.Button();
-            this.btnExportVerify = new System.Windows.Forms.Button();
-            this.btnSearch = new System.Windows.Forms.Button();
-            this.btnPrint = new System.Windows.Forms.Button();
-            this.panelFooter = new System.Windows.Forms.Panel();
+            this.pnlBackground = new MachineDeptApp.OtherClass.SafeGradientPanel();
+            this.pnlHeader = new System.Windows.Forms.Panel();
+            this.pnlBadge = new MachineDeptApp.OtherClass.SafeGradientPanel();
+            this.picBadge = new System.Windows.Forms.PictureBox();
+            this.lblTitle = new System.Windows.Forms.Label();
+            this.lblSubtitle = new System.Windows.Forms.Label();
+            this.btnSearch = new Guna.UI2.WinForms.Guna2GradientButton();
+            this.btnPrint = new Guna.UI2.WinForms.Guna2GradientButton();
+            this.btnExportVerify = new Guna.UI2.WinForms.Guna2GradientButton();
+            this.btnExport = new Guna.UI2.WinForms.Guna2GradientButton();
+            this.pnlSearch = new Guna.UI2.WinForms.Guna2Panel();
+            this.flpSearch = new System.Windows.Forms.FlowLayoutPanel();
+            this.pnlFieldTitle = new System.Windows.Forms.Panel();
+            this.lblSearchKh = new System.Windows.Forms.Label();
+            this.lblSearchEn = new System.Windows.Forms.Label();
+            this.pnlFieldCode = new System.Windows.Forms.Panel();
+            this.lblCodeKh = new System.Windows.Forms.Label();
+            this.lblCodeEn = new System.Windows.Forms.Label();
+            this.txtCode = new Guna.UI2.WinForms.Guna2TextBox();
+            this.pnlFieldName = new System.Windows.Forms.Panel();
+            this.lblNameKh = new System.Windows.Forms.Label();
+            this.lblNameEn = new System.Windows.Forms.Label();
+            this.txtName = new Guna.UI2.WinForms.Guna2TextBox();
+            this.pnlFieldLabel = new System.Windows.Forms.Panel();
+            this.lblLabelKh = new System.Windows.Forms.Label();
+            this.lblLabelEn = new System.Windows.Forms.Label();
+            this.txtLabelNo = new Guna.UI2.WinForms.Guna2TextBox();
+            this.pnlFieldResult = new System.Windows.Forms.Panel();
+            this.lblResultKh = new System.Windows.Forms.Label();
+            this.lblResultEn = new System.Windows.Forms.Label();
+            this.cboResult = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.pnlFieldType = new System.Windows.Forms.Panel();
+            this.lblTypeKh = new System.Windows.Forms.Label();
+            this.lblTypeEn = new System.Windows.Forms.Label();
+            this.cboType = new Guna.UI2.WinForms.Guna2ComboBox();
+            this.pnlGapSearch = new System.Windows.Forms.Panel();
+            this.tilesVerify = new MachineDeptApp.Inventory.InventoryRateTiles();
+            this.pnlGapTiles = new System.Windows.Forms.Panel();
+            this.pnlTabs = new System.Windows.Forms.Panel();
+            this.btnTabDetail = new Guna.UI2.WinForms.Guna2Button();
+            this.btnTabVerify = new Guna.UI2.WinForms.Guna2Button();
             this.LbStatus = new System.Windows.Forms.Label();
-            this.panelBody = new System.Windows.Forms.Panel();
-            this.groupBox2 = new System.Windows.Forms.GroupBox();
-            this.tabCtrl = new System.Windows.Forms.TabControl();
-            this.tabDetail = new System.Windows.Forms.TabPage();
-            this.dgvSearchResult = new System.Windows.Forms.DataGridView();
+            this.pnlGridCard = new Guna.UI2.WinForms.Guna2Panel();
+            this.dgvSearchResult = new Guna.UI2.WinForms.Guna2DataGridView();
             this.lbno = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.sysno = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.code = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -82,8 +106,7 @@
             this.pic = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.updatedate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.regby = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.tabVerify = new System.Windows.Forms.TabPage();
-            this.dgvVerify = new System.Windows.Forms.DataGridView();
+            this.dgvVerify = new Guna.UI2.WinForms.Guna2DataGridView();
             this.vcode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vname = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vstock = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -91,182 +114,697 @@
             this.vbobbin = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vdiff = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.vresult = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.groupBox1 = new System.Windows.Forms.GroupBox();
-            this.txtLabelNo = new System.Windows.Forms.TextBox();
-            this.txtName = new System.Windows.Forms.TextBox();
-            this.txtCode = new System.Windows.Forms.TextBox();
-            this.label2 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.cboResult = new System.Windows.Forms.ComboBox();
-            this.label5 = new System.Windows.Forms.Label();
-            this.cboType = new System.Windows.Forms.ComboBox();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.panelHeader.SuspendLayout();
-            this.panelFooter.SuspendLayout();
-            this.panelBody.SuspendLayout();
-            this.groupBox2.SuspendLayout();
-            this.tabCtrl.SuspendLayout();
-            this.tabDetail.SuspendLayout();
+            this.pnlBackground.SuspendLayout();
+            this.pnlHeader.SuspendLayout();
+            this.pnlBadge.SuspendLayout();
+            this.pnlSearch.SuspendLayout();
+            this.flpSearch.SuspendLayout();
+            this.pnlFieldTitle.SuspendLayout();
+            this.pnlFieldCode.SuspendLayout();
+            this.pnlFieldName.SuspendLayout();
+            this.pnlFieldLabel.SuspendLayout();
+            this.pnlFieldResult.SuspendLayout();
+            this.pnlFieldType.SuspendLayout();
+            this.pnlTabs.SuspendLayout();
+            this.pnlGridCard.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResult)).BeginInit();
-            this.tabVerify.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvVerify)).BeginInit();
-            this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
-            // panelHeader
+            // pnlBackground
             // 
-            this.panelHeader.Controls.Add(this.btnExport);
-            this.panelHeader.Controls.Add(this.btnExportVerify);
-            this.panelHeader.Controls.Add(this.btnSearch);
-            this.panelHeader.Controls.Add(this.btnPrint);
-            this.panelHeader.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panelHeader.Location = new System.Drawing.Point(0, 0);
-            this.panelHeader.Name = "panelHeader";
-            this.panelHeader.Size = new System.Drawing.Size(1174, 59);
-            this.panelHeader.TabIndex = 9;
+            this.pnlBackground.Controls.Add(this.pnlGridCard);
+            this.pnlBackground.Controls.Add(this.pnlTabs);
+            this.pnlBackground.Controls.Add(this.pnlGapTiles);
+            this.pnlBackground.Controls.Add(this.tilesVerify);
+            this.pnlBackground.Controls.Add(this.pnlGapSearch);
+            this.pnlBackground.Controls.Add(this.pnlSearch);
+            this.pnlBackground.Controls.Add(this.pnlHeader);
+            this.pnlBackground.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlBackground.FillColor = System.Drawing.Color.FromArgb(230, 230, 250);
+            this.pnlBackground.FillColor2 = System.Drawing.Color.FromArgb(248, 248, 255);
+            this.pnlBackground.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Vertical;
+            this.pnlBackground.Location = new System.Drawing.Point(0, 0);
+            this.pnlBackground.Name = "pnlBackground";
+            this.pnlBackground.Padding = new System.Windows.Forms.Padding(16, 8, 16, 12);
+            this.pnlBackground.Size = new System.Drawing.Size(1174, 561);
+            this.pnlBackground.TabIndex = 0;
             // 
-            // btnExport
+            // pnlHeader
             // 
-            this.btnExport.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.pnlHeader.BackColor = System.Drawing.Color.Transparent;
+            this.pnlHeader.Controls.Add(this.btnExport);
+            this.pnlHeader.Controls.Add(this.btnExportVerify);
+            this.pnlHeader.Controls.Add(this.btnPrint);
+            this.pnlHeader.Controls.Add(this.btnSearch);
+            this.pnlHeader.Controls.Add(this.lblSubtitle);
+            this.pnlHeader.Controls.Add(this.lblTitle);
+            this.pnlHeader.Controls.Add(this.pnlBadge);
+            this.pnlHeader.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlHeader.Location = new System.Drawing.Point(16, 8);
+            this.pnlHeader.Name = "pnlHeader";
+            this.pnlHeader.Size = new System.Drawing.Size(1142, 52);
+            this.pnlHeader.TabIndex = 0;
+            // 
+            // pnlBadge
+            // 
+            this.pnlBadge.BackColor = System.Drawing.Color.Transparent;
+            this.pnlBadge.BorderRadius = 13;
+            this.pnlBadge.Controls.Add(this.picBadge);
+            this.pnlBadge.FillColor = System.Drawing.Color.FromArgb(167, 139, 250);
+            this.pnlBadge.FillColor2 = System.Drawing.Color.FromArgb(124, 58, 237);
+            this.pnlBadge.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.ForwardDiagonal;
+            this.pnlBadge.Location = new System.Drawing.Point(0, 5);
+            this.pnlBadge.Name = "pnlBadge";
+            this.pnlBadge.Size = new System.Drawing.Size(42, 42);
+            this.pnlBadge.TabIndex = 0;
+            this.pnlBadge.UseTransparentBackground = true;
+            // 
+            // picBadge
+            // 
+            this.picBadge.BackColor = System.Drawing.Color.Transparent;
+            this.picBadge.Location = new System.Drawing.Point(0, 0);
+            this.picBadge.Name = "picBadge";
+            this.picBadge.Size = new System.Drawing.Size(42, 42);
+            this.picBadge.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picBadge.TabIndex = 0;
+            this.picBadge.TabStop = false;
+            // 
+            // lblTitle
+            // 
+            this.lblTitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnExport.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnExport.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnExport.BackgroundImage")));
-            this.btnExport.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnExport.Location = new System.Drawing.Point(1122, 4);
-            this.btnExport.Name = "btnExport";
-            this.btnExport.Size = new System.Drawing.Size(48, 51);
-            this.btnExport.TabIndex = 33;
-            this.toolTip1.SetToolTip(this.btnExport, "ទាញជាឯកសារ Excel");
-            this.btnExport.UseVisualStyleBackColor = false;
+            this.lblTitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblTitle.Font = new System.Drawing.Font("Khmer OS Bokor", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(23, 37, 84);
+            this.lblTitle.Location = new System.Drawing.Point(52, -2);
+            this.lblTitle.Name = "lblTitle";
+            this.lblTitle.Size = new System.Drawing.Size(578, 34);
+            this.lblTitle.TabIndex = 1;
+            this.lblTitle.Text = "ទិន្នន័យរាប់ស្តុក MC SD  (Inventory Data)";
+            this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // btnExportVerify
+            // lblSubtitle
             // 
-            this.btnExportVerify.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
+            this.lblSubtitle.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnExportVerify.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnExportVerify.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExportVerify.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnExportVerify.Location = new System.Drawing.Point(990, 4);
-            this.btnExportVerify.Name = "btnExportVerify";
-            this.btnExportVerify.Size = new System.Drawing.Size(128, 51);
-            this.btnExportVerify.TabIndex = 34;
-            this.btnExportVerify.Text = "ផ្ទៀងផ្ទាត់";
-            this.btnExportVerify.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
-            this.toolTip1.SetToolTip(this.btnExportVerify, "ទាញទិន្នន័យ \'ផ្ទៀងផ្ទាត់\' ជាឯកសារ Excel");
-            this.btnExportVerify.UseVisualStyleBackColor = false;
+            this.lblSubtitle.AutoEllipsis = true;
+            this.lblSubtitle.BackColor = System.Drawing.Color.Transparent;
+            this.lblSubtitle.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSubtitle.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblSubtitle.Location = new System.Drawing.Point(54, 30);
+            this.lblSubtitle.Name = "lblSubtitle";
+            this.lblSubtitle.Size = new System.Drawing.Size(576, 22);
+            this.lblSubtitle.TabIndex = 2;
+            this.lblSubtitle.Text = "Date & Time : -";
+            this.lblSubtitle.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblSubtitle.UseMnemonic = false;
             // 
             // btnSearch
             // 
-            this.btnSearch.BackColor = System.Drawing.SystemColors.ButtonHighlight;
-            this.btnSearch.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnSearch.BackgroundImage")));
-            this.btnSearch.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnSearch.Location = new System.Drawing.Point(5, 4);
+            this.btnSearch.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnSearch.Animated = true;
+            this.btnSearch.BackColor = System.Drawing.Color.Transparent;
+            this.btnSearch.BorderRadius = 18;
+            this.btnSearch.DisabledState.FillColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnSearch.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnSearch.DisabledState.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.btnSearch.FillColor = System.Drawing.Color.FromArgb(219, 234, 254);
+            this.btnSearch.FillColor2 = System.Drawing.Color.FromArgb(191, 219, 254);
+            this.btnSearch.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnSearch.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
+            this.btnSearch.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Horizontal;
+            this.btnSearch.HoverState.FillColor = System.Drawing.Color.FromArgb(191, 219, 254);
+            this.btnSearch.HoverState.FillColor2 = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.btnSearch.Location = new System.Drawing.Point(640, 8);
             this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(48, 51);
-            this.btnSearch.TabIndex = 16;
-            this.toolTip1.SetToolTip(this.btnSearch, "ស្វែងរក");
-            this.btnSearch.UseVisualStyleBackColor = false;
+            this.btnSearch.Size = new System.Drawing.Size(104, 36);
+            this.btnSearch.TabIndex = 3;
+            this.btnSearch.Text = "Search";
+            this.toolTip1.SetToolTip(this.btnSearch, "ស្វែងរកម្តងទៀត (Enter)");
+            this.btnSearch.UseTransparentBackground = true;
             // 
             // btnPrint
             // 
+            this.btnPrint.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnPrint.Animated = true;
             this.btnPrint.BackColor = System.Drawing.Color.Transparent;
-            this.btnPrint.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnPrint.BackgroundImage")));
-            this.btnPrint.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.btnPrint.BorderRadius = 18;
+            this.btnPrint.DisabledState.FillColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnPrint.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnPrint.DisabledState.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
             this.btnPrint.Enabled = false;
-            this.btnPrint.Location = new System.Drawing.Point(57, 4);
+            this.btnPrint.FillColor = System.Drawing.Color.FromArgb(219, 234, 254);
+            this.btnPrint.FillColor2 = System.Drawing.Color.FromArgb(191, 219, 254);
+            this.btnPrint.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnPrint.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
+            this.btnPrint.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Horizontal;
+            this.btnPrint.HoverState.FillColor = System.Drawing.Color.FromArgb(191, 219, 254);
+            this.btnPrint.HoverState.FillColor2 = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.btnPrint.Location = new System.Drawing.Point(752, 8);
             this.btnPrint.Name = "btnPrint";
-            this.btnPrint.Size = new System.Drawing.Size(48, 51);
-            this.btnPrint.TabIndex = 16;
-            this.toolTip1.SetToolTip(this.btnPrint, "ព្រីន");
-            this.btnPrint.UseVisualStyleBackColor = false;
+            this.btnPrint.Size = new System.Drawing.Size(118, 36);
+            this.btnPrint.TabIndex = 4;
+            this.btnPrint.Text = "Print label";
+            this.toolTip1.SetToolTip(this.btnPrint, "ព្រីនឡាប៊ែលដែលបានជ្រើសរើស ឡើងវិញ");
+            this.btnPrint.UseTransparentBackground = true;
             // 
-            // panelFooter
+            // btnExportVerify
             // 
-            this.panelFooter.BackColor = System.Drawing.SystemColors.Control;
-            this.panelFooter.Controls.Add(this.LbStatus);
-            this.panelFooter.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.panelFooter.Location = new System.Drawing.Point(0, 527);
-            this.panelFooter.Name = "panelFooter";
-            this.panelFooter.Size = new System.Drawing.Size(1174, 34);
-            this.panelFooter.TabIndex = 20;
+            this.btnExportVerify.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExportVerify.Animated = true;
+            this.btnExportVerify.BackColor = System.Drawing.Color.Transparent;
+            this.btnExportVerify.BorderRadius = 18;
+            this.btnExportVerify.DisabledState.FillColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnExportVerify.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnExportVerify.DisabledState.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.btnExportVerify.FillColor = System.Drawing.Color.FromArgb(220, 252, 231);
+            this.btnExportVerify.FillColor2 = System.Drawing.Color.FromArgb(187, 247, 208);
+            this.btnExportVerify.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExportVerify.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
+            this.btnExportVerify.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Horizontal;
+            this.btnExportVerify.HoverState.FillColor = System.Drawing.Color.FromArgb(187, 247, 208);
+            this.btnExportVerify.HoverState.FillColor2 = System.Drawing.Color.FromArgb(134, 239, 172);
+            this.btnExportVerify.Location = new System.Drawing.Point(878, 8);
+            this.btnExportVerify.Name = "btnExportVerify";
+            this.btnExportVerify.Size = new System.Drawing.Size(132, 36);
+            this.btnExportVerify.TabIndex = 5;
+            this.btnExportVerify.Text = "Export Excel";
+            this.toolTip1.SetToolTip(this.btnExportVerify, "ទាញទិន្នន័យ 'ផ្ទៀងផ្ទាត់' ជាឯកសារ Excel");
+            this.btnExportVerify.UseTransparentBackground = true;
+            // 
+            // btnExport
+            // 
+            this.btnExport.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnExport.Animated = true;
+            this.btnExport.BackColor = System.Drawing.Color.Transparent;
+            this.btnExport.BorderRadius = 18;
+            this.btnExport.DisabledState.FillColor = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnExport.DisabledState.FillColor2 = System.Drawing.Color.FromArgb(226, 232, 240);
+            this.btnExport.DisabledState.ForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.btnExport.FillColor = System.Drawing.Color.FromArgb(219, 234, 254);
+            this.btnExport.FillColor2 = System.Drawing.Color.FromArgb(191, 219, 254);
+            this.btnExport.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnExport.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
+            this.btnExport.GradientMode = System.Drawing.Drawing2D.LinearGradientMode.Horizontal;
+            this.btnExport.HoverState.FillColor = System.Drawing.Color.FromArgb(191, 219, 254);
+            this.btnExport.HoverState.FillColor2 = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.btnExport.Location = new System.Drawing.Point(1018, 8);
+            this.btnExport.Name = "btnExport";
+            this.btnExport.Size = new System.Drawing.Size(124, 36);
+            this.btnExport.TabIndex = 6;
+            this.btnExport.Text = "Export CSV";
+            this.toolTip1.SetToolTip(this.btnExport, "ទាញតារាងដែលកំពុងបង្ហាញ ជាឯកសារ CSV");
+            this.btnExport.UseTransparentBackground = true;
+            // 
+            // pnlSearch
+            // 
+            this.pnlSearch.BackColor = System.Drawing.Color.Transparent;
+            this.pnlSearch.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
+            this.pnlSearch.BorderRadius = 14;
+            this.pnlSearch.BorderThickness = 1;
+            this.pnlSearch.Controls.Add(this.flpSearch);
+            this.pnlSearch.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlSearch.FillColor = System.Drawing.Color.White;
+            this.pnlSearch.Location = new System.Drawing.Point(16, 60);
+            this.pnlSearch.Name = "pnlSearch";
+            this.pnlSearch.Padding = new System.Windows.Forms.Padding(10, 3, 10, 3);
+            this.pnlSearch.Size = new System.Drawing.Size(1142, 102);
+            this.pnlSearch.TabIndex = 1;
+            this.pnlSearch.UseTransparentBackground = true;
+            // 
+            // flpSearch
+            // 
+            this.flpSearch.BackColor = System.Drawing.Color.White;
+            this.flpSearch.Controls.Add(this.pnlFieldTitle);
+            this.flpSearch.Controls.Add(this.pnlFieldCode);
+            this.flpSearch.Controls.Add(this.pnlFieldName);
+            this.flpSearch.Controls.Add(this.pnlFieldLabel);
+            this.flpSearch.Controls.Add(this.pnlFieldResult);
+            this.flpSearch.Controls.Add(this.pnlFieldType);
+            this.flpSearch.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flpSearch.Location = new System.Drawing.Point(10, 3);
+            this.flpSearch.Name = "flpSearch";
+            this.flpSearch.Size = new System.Drawing.Size(1122, 96);
+            this.flpSearch.TabIndex = 0;
+            // 
+            // pnlFieldTitle
+            // 
+            this.pnlFieldTitle.BackColor = System.Drawing.Color.White;
+            this.pnlFieldTitle.Controls.Add(this.lblSearchEn);
+            this.pnlFieldTitle.Controls.Add(this.lblSearchKh);
+            this.pnlFieldTitle.Location = new System.Drawing.Point(0, 0);
+            this.pnlFieldTitle.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.pnlFieldTitle.Name = "pnlFieldTitle";
+            this.pnlFieldTitle.Size = new System.Drawing.Size(132, 48);
+            this.pnlFieldTitle.TabIndex = 0;
+            // 
+            // lblSearchKh
+            // 
+            this.lblSearchKh.BackColor = System.Drawing.Color.Transparent;
+            this.lblSearchKh.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSearchKh.ForeColor = System.Drawing.Color.FromArgb(23, 37, 84);
+            this.lblSearchKh.Location = new System.Drawing.Point(0, 0);
+            this.lblSearchKh.Name = "lblSearchKh";
+            this.lblSearchKh.Size = new System.Drawing.Size(132, 26);
+            this.lblSearchKh.TabIndex = 0;
+            this.lblSearchKh.Text = "លក្ខខណ្ឌស្វែងរក";
+            this.lblSearchKh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblSearchEn
+            // 
+            this.lblSearchEn.BackColor = System.Drawing.Color.Transparent;
+            this.lblSearchEn.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblSearchEn.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblSearchEn.Location = new System.Drawing.Point(0, 26);
+            this.lblSearchEn.Name = "lblSearchEn";
+            this.lblSearchEn.Size = new System.Drawing.Size(132, 18);
+            this.lblSearchEn.TabIndex = 1;
+            this.lblSearchEn.Text = "Search Conditions";
+            this.lblSearchEn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // pnlFieldCode
+            // 
+            this.pnlFieldCode.BackColor = System.Drawing.Color.White;
+            this.pnlFieldCode.Controls.Add(this.txtCode);
+            this.pnlFieldCode.Controls.Add(this.lblCodeEn);
+            this.pnlFieldCode.Controls.Add(this.lblCodeKh);
+            this.pnlFieldCode.Location = new System.Drawing.Point(146, 0);
+            this.pnlFieldCode.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.pnlFieldCode.Name = "pnlFieldCode";
+            this.pnlFieldCode.Size = new System.Drawing.Size(224, 48);
+            this.pnlFieldCode.TabIndex = 1;
+            // 
+            // lblCodeKh
+            // 
+            this.lblCodeKh.BackColor = System.Drawing.Color.Transparent;
+            this.lblCodeKh.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCodeKh.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.lblCodeKh.Location = new System.Drawing.Point(0, 0);
+            this.lblCodeKh.Name = "lblCodeKh";
+            this.lblCodeKh.Size = new System.Drawing.Size(72, 26);
+            this.lblCodeKh.TabIndex = 0;
+            this.lblCodeKh.Text = "លេខកូដ";
+            this.lblCodeKh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblCodeEn
+            // 
+            this.lblCodeEn.BackColor = System.Drawing.Color.Transparent;
+            this.lblCodeEn.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblCodeEn.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblCodeEn.Location = new System.Drawing.Point(0, 26);
+            this.lblCodeEn.Name = "lblCodeEn";
+            this.lblCodeEn.Size = new System.Drawing.Size(72, 18);
+            this.lblCodeEn.TabIndex = 1;
+            this.lblCodeEn.Text = "Item Code";
+            this.lblCodeEn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtCode
+            // 
+            this.txtCode.BorderColor = System.Drawing.Color.FromArgb(203, 219, 243);
+            this.txtCode.BorderRadius = 17;
+            this.txtCode.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtCode.DefaultText = "";
+            this.txtCode.FillColor = System.Drawing.Color.FromArgb(245, 249, 255);
+            this.txtCode.FocusedState.BorderColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.txtCode.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCode.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.txtCode.HoverState.BorderColor = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.txtCode.Location = new System.Drawing.Point(74, 6);
+            this.txtCode.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtCode.MaxLength = 50;
+            this.txtCode.Name = "txtCode";
+            this.txtCode.PlaceholderForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.txtCode.PlaceholderText = "";
+            this.txtCode.SelectedText = "";
+            this.txtCode.Size = new System.Drawing.Size(150, 36);
+            this.txtCode.TabIndex = 2;
+            this.txtCode.TextOffset = new System.Drawing.Point(2, 0);
+            // 
+            // pnlFieldName
+            // 
+            this.pnlFieldName.BackColor = System.Drawing.Color.White;
+            this.pnlFieldName.Controls.Add(this.txtName);
+            this.pnlFieldName.Controls.Add(this.lblNameEn);
+            this.pnlFieldName.Controls.Add(this.lblNameKh);
+            this.pnlFieldName.Location = new System.Drawing.Point(384, 0);
+            this.pnlFieldName.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.pnlFieldName.Name = "pnlFieldName";
+            this.pnlFieldName.Size = new System.Drawing.Size(318, 48);
+            this.pnlFieldName.TabIndex = 2;
+            // 
+            // lblNameKh
+            // 
+            this.lblNameKh.BackColor = System.Drawing.Color.Transparent;
+            this.lblNameKh.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNameKh.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.lblNameKh.Location = new System.Drawing.Point(0, 0);
+            this.lblNameKh.Name = "lblNameKh";
+            this.lblNameKh.Size = new System.Drawing.Size(116, 26);
+            this.lblNameKh.TabIndex = 0;
+            this.lblNameKh.Text = "ឈ្មោះវត្ថុធាតុដើម";
+            this.lblNameKh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblNameEn
+            // 
+            this.lblNameEn.BackColor = System.Drawing.Color.Transparent;
+            this.lblNameEn.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNameEn.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblNameEn.Location = new System.Drawing.Point(0, 26);
+            this.lblNameEn.Name = "lblNameEn";
+            this.lblNameEn.Size = new System.Drawing.Size(116, 18);
+            this.lblNameEn.TabIndex = 1;
+            this.lblNameEn.Text = "Item Name";
+            this.lblNameEn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtName
+            // 
+            this.txtName.BorderColor = System.Drawing.Color.FromArgb(203, 219, 243);
+            this.txtName.BorderRadius = 17;
+            this.txtName.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtName.DefaultText = "";
+            this.txtName.FillColor = System.Drawing.Color.FromArgb(245, 249, 255);
+            this.txtName.FocusedState.BorderColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.txtName.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtName.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.txtName.HoverState.BorderColor = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.txtName.Location = new System.Drawing.Point(118, 6);
+            this.txtName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtName.MaxLength = 100;
+            this.txtName.Name = "txtName";
+            this.txtName.PlaceholderForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.txtName.PlaceholderText = "";
+            this.txtName.SelectedText = "";
+            this.txtName.Size = new System.Drawing.Size(200, 36);
+            this.txtName.TabIndex = 2;
+            this.txtName.TextOffset = new System.Drawing.Point(2, 0);
+            // 
+            // pnlFieldLabel
+            // 
+            this.pnlFieldLabel.BackColor = System.Drawing.Color.White;
+            this.pnlFieldLabel.Controls.Add(this.txtLabelNo);
+            this.pnlFieldLabel.Controls.Add(this.lblLabelEn);
+            this.pnlFieldLabel.Controls.Add(this.lblLabelKh);
+            this.pnlFieldLabel.Location = new System.Drawing.Point(716, 0);
+            this.pnlFieldLabel.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.pnlFieldLabel.Name = "pnlFieldLabel";
+            this.pnlFieldLabel.Size = new System.Drawing.Size(190, 48);
+            this.pnlFieldLabel.TabIndex = 3;
+            // 
+            // lblLabelKh
+            // 
+            this.lblLabelKh.BackColor = System.Drawing.Color.Transparent;
+            this.lblLabelKh.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLabelKh.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.lblLabelKh.Location = new System.Drawing.Point(0, 0);
+            this.lblLabelKh.Name = "lblLabelKh";
+            this.lblLabelKh.Size = new System.Drawing.Size(78, 26);
+            this.lblLabelKh.TabIndex = 0;
+            this.lblLabelKh.Text = "លេខឡាប៊ែល";
+            this.lblLabelKh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblLabelEn
+            // 
+            this.lblLabelEn.BackColor = System.Drawing.Color.Transparent;
+            this.lblLabelEn.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblLabelEn.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblLabelEn.Location = new System.Drawing.Point(0, 26);
+            this.lblLabelEn.Name = "lblLabelEn";
+            this.lblLabelEn.Size = new System.Drawing.Size(78, 18);
+            this.lblLabelEn.TabIndex = 1;
+            this.lblLabelEn.Text = "Label No";
+            this.lblLabelEn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // txtLabelNo
+            // 
+            this.txtLabelNo.BorderColor = System.Drawing.Color.FromArgb(203, 219, 243);
+            this.txtLabelNo.BorderRadius = 17;
+            this.txtLabelNo.Cursor = System.Windows.Forms.Cursors.IBeam;
+            this.txtLabelNo.DefaultText = "";
+            this.txtLabelNo.FillColor = System.Drawing.Color.FromArgb(245, 249, 255);
+            this.txtLabelNo.FocusedState.BorderColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.txtLabelNo.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtLabelNo.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.txtLabelNo.HoverState.BorderColor = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.txtLabelNo.Location = new System.Drawing.Point(80, 6);
+            this.txtLabelNo.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.txtLabelNo.MaxLength = 20;
+            this.txtLabelNo.Name = "txtLabelNo";
+            this.txtLabelNo.PlaceholderForeColor = System.Drawing.Color.FromArgb(148, 163, 184);
+            this.txtLabelNo.PlaceholderText = "";
+            this.txtLabelNo.SelectedText = "";
+            this.txtLabelNo.Size = new System.Drawing.Size(110, 36);
+            this.txtLabelNo.TabIndex = 2;
+            this.txtLabelNo.TextOffset = new System.Drawing.Point(2, 0);
+            // 
+            // pnlFieldResult
+            // 
+            this.pnlFieldResult.BackColor = System.Drawing.Color.White;
+            this.pnlFieldResult.Controls.Add(this.cboResult);
+            this.pnlFieldResult.Controls.Add(this.lblResultEn);
+            this.pnlFieldResult.Controls.Add(this.lblResultKh);
+            this.pnlFieldResult.Location = new System.Drawing.Point(0, 48);
+            this.pnlFieldResult.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.pnlFieldResult.Name = "pnlFieldResult";
+            this.pnlFieldResult.Size = new System.Drawing.Size(242, 48);
+            this.pnlFieldResult.TabIndex = 4;
+            // 
+            // lblResultKh
+            // 
+            this.lblResultKh.BackColor = System.Drawing.Color.Transparent;
+            this.lblResultKh.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblResultKh.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.lblResultKh.Location = new System.Drawing.Point(0, 0);
+            this.lblResultKh.Name = "lblResultKh";
+            this.lblResultKh.Size = new System.Drawing.Size(60, 26);
+            this.lblResultKh.TabIndex = 0;
+            this.lblResultKh.Text = "លទ្ធផល";
+            this.lblResultKh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblResultEn
+            // 
+            this.lblResultEn.BackColor = System.Drawing.Color.Transparent;
+            this.lblResultEn.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblResultEn.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblResultEn.Location = new System.Drawing.Point(0, 26);
+            this.lblResultEn.Name = "lblResultEn";
+            this.lblResultEn.Size = new System.Drawing.Size(60, 18);
+            this.lblResultEn.TabIndex = 1;
+            this.lblResultEn.Text = "Result";
+            this.lblResultEn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // cboResult
+            // 
+            this.cboResult.BackColor = System.Drawing.Color.Transparent;
+            this.cboResult.BorderColor = System.Drawing.Color.FromArgb(203, 219, 243);
+            this.cboResult.BorderRadius = 17;
+            this.cboResult.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cboResult.DropDownHeight = 260;
+            this.cboResult.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboResult.FillColor = System.Drawing.Color.FromArgb(245, 249, 255);
+            this.cboResult.FocusedColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.cboResult.FocusedState.BorderColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.cboResult.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboResult.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.cboResult.HoverState.BorderColor = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.cboResult.IntegralHeight = false;
+            this.cboResult.ItemHeight = 30;
+            this.cboResult.Items.AddRange(new object[] {
+            "ទាំងអស់",
+            "ស្មើគ្នា (Matching)",
+            "លើស (Over)",
+            "ខ្វះ (Minus)"});
+            this.cboResult.Location = new System.Drawing.Point(62, 6);
+            this.cboResult.MaxDropDownItems = 10;
+            this.cboResult.Name = "cboResult";
+            this.cboResult.Size = new System.Drawing.Size(180, 36);
+            this.cboResult.TabIndex = 2;
+            this.cboResult.TextOffset = new System.Drawing.Point(4, 0);
+            // 
+            // pnlFieldType
+            // 
+            this.pnlFieldType.BackColor = System.Drawing.Color.White;
+            this.pnlFieldType.Controls.Add(this.cboType);
+            this.pnlFieldType.Controls.Add(this.lblTypeEn);
+            this.pnlFieldType.Controls.Add(this.lblTypeKh);
+            this.pnlFieldType.Location = new System.Drawing.Point(256, 48);
+            this.pnlFieldType.Margin = new System.Windows.Forms.Padding(0, 0, 14, 0);
+            this.pnlFieldType.Name = "pnlFieldType";
+            this.pnlFieldType.Size = new System.Drawing.Size(212, 48);
+            this.pnlFieldType.TabIndex = 5;
+            // 
+            // lblTypeKh
+            // 
+            this.lblTypeKh.BackColor = System.Drawing.Color.Transparent;
+            this.lblTypeKh.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTypeKh.ForeColor = System.Drawing.Color.FromArgb(51, 65, 85);
+            this.lblTypeKh.Location = new System.Drawing.Point(0, 0);
+            this.lblTypeKh.Name = "lblTypeKh";
+            this.lblTypeKh.Size = new System.Drawing.Size(60, 26);
+            this.lblTypeKh.TabIndex = 0;
+            this.lblTypeKh.Text = "ប្រភេទ";
+            this.lblTypeKh.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblTypeEn
+            // 
+            this.lblTypeEn.BackColor = System.Drawing.Color.Transparent;
+            this.lblTypeEn.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTypeEn.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.lblTypeEn.Location = new System.Drawing.Point(0, 26);
+            this.lblTypeEn.Name = "lblTypeEn";
+            this.lblTypeEn.Size = new System.Drawing.Size(60, 18);
+            this.lblTypeEn.TabIndex = 1;
+            this.lblTypeEn.Text = "RM Type";
+            this.lblTypeEn.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // cboType
+            // 
+            this.cboType.BackColor = System.Drawing.Color.Transparent;
+            this.cboType.BorderColor = System.Drawing.Color.FromArgb(203, 219, 243);
+            this.cboType.BorderRadius = 17;
+            this.cboType.DrawMode = System.Windows.Forms.DrawMode.OwnerDrawFixed;
+            this.cboType.DropDownHeight = 260;
+            this.cboType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboType.FillColor = System.Drawing.Color.FromArgb(245, 249, 255);
+            this.cboType.FocusedColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.cboType.FocusedState.BorderColor = System.Drawing.Color.FromArgb(59, 130, 246);
+            this.cboType.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cboType.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
+            this.cboType.HoverState.BorderColor = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.cboType.IntegralHeight = false;
+            this.cboType.ItemHeight = 30;
+            this.cboType.Items.AddRange(new object[] {
+            "ទាំងអស់",
+            "Connector",
+            "Terminal",
+            "Wire",
+            "Other"});
+            this.cboType.Location = new System.Drawing.Point(62, 6);
+            this.cboType.MaxDropDownItems = 10;
+            this.cboType.Name = "cboType";
+            this.cboType.Size = new System.Drawing.Size(150, 36);
+            this.cboType.TabIndex = 2;
+            this.cboType.TextOffset = new System.Drawing.Point(4, 0);
+            // 
+            // pnlGapSearch
+            // 
+            this.pnlGapSearch.BackColor = System.Drawing.Color.Transparent;
+            this.pnlGapSearch.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlGapSearch.Location = new System.Drawing.Point(16, 162);
+            this.pnlGapSearch.Name = "pnlGapSearch";
+            this.pnlGapSearch.Size = new System.Drawing.Size(1142, 4);
+            this.pnlGapSearch.TabIndex = 2;
+            // 
+            // tilesVerify
+            // 
+            this.tilesVerify.BackColor = System.Drawing.Color.Transparent;
+            this.tilesVerify.Dock = System.Windows.Forms.DockStyle.Top;
+            this.tilesVerify.Location = new System.Drawing.Point(16, 166);
+            this.tilesVerify.Name = "tilesVerify";
+            this.tilesVerify.Size = new System.Drawing.Size(1142, 88);
+            this.tilesVerify.TabIndex = 3;
+            // 
+            // pnlGapTiles
+            // 
+            this.pnlGapTiles.BackColor = System.Drawing.Color.Transparent;
+            this.pnlGapTiles.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlGapTiles.Location = new System.Drawing.Point(16, 254);
+            this.pnlGapTiles.Name = "pnlGapTiles";
+            this.pnlGapTiles.Size = new System.Drawing.Size(1142, 2);
+            this.pnlGapTiles.TabIndex = 4;
+            // 
+            // pnlTabs
+            // 
+            this.pnlTabs.BackColor = System.Drawing.Color.Transparent;
+            this.pnlTabs.Controls.Add(this.LbStatus);
+            this.pnlTabs.Controls.Add(this.btnTabVerify);
+            this.pnlTabs.Controls.Add(this.btnTabDetail);
+            this.pnlTabs.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pnlTabs.Location = new System.Drawing.Point(16, 256);
+            this.pnlTabs.Name = "pnlTabs";
+            this.pnlTabs.Size = new System.Drawing.Size(1142, 40);
+            this.pnlTabs.TabIndex = 5;
+            // 
+            // btnTabDetail
+            // 
+            this.btnTabDetail.Animated = true;
+            this.btnTabDetail.BackColor = System.Drawing.Color.Transparent;
+            this.btnTabDetail.BorderColor = System.Drawing.Color.FromArgb(147, 197, 253);
+            this.btnTabDetail.BorderRadius = 12;
+            this.btnTabDetail.BorderThickness = 1;
+            this.btnTabDetail.FillColor = System.Drawing.Color.White;
+            this.btnTabDetail.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTabDetail.ForeColor = System.Drawing.Color.FromArgb(30, 64, 175);
+            this.btnTabDetail.HoverState.FillColor = System.Drawing.Color.FromArgb(239, 246, 255);
+            this.btnTabDetail.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnTabDetail.ImageSize = new System.Drawing.Size(16, 16);
+            this.btnTabDetail.Location = new System.Drawing.Point(0, 3);
+            this.btnTabDetail.Name = "btnTabDetail";
+            this.btnTabDetail.Size = new System.Drawing.Size(290, 34);
+            this.btnTabDetail.TabIndex = 0;
+            this.btnTabDetail.Text = "ទិន្នន័យឡាប៊ែល  (Label Data)";
+            this.btnTabDetail.UseTransparentBackground = true;
+            // 
+            // btnTabVerify
+            // 
+            this.btnTabVerify.Animated = true;
+            this.btnTabVerify.BackColor = System.Drawing.Color.Transparent;
+            this.btnTabVerify.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
+            this.btnTabVerify.BorderRadius = 12;
+            this.btnTabVerify.BorderThickness = 1;
+            this.btnTabVerify.FillColor = System.Drawing.Color.FromArgb(235, 238, 252);
+            this.btnTabVerify.Font = new System.Drawing.Font("Khmer OS Battambang", 8.5F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnTabVerify.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.btnTabVerify.HoverState.FillColor = System.Drawing.Color.FromArgb(239, 246, 255);
+            this.btnTabVerify.ImageAlign = System.Windows.Forms.HorizontalAlignment.Left;
+            this.btnTabVerify.ImageSize = new System.Drawing.Size(16, 16);
+            this.btnTabVerify.Location = new System.Drawing.Point(298, 3);
+            this.btnTabVerify.Name = "btnTabVerify";
+            this.btnTabVerify.Size = new System.Drawing.Size(290, 34);
+            this.btnTabVerify.TabIndex = 1;
+            this.btnTabVerify.Text = "ផ្ទៀងផ្ទាត់  (Verify)";
+            this.btnTabVerify.UseTransparentBackground = true;
             // 
             // LbStatus
             // 
-            this.LbStatus.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.LbStatus.Font = new System.Drawing.Font("Khmer OS Battambang", 11.25F, ((System.Drawing.FontStyle)((System.Drawing.FontStyle.Bold | System.Drawing.FontStyle.Italic))), System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.LbStatus.Location = new System.Drawing.Point(593, 5);
+            this.LbStatus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left)
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.LbStatus.AutoEllipsis = true;
+            this.LbStatus.BackColor = System.Drawing.Color.Transparent;
+            this.LbStatus.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.LbStatus.ForeColor = System.Drawing.Color.FromArgb(100, 116, 139);
+            this.LbStatus.Location = new System.Drawing.Point(596, 3);
             this.LbStatus.Name = "LbStatus";
-            this.LbStatus.Size = new System.Drawing.Size(575, 26);
-            this.LbStatus.TabIndex = 7;
+            this.LbStatus.Size = new System.Drawing.Size(546, 34);
+            this.LbStatus.TabIndex = 2;
             this.LbStatus.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.LbStatus.UseMnemonic = false;
             // 
-            // panelBody
+            // pnlGridCard
             // 
-            this.panelBody.Controls.Add(this.groupBox2);
-            this.panelBody.Controls.Add(this.groupBox1);
-            this.panelBody.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panelBody.Location = new System.Drawing.Point(0, 59);
-            this.panelBody.Name = "panelBody";
-            this.panelBody.Padding = new System.Windows.Forms.Padding(3, 0, 3, 3);
-            this.panelBody.Size = new System.Drawing.Size(1174, 468);
-            this.panelBody.TabIndex = 21;
-            // 
-            // groupBox2
-            // 
-            this.groupBox2.Controls.Add(this.tabCtrl);
-            this.groupBox2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.groupBox2.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox2.Location = new System.Drawing.Point(3, 111);
-            this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1168, 354);
-            this.groupBox2.TabIndex = 6;
-            this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "បញ្ចីវត្ថុធាតុដើម";
-            // 
-            // tabCtrl
-            // 
-            this.tabCtrl.Controls.Add(this.tabDetail);
-            this.tabCtrl.Controls.Add(this.tabVerify);
-            this.tabCtrl.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabCtrl.Location = new System.Drawing.Point(3, 28);
-            this.tabCtrl.Name = "tabCtrl";
-            this.tabCtrl.SelectedIndex = 0;
-            this.tabCtrl.Size = new System.Drawing.Size(1162, 323);
-            this.tabCtrl.TabIndex = 1;
-            // 
-            // tabDetail
-            // 
-            this.tabDetail.Controls.Add(this.dgvSearchResult);
-            this.tabDetail.Location = new System.Drawing.Point(4, 33);
-            this.tabDetail.Name = "tabDetail";
-            this.tabDetail.Padding = new System.Windows.Forms.Padding(3);
-            this.tabDetail.Size = new System.Drawing.Size(1154, 286);
-            this.tabDetail.TabIndex = 0;
-            this.tabDetail.Text = "លម្អិត";
-            this.tabDetail.UseVisualStyleBackColor = true;
+            this.pnlGridCard.BackColor = System.Drawing.Color.Transparent;
+            this.pnlGridCard.BorderColor = System.Drawing.Color.FromArgb(200, 208, 240);
+            this.pnlGridCard.BorderRadius = 14;
+            this.pnlGridCard.BorderThickness = 1;
+            this.pnlGridCard.Controls.Add(this.dgvSearchResult);
+            this.pnlGridCard.Controls.Add(this.dgvVerify);
+            this.pnlGridCard.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pnlGridCard.FillColor = System.Drawing.Color.White;
+            this.pnlGridCard.Location = new System.Drawing.Point(16, 296);
+            this.pnlGridCard.Name = "pnlGridCard";
+            this.pnlGridCard.Padding = new System.Windows.Forms.Padding(8, 8, 8, 10);
+            this.pnlGridCard.Size = new System.Drawing.Size(1142, 253);
+            this.pnlGridCard.TabIndex = 6;
+            this.pnlGridCard.UseTransparentBackground = true;
             // 
             // dgvSearchResult
             // 
             this.dgvSearchResult.AllowUserToAddRows = false;
             this.dgvSearchResult.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Lavender;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvSearchResult.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvSearchResult.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            this.dgvSearchResult.ColumnHeadersHeight = 26;
-            this.dgvSearchResult.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvSearchResult.AllowUserToResizeRows = false;
+            this.dgvSearchResult.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.None;
             this.dgvSearchResult.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.lbno,
             this.sysno,
@@ -282,28 +820,13 @@
             this.updatedate,
             this.regby});
             this.dgvSearchResult.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvSearchResult.EnableHeadersVisualStyles = false;
-            this.dgvSearchResult.Location = new System.Drawing.Point(3, 3);
+            this.dgvSearchResult.Location = new System.Drawing.Point(8, 8);
             this.dgvSearchResult.MultiSelect = false;
             this.dgvSearchResult.Name = "dgvSearchResult";
             this.dgvSearchResult.ReadOnly = true;
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle16.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle16.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvSearchResult.RowHeadersDefaultCellStyle = dataGridViewCellStyle16;
-            this.dgvSearchResult.RowHeadersWidth = 35;
-            dataGridViewCellStyle17.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle17.ForeColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvSearchResult.RowsDefaultCellStyle = dataGridViewCellStyle17;
-            this.dgvSearchResult.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dgvSearchResult.Size = new System.Drawing.Size(1148, 280);
+            this.dgvSearchResult.RowHeadersVisible = false;
+            this.dgvSearchResult.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvSearchResult.Size = new System.Drawing.Size(1126, 235);
             this.dgvSearchResult.TabIndex = 0;
             // 
             // lbno
@@ -337,13 +860,13 @@
             // 
             // name
             // 
-            this.name.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.name.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             this.name.DefaultCellStyle = dataGridViewCellStyle6;
             this.name.HeaderText = "ឈ្មោះវត្ថុធាតុដើម";
+            this.name.MinimumWidth = 250;
             this.name.Name = "name";
             this.name.ReadOnly = true;
-            this.name.Width = 250;
             // 
             // ttlweight
             // 
@@ -428,37 +951,12 @@
             this.regby.Name = "regby";
             this.regby.ReadOnly = true;
             // 
-            // tabVerify
-            // 
-            this.tabVerify.Controls.Add(this.dgvVerify);
-            this.tabVerify.Location = new System.Drawing.Point(4, 33);
-            this.tabVerify.Name = "tabVerify";
-            this.tabVerify.Padding = new System.Windows.Forms.Padding(3);
-            this.tabVerify.Size = new System.Drawing.Size(1154, 286);
-            this.tabVerify.TabIndex = 1;
-            this.tabVerify.Text = "ផ្ទៀងផ្ទាត់";
-            this.tabVerify.UseVisualStyleBackColor = true;
-            // 
             // dgvVerify
             // 
             this.dgvVerify.AllowUserToAddRows = false;
             this.dgvVerify.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle18.BackColor = System.Drawing.Color.Lavender;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle18.ForeColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvVerify.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle18;
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle19.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle19.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle19.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvVerify.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
-            this.dgvVerify.ColumnHeadersHeight = 26;
-            this.dgvVerify.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
+            this.dgvVerify.AllowUserToResizeRows = false;
+            this.dgvVerify.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.None;
             this.dgvVerify.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.vcode,
             this.vname,
@@ -468,29 +966,15 @@
             this.vdiff,
             this.vresult});
             this.dgvVerify.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvVerify.EnableHeadersVisualStyles = false;
-            this.dgvVerify.Location = new System.Drawing.Point(3, 3);
+            this.dgvVerify.Location = new System.Drawing.Point(8, 8);
             this.dgvVerify.MultiSelect = false;
             this.dgvVerify.Name = "dgvVerify";
             this.dgvVerify.ReadOnly = true;
-            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle26.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle26.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle26.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
-            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dgvVerify.RowHeadersDefaultCellStyle = dataGridViewCellStyle26;
-            this.dgvVerify.RowHeadersWidth = 35;
-            dataGridViewCellStyle27.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle27.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle27.ForeColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle27.SelectionBackColor = System.Drawing.Color.Blue;
-            dataGridViewCellStyle27.SelectionForeColor = System.Drawing.Color.White;
-            this.dgvVerify.RowsDefaultCellStyle = dataGridViewCellStyle27;
-            this.dgvVerify.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
-            this.dgvVerify.Size = new System.Drawing.Size(1148, 280);
-            this.dgvVerify.TabIndex = 0;
+            this.dgvVerify.RowHeadersVisible = false;
+            this.dgvVerify.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dgvVerify.Size = new System.Drawing.Size(1126, 235);
+            this.dgvVerify.TabIndex = 1;
+            this.dgvVerify.Visible = false;
             // 
             // vcode
             // 
@@ -503,10 +987,11 @@
             // 
             // vname
             // 
+            this.vname.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.Fill;
             this.vname.HeaderText = "ឈ្មោះវត្ថុធាតុដើម";
+            this.vname.MinimumWidth = 250;
             this.vname.Name = "vname";
             this.vname.ReadOnly = true;
-            this.vname.Width = 250;
             // 
             // vstock
             // 
@@ -555,185 +1040,84 @@
             this.vresult.Name = "vresult";
             this.vresult.ReadOnly = true;
             // 
-            // groupBox1
-            // 
-            this.groupBox1.Controls.Add(this.txtLabelNo);
-            this.groupBox1.Controls.Add(this.txtName);
-            this.groupBox1.Controls.Add(this.txtCode);
-            this.groupBox1.Controls.Add(this.label2);
-            this.groupBox1.Controls.Add(this.label1);
-            this.groupBox1.Controls.Add(this.label3);
-            this.groupBox1.Controls.Add(this.label4);
-            this.groupBox1.Controls.Add(this.cboResult);
-            this.groupBox1.Controls.Add(this.label5);
-            this.groupBox1.Controls.Add(this.cboType);
-            this.groupBox1.Dock = System.Windows.Forms.DockStyle.Top;
-            this.groupBox1.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.groupBox1.Location = new System.Drawing.Point(3, 0);
-            this.groupBox1.Name = "groupBox1";
-            this.groupBox1.Size = new System.Drawing.Size(1168, 111);
-            this.groupBox1.TabIndex = 4;
-            this.groupBox1.TabStop = false;
-            this.groupBox1.Text = "ព័ត៌មានរបស់ POS";
-            // 
-            // txtLabelNo
-            // 
-            this.txtLabelNo.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtLabelNo.Location = new System.Drawing.Point(113, 25);
-            this.txtLabelNo.Name = "txtLabelNo";
-            this.txtLabelNo.Size = new System.Drawing.Size(120, 32);
-            this.txtLabelNo.TabIndex = 1;
-            // 
-            // txtName
-            // 
-            this.txtName.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtName.Location = new System.Drawing.Point(385, 43);
-            this.txtName.Name = "txtName";
-            this.txtName.Size = new System.Drawing.Size(171, 32);
-            this.txtName.TabIndex = 1;
-            // 
-            // txtCode
-            // 
-            this.txtCode.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCode.Location = new System.Drawing.Point(113, 66);
-            this.txtCode.Name = "txtCode";
-            this.txtCode.Size = new System.Drawing.Size(120, 32);
-            this.txtCode.TabIndex = 1;
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(10, 28);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(82, 24);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "លេខឡាប៊ែល";
-            // 
-            // label1
-            // 
-            this.label1.AutoSize = true;
-            this.label1.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(280, 46);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(99, 24);
-            this.label1.TabIndex = 0;
-            this.label1.Text = "ឈ្មោះវត្ថុធាតុដើម";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(11, 69);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(85, 24);
-            this.label3.TabIndex = 0;
-            this.label3.Text = "កូដវត្ថុធាតុដើម";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(600, 46);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(56, 24);
-            this.label4.TabIndex = 0;
-            this.label4.Text = "លទ្ធផល";
-            // 
-            // cboResult
-            // 
-            this.cboResult.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboResult.Enabled = false;
-            this.cboResult.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboResult.FormattingEnabled = true;
-            this.cboResult.Items.AddRange(new object[] {
-            "ទាំងអស់",
-            "ត្រឹមត្រូវ",
-            "ខុស"});
-            this.cboResult.Location = new System.Drawing.Point(660, 42);
-            this.cboResult.Name = "cboResult";
-            this.cboResult.Size = new System.Drawing.Size(120, 32);
-            this.cboResult.TabIndex = 2;
-            // 
-            // label5
-            // 
-            this.label5.AutoSize = true;
-            this.label5.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label5.Location = new System.Drawing.Point(815, 46);
-            this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(45, 24);
-            this.label5.TabIndex = 0;
-            this.label5.Text = "ប្រភេទ";
-            // 
-            // cboType
-            // 
-            this.cboType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cboType.Font = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cboType.FormattingEnabled = true;
-            this.cboType.Items.AddRange(new object[] {
-            "ទាំងអស់",
-            "Connector",
-            "Terminal",
-            "Wire",
-            "Other"});
-            this.cboType.Location = new System.Drawing.Point(870, 42);
-            this.cboType.Name = "cboType";
-            this.cboType.Size = new System.Drawing.Size(140, 32);
-            this.cboType.TabIndex = 3;
-            // 
             // MCSDInventoryDataForm
             // 
             this.AcceptButton = this.btnSearch;
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = System.Drawing.Color.FromArgb(248, 248, 255);
             this.ClientSize = new System.Drawing.Size(1174, 561);
-            this.Controls.Add(this.panelBody);
-            this.Controls.Add(this.panelFooter);
-            this.Controls.Add(this.panelHeader);
+            this.Controls.Add(this.pnlBackground);
             this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.Name = "MCSDInventoryDataForm";
             this.Text = "ទិន្នន័យរាប់ស្តុក (MC SD)";
             this.WindowState = System.Windows.Forms.FormWindowState.Maximized;
-            this.panelHeader.ResumeLayout(false);
-            this.panelFooter.ResumeLayout(false);
-            this.panelBody.ResumeLayout(false);
-            this.groupBox2.ResumeLayout(false);
-            this.tabCtrl.ResumeLayout(false);
-            this.tabDetail.ResumeLayout(false);
+            this.pnlBackground.ResumeLayout(false);
+            this.pnlHeader.ResumeLayout(false);
+            this.pnlBadge.ResumeLayout(false);
+            this.pnlSearch.ResumeLayout(false);
+            this.flpSearch.ResumeLayout(false);
+            this.pnlFieldTitle.ResumeLayout(false);
+            this.pnlFieldCode.ResumeLayout(false);
+            this.pnlFieldName.ResumeLayout(false);
+            this.pnlFieldLabel.ResumeLayout(false);
+            this.pnlFieldResult.ResumeLayout(false);
+            this.pnlFieldType.ResumeLayout(false);
+            this.pnlTabs.ResumeLayout(false);
+            this.pnlGridCard.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.picBadge)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResult)).EndInit();
-            this.tabVerify.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvVerify)).EndInit();
-            this.groupBox1.ResumeLayout(false);
-            this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
 
         }
 
         #endregion
 
-        private System.Windows.Forms.Panel panelHeader;
-        private System.Windows.Forms.Button btnSearch;
-        private System.Windows.Forms.Button btnPrint;
-        private System.Windows.Forms.Panel panelFooter;
+        private MachineDeptApp.OtherClass.SafeGradientPanel pnlBackground;
+        private System.Windows.Forms.Panel pnlHeader;
+        private MachineDeptApp.OtherClass.SafeGradientPanel pnlBadge;
+        private System.Windows.Forms.PictureBox picBadge;
+        private System.Windows.Forms.Label lblTitle;
+        private System.Windows.Forms.Label lblSubtitle;
+        private Guna.UI2.WinForms.Guna2GradientButton btnSearch;
+        private Guna.UI2.WinForms.Guna2GradientButton btnPrint;
+        private Guna.UI2.WinForms.Guna2GradientButton btnExportVerify;
+        private Guna.UI2.WinForms.Guna2GradientButton btnExport;
+        private Guna.UI2.WinForms.Guna2Panel pnlSearch;
+        private System.Windows.Forms.FlowLayoutPanel flpSearch;
+        private System.Windows.Forms.Panel pnlFieldTitle;
+        private System.Windows.Forms.Label lblSearchKh;
+        private System.Windows.Forms.Label lblSearchEn;
+        private System.Windows.Forms.Panel pnlFieldCode;
+        private System.Windows.Forms.Label lblCodeKh;
+        private System.Windows.Forms.Label lblCodeEn;
+        private Guna.UI2.WinForms.Guna2TextBox txtCode;
+        private System.Windows.Forms.Panel pnlFieldName;
+        private System.Windows.Forms.Label lblNameKh;
+        private System.Windows.Forms.Label lblNameEn;
+        private Guna.UI2.WinForms.Guna2TextBox txtName;
+        private System.Windows.Forms.Panel pnlFieldLabel;
+        private System.Windows.Forms.Label lblLabelKh;
+        private System.Windows.Forms.Label lblLabelEn;
+        private Guna.UI2.WinForms.Guna2TextBox txtLabelNo;
+        private System.Windows.Forms.Panel pnlFieldResult;
+        private System.Windows.Forms.Label lblResultKh;
+        private System.Windows.Forms.Label lblResultEn;
+        private Guna.UI2.WinForms.Guna2ComboBox cboResult;
+        private System.Windows.Forms.Panel pnlFieldType;
+        private System.Windows.Forms.Label lblTypeKh;
+        private System.Windows.Forms.Label lblTypeEn;
+        private Guna.UI2.WinForms.Guna2ComboBox cboType;
+        private System.Windows.Forms.Panel pnlGapSearch;
+        private MachineDeptApp.Inventory.InventoryRateTiles tilesVerify;
+        private System.Windows.Forms.Panel pnlGapTiles;
+        private System.Windows.Forms.Panel pnlTabs;
+        private Guna.UI2.WinForms.Guna2Button btnTabDetail;
+        private Guna.UI2.WinForms.Guna2Button btnTabVerify;
         private System.Windows.Forms.Label LbStatus;
-        private System.Windows.Forms.Panel panelBody;
-        private System.Windows.Forms.GroupBox groupBox2;
-        private System.Windows.Forms.DataGridView dgvSearchResult;
-        private System.Windows.Forms.GroupBox groupBox1;
-        private System.Windows.Forms.TextBox txtLabelNo;
-        private System.Windows.Forms.TextBox txtName;
-        private System.Windows.Forms.TextBox txtCode;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label label1;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.ComboBox cboResult;
-        private System.Windows.Forms.Label label5;
-        private System.Windows.Forms.ComboBox cboType;
-        private System.Windows.Forms.ToolTip toolTip1;
-        private System.Windows.Forms.Button btnExport;
-        private System.Windows.Forms.Button btnExportVerify;
+        private Guna.UI2.WinForms.Guna2Panel pnlGridCard;
+        private Guna.UI2.WinForms.Guna2DataGridView dgvSearchResult;
         private System.Windows.Forms.DataGridViewTextBoxColumn lbno;
         private System.Windows.Forms.DataGridViewTextBoxColumn sysno;
         private System.Windows.Forms.DataGridViewTextBoxColumn code;
@@ -747,10 +1131,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn pic;
         private System.Windows.Forms.DataGridViewTextBoxColumn updatedate;
         private System.Windows.Forms.DataGridViewTextBoxColumn regby;
-        private System.Windows.Forms.TabControl tabCtrl;
-        private System.Windows.Forms.TabPage tabDetail;
-        private System.Windows.Forms.TabPage tabVerify;
-        private System.Windows.Forms.DataGridView dgvVerify;
+        private Guna.UI2.WinForms.Guna2DataGridView dgvVerify;
         private System.Windows.Forms.DataGridViewTextBoxColumn vcode;
         private System.Windows.Forms.DataGridViewTextBoxColumn vname;
         private System.Windows.Forms.DataGridViewTextBoxColumn vstock;
@@ -758,5 +1139,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn vbobbin;
         private System.Windows.Forms.DataGridViewTextBoxColumn vdiff;
         private System.Windows.Forms.DataGridViewTextBoxColumn vresult;
+        private System.Windows.Forms.ToolTip toolTip1;
     }
 }

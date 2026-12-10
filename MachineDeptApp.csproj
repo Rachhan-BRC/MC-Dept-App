@@ -206,6 +206,9 @@
     <Compile Include="MCSDControl\SDRec\OBSMatRequestImportForm.Designer.cs">
       <DependentUpon>OBSMatRequestImportForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="Inventory\InventoryRateTiles.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
     <Compile Include="Inventory\MCNM\InventoryExcel.cs" />
     <Compile Include="Inventory\MCNM\InventoryLabelPrinter.cs" />
     <Compile Include="Inventory\MCNM\InventoryReportExcel.cs" />

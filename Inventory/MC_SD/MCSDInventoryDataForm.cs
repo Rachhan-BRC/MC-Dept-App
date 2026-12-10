@@ -15,6 +15,8 @@ using System.Runtime.InteropServices;
 using System.Text.RegularExpressions;
 using Excel = Microsoft.Office.Interop.Excel;
 using System.Windows.Controls;
+using System.Globalization;
+using MachineDeptApp.Inventory.MCNM;
 
 namespace MachineDeptApp.Inventory.MC_SD
 {
@@ -34,21 +36,155 @@ namespace MachineDeptApp.Inventory.MC_SD
             this.txtName.TextChanged += TxtName_TextChanged;
             this.btnExport.Click += BtnExport_Click;
             this.btnExportVerify.Click += BtnExportVerify_Click;
-            //Same export icon as btnExport, small size beside the text 'ផ្ទៀងផ្ទាត់'
-            Bitmap verifyIcon = new Bitmap(32, 32);
-            using (Graphics g = Graphics.FromImage(verifyIcon))
-            {
-                g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
-                g.DrawImage(this.btnExport.BackgroundImage, 0, 0, 32, 32);
-            }
-            this.btnExportVerify.Image = verifyIcon;
-            this.tabCtrl.SelectedIndexChanged += TabCtrl_SelectedIndexChanged;
+            this.btnTabDetail.Click += (s, e) => ShowTab(false);
+            this.btnTabVerify.Click += (s, e) => ShowTab(true);
             this.cboResult.SelectedIndex = 0;
             this.cboResult.SelectedIndexChanged += CboResult_SelectedIndexChanged;
             this.cboType.SelectedIndex = 0;
             this.cboType.SelectedIndexChanged += CboType_SelectedIndexChanged;
             this.btnPrint.Click += BtnPrint_Click;
             this.dgvSearchResult.SelectionChanged += DgvSearchResult_SelectionChanged;
+            this.tilesVerify.FilterChanged += TilesVerify_FilterChanged;
+            //Before the docked panels are placed : the card already has the height of its rows
+            this.pnlBackground.Layout += (s, e) => FitSearchCard();
+            this.FormClosed += (s, e) => DisposeLook();
+            InitLook();
+            //The tiles are at the top of the form : fill them as soon as it opens
+            this.Shown += (s, e) =>
+            {
+                FitSearchCard();
+                btnSearch.PerformClick();
+            };
+        }
+
+        #region Look (the same as 'របាយការណ៍រាប់ស្តុក MCNM')
+
+        const string DetailCaption = "ទិន្នន័យឡាប៊ែល  (Label Data)";
+        const string VerifyCaption = "ផ្ទៀងផ្ទាត់  (Verify)";
+        Font GridHeaderFont;
+
+        //Tab shown in the grid card : false = 'ទិន្នន័យឡាប៊ែល' (every label), true = 'ផ្ទៀងផ្ទាត់' (per Code : stock vs counted)
+        bool ShowingVerify;
+
+        private void InitLook()
+        {
+            picBadge.Image = InventoryUi.DrawChip(InventoryUi.IconKind.Chart, Color.Transparent, Color.White);
+            InventoryUi.SetButtonIcon(btnSearch, InventoryUi.IconKind.Search, InventoryUi.BlueFore);
+            InventoryUi.SetButtonIcon(btnPrint, InventoryUi.IconKind.Print, InventoryUi.BlueFore);
+            InventoryUi.SetButtonIcon(btnExportVerify, InventoryUi.IconKind.Export, InventoryUi.GreenFore);
+            InventoryUi.SetButtonIcon(btnExport, InventoryUi.IconKind.Export, InventoryUi.BlueFore);
+            btnTabDetail.Image = InventoryUi.DrawIcon(InventoryUi.IconKind.Tag, 32, InventoryUi.BlueFore, 2.4F);
+            btnTabVerify.Image = InventoryUi.DrawIcon(InventoryUi.IconKind.Layers, 32, InventoryUi.BlueFore, 2.4F);
+            foreach (Guna.UI2.WinForms.Guna2TextBox Box in new[] { txtCode, txtName, txtLabelNo })
+            {
+                Box.IconLeft = InventoryUi.DrawIcon(InventoryUi.IconKind.Search, 32, InventoryUi.MutedFore, 2.2F);
+                Box.IconLeftSize = new Size(14, 14);
+            }
+
+            //The grid colours of the MCNM report, with the Khmer column titles in a Khmer font
+            GridHeaderFont = new Font("Khmer OS Battambang", 9F, FontStyle.Bold);
+            foreach (Guna.UI2.WinForms.Guna2DataGridView Grid in new[] { dgvSearchResult, dgvVerify })
+            {
+                InventoryUi.StyleGrid(Grid, 30);
+                Grid.ColumnHeadersDefaultCellStyle.Font = GridHeaderFont;
+                Grid.ThemeStyle.HeaderStyle.Font = GridHeaderFont;
+                //The title of a column sits like its values (centred / right)
+                foreach (DataGridViewColumn Col in Grid.Columns)
+                {
+                    if (Col.DefaultCellStyle.Alignment == DataGridViewContentAlignment.MiddleCenter)
+                        InventoryUi.Center(Col);
+                    else if (Col.DefaultCellStyle.Alignment == DataGridViewContentAlignment.MiddleRight)
+                        InventoryUi.Right(Col);
+                    //Wide enough for its Khmer title
+                    int TitleWidth = TextRenderer.MeasureText(Col.HeaderText, GridHeaderFont).Width + 24;
+                    if (Col.AutoSizeMode != DataGridViewAutoSizeColumnMode.Fill && Col.Width < TitleWidth)
+                        Col.Width = TitleWidth;
+                }
+            }
+            InventoryUi.Bold(code, InventoryUi.BlueFore);
+            InventoryUi.Bold(vcode, InventoryUi.BlueFore);
+            //The dates are shown as "14-Nov-2026 2:48:34 PM" : room for them in the font of the grid
+            regdate.Width = 180;
+            updatedate.Width = 180;
+            SetTab(false);
+        }
+
+        private void DisposeLook()
+        {
+            picBadge.Image?.Dispose();
+            foreach (Guna.UI2.WinForms.Guna2GradientButton Btn in new[] { btnSearch, btnPrint, btnExportVerify, btnExport })
+                Btn.Image?.Dispose();
+            btnTabDetail.Image?.Dispose();
+            btnTabVerify.Image?.Dispose();
+            foreach (Guna.UI2.WinForms.Guna2TextBox Box in new[] { txtCode, txtName, txtLabelNo })
+                Box.IconLeft?.Dispose();
+            GridHeaderFont?.Dispose();
+        }
+
+        //The search conditions go on a second row when the form is narrow : the card grows with them
+        private void FitSearchCard()
+        {
+            int FlowWidth = pnlBackground.ClientSize.Width - pnlBackground.Padding.Horizontal - pnlSearch.Padding.Horizontal;
+            if (FlowWidth < 200)
+                return;
+            int Height = flpSearch.GetPreferredSize(new Size(FlowWidth, 0)).Height + pnlSearch.Padding.Vertical;
+            if (pnlSearch.Height != Height)
+                pnlSearch.Height = Height;
+        }
+
+        //A tab pill clicked : show its grid, read the labels again when they are opened
+        private void ShowTab(bool Verify)
+        {
+            SetTab(Verify);
+            if (Verify)
+                ShowVerify();
+            else
+                LoadDetail();
+            CheckBtnPrint();
+        }
+
+        private void SetTab(bool Verify)
+        {
+            ShowingVerify = Verify;
+            dgvVerify.Visible = Verify;
+            dgvSearchResult.Visible = !Verify;
+            StyleTab(btnTabVerify, Verify);
+            StyleTab(btnTabDetail, !Verify);
+            //Label No only applies to the labels, Result only to 'ផ្ទៀងផ្ទាត់'
+            txtLabelNo.Enabled = !Verify;
+            cboResult.Enabled = Verify;
+        }
+
+        private static void StyleTab(Guna.UI2.WinForms.Guna2Button Tab, bool Chosen)
+        {
+            Tab.FillColor = Chosen ? Color.White : Color.FromArgb(235, 238, 252);
+            Tab.ForeColor = Chosen ? InventoryUi.BlueFore : InventoryUi.MutedFore;
+            Tab.BorderColor = Chosen ? Color.FromArgb(147, 197, 253) : Color.FromArgb(200, 208, 240);
+        }
+
+        #endregion
+
+        //Tab 'ផ្ទៀងផ្ទាត់' and the tiles at the top : every Code of the last search (before the Result filter) and the counts of the tiles
+        DataTable dtVerifyAll = new DataTable();
+        int VerifyTotal, VerifyCounted, VerifyMatching, VerifyOver, VerifyMinus;
+
+        //cboResult : 0 = ទាំងអស់, 1 = Matching, 2 = Over, 3 = Minus (the same as the tiles)
+        static readonly string[] ResultFilters = { InventoryRateTiles.All, InventoryRateTiles.Matching, InventoryRateTiles.Over, InventoryRateTiles.Minus };
+
+        private string ResultFilter()
+        {
+            int i = cboResult.SelectedIndex;
+            return i >= 0 && i < ResultFilters.Length ? ResultFilters[i] : InventoryRateTiles.All;
+        }
+
+        //A tile clicked : the same as choosing it in 'លទ្ធផល', and its Codes are shown in tab 'ផ្ទៀងផ្ទាត់'
+        private void TilesVerify_FilterChanged(object sender, EventArgs e)
+        {
+            cboResult.SelectedIndex = Math.Max(0, Array.IndexOf(ResultFilters, tilesVerify.Filter));
+            if (!ShowingVerify)
+            {
+                ShowTab(true);
+            }
         }
 
         private void DgvSearchResult_SelectionChanged(object sender, EventArgs e)
@@ -56,24 +192,23 @@ namespace MachineDeptApp.Inventory.MC_SD
             CheckBtnPrint();
         }
 
-        //Print button : only on tab 'លម្អិត' with a selected row that is not Deleted
+        //Print button : only on tab 'ទិន្នន័យឡាប៊ែល' with a selected row that is not Deleted
         private void CheckBtnPrint()
         {
             bool canPrint = false;
-            if (tabCtrl.SelectedTab == tabDetail && dgvSearchResult.SelectedCells.Count > 0)
+            if (!ShowingVerify && dgvSearchResult.SelectedCells.Count > 0)
             {
                 DataGridViewRow drow = dgvSearchResult.Rows[dgvSearchResult.SelectedCells[0].RowIndex];
                 canPrint = drow.Tag is DataRow && Convert.ToString(drow.Cells["status"].Value) != "Deleted";
             }
             btnPrint.Enabled = canPrint;
-            btnPrint.BackColor = canPrint ? Color.White : Color.DarkGray;
         }
 
         //Re-print the label of the selected row, same as the label printed in 'MCSDCountingForm' when this row was counted :
         //Total Qty = all PIC of this Code, Bobbin count = this PIC of this Code (both up to this row, Active only)
         private void BtnPrint_Click(object sender, EventArgs e)
         {
-            if (tabCtrl.SelectedTab != tabDetail || dgvSearchResult.SelectedCells.Count == 0)
+            if (ShowingVerify || dgvSearchResult.SelectedCells.Count == 0)
             {
                 return;
             }
@@ -205,18 +340,13 @@ namespace MachineDeptApp.Inventory.MC_SD
                 "WHERE ItemType = 2 AND mstitem.DelFlag = 0 AND MatTypeName = '" + cboType.Text + "')";
         }
 
+        //Only filters the Codes already read (no new query)
         private void CboResult_SelectedIndexChanged(object sender, EventArgs e)
         {
-            btnSearch.PerformClick();
-        }
-
-        private void TabCtrl_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            //Label No only applies to the detail tab, Result only to the verify tab
-            txtLabelNo.Enabled = tabCtrl.SelectedTab == tabDetail;
-            cboResult.Enabled = tabCtrl.SelectedTab == tabVerify;
-            btnSearch.PerformClick();
-            CheckBtnPrint();
+            if (ShowingVerify)
+            {
+                ShowVerify();
+            }
         }
 
         private void BtnExport_Click(object sender, EventArgs e)
@@ -234,7 +364,7 @@ namespace MachineDeptApp.Inventory.MC_SD
                     try
                     {
                         //Export the grid of the active tab
-                        DataGridView dgv = tabCtrl.SelectedTab == tabVerify ? dgvVerify : dgvSearchResult;
+                        DataGridView dgv = ShowingVerify ? dgvVerify : dgvSearchResult;
 
                         //Write Column name
                         int columnCount = 0;
@@ -297,10 +427,10 @@ namespace MachineDeptApp.Inventory.MC_SD
         //Button 'ផ្ទៀងផ្ទាត់' : export tab 'ផ្ទៀងផ្ទាត់' (stock in system vs counted Qty) to Excel
         private void BtnExportVerify_Click(object sender, EventArgs e)
         {
-            //Switching tab loads the verify data (TabCtrl_SelectedIndexChanged)
-            if (tabCtrl.SelectedTab != tabVerify)
+            //Show tab 'ផ្ទៀងផ្ទាត់' (its Codes are read by every search)
+            if (!ShowingVerify)
             {
-                tabCtrl.SelectedTab = tabVerify;
+                ShowTab(true);
             }
             if (dgvVerify.Rows.Count == 0)
             {
@@ -320,7 +450,6 @@ namespace MachineDeptApp.Inventory.MC_SD
             const int XlFirstDataRow = 6;
             int RowCount = dgvVerify.Rows.Count;
             int LastRow = XlFirstDataRow + RowCount - 1;
-            int okCount = 0;
             object[,] Header = new object[1, 8] { { "ល.រ", vcode.HeaderText, vname.HeaderText, vstock.HeaderText, vcount.HeaderText, vbobbin.HeaderText, vdiff.HeaderText, vresult.HeaderText } };
             object[,] Data = new object[RowCount, 8];
             for (int i = 0; i < RowCount; i++)
@@ -334,10 +463,6 @@ namespace MachineDeptApp.Inventory.MC_SD
                 Data[i, 5] = drow.Cells[vbobbin.Index].Value;
                 Data[i, 6] = drow.Cells[vdiff.Index].Value;
                 Data[i, 7] = CellText(drow, vresult);
-                if (Convert.ToDouble(drow.Cells[vdiff.Index].Value) == 0)
-                {
-                    okCount++;
-                }
             }
             string Info = "ថ្ងៃទាញ : " + DateTime.Now.ToString("dd-MMM-yyyy HH:mm") + "   •   ទាញដោយ : " + MenuFormV2.UserForNextForm +
                 "   •   ប្រភេទ : " + cboType.Text + "   •   លទ្ធផល : " + cboResult.Text;
@@ -436,7 +561,7 @@ namespace MachineDeptApp.Inventory.MC_SD
                 rngInfo.RowHeight = 22;
                 Excel.Range rngSummary = worksheet.Range["A3", "H3"];
                 rngSummary.Merge();
-                rngSummary.Value2 = "សរុប : " + RowCount.ToString("N0") + "   •   ត្រឹមត្រូវ : " + okCount.ToString("N0") + "   •   ខុស : " + (RowCount - okCount).ToString("N0");
+                rngSummary.Value2 = RateSummary();
                 rngSummary.Font.Bold = true;
                 rngSummary.RowHeight = 24;
 
@@ -461,13 +586,16 @@ namespace MachineDeptApp.Inventory.MC_SD
                 worksheet.Range["D" + XlFirstDataRow].Select();
                 Excel.FormatCondition fcWhole = (Excel.FormatCondition)rngNum.FormatConditions.Add(Excel.XlFormatConditionType.xlExpression, Type.Missing, "=MOD(D" + XlFirstDataRow + ",1)=0");
                 fcWhole.NumberFormat = "#,##0";
-                //Red like the grid when Count <> Stock
-                Excel.FormatCondition fcDiff = (Excel.FormatCondition)worksheet.Range["G" + XlFirstDataRow, "G" + LastRow].FormatConditions.Add(Excel.XlFormatConditionType.xlCellValue, Excel.XlFormatConditionOperator.xlNotEqual, "=0");
-                fcDiff.Font.Color = ColorTranslator.ToOle(Color.Red);
-                fcDiff.Font.Bold = true;
-                Excel.FormatCondition fcNG = (Excel.FormatCondition)worksheet.Range["H" + XlFirstDataRow, "H" + LastRow].FormatConditions.Add(Excel.XlFormatConditionType.xlCellValue, Excel.XlFormatConditionOperator.xlEqual, "=\"ខុស\"");
-                fcNG.Font.Color = ColorTranslator.ToOle(Color.Red);
-                fcNG.Font.Bold = true;
+                //Green / orange / red like the grid and the tiles : Diff 0, above 0, below 0
+                Excel.Range rngDiff = worksheet.Range["G" + XlFirstDataRow, "G" + LastRow];
+                Excel.Range rngResult = worksheet.Range["H" + XlFirstDataRow, "H" + LastRow];
+                AddResultColor(rngDiff, Excel.XlFormatConditionOperator.xlEqual, "=0", InventoryRateTiles.Matching);
+                AddResultColor(rngDiff, Excel.XlFormatConditionOperator.xlGreater, "=0", InventoryRateTiles.Over);
+                AddResultColor(rngDiff, Excel.XlFormatConditionOperator.xlLess, "=0", InventoryRateTiles.Minus);
+                foreach (string Result in new[] { InventoryRateTiles.Matching, InventoryRateTiles.Over, InventoryRateTiles.Minus })
+                {
+                    AddResultColor(rngResult, Excel.XlFormatConditionOperator.xlEqual, "=\"" + Result + "\"", Result);
+                }
 
                 //Borders, column width, row height, filter buttons on the header
                 Excel.Range rngTable = worksheet.Range["A" + (XlFirstDataRow - 1), "H" + LastRow];
@@ -644,6 +772,24 @@ namespace MachineDeptApp.Inventory.MC_SD
             }
         }
 
+        //The counts of the tiles (every Code of the search, before the Result filter)
+        private string RateSummary()
+        {
+            Func<int, string> Rate = n => (VerifyTotal == 0 ? 0 : n * 100.0 / VerifyTotal).ToString("0.00") + "%";
+            return "ទាំងអស់ : " + VerifyTotal.ToString("N0") + " (រាប់បាន " + VerifyCounted.ToString("N0") + ")" +
+                "   •   Matching : " + VerifyMatching.ToString("N0") + " (" + Rate(VerifyMatching) + ")" +
+                "   •   Over : " + VerifyOver.ToString("N0") + " (" + Rate(VerifyOver) + ")" +
+                "   •   Minus : " + VerifyMinus.ToString("N0") + " (" + Rate(VerifyMinus) + ")";
+        }
+
+        //Bold text in the colour of a Result (green / orange / red) when the cell meets the condition
+        private static void AddResultColor(Excel.Range Range, Excel.XlFormatConditionOperator Operator, string Formula, string Result)
+        {
+            Excel.FormatCondition fc = (Excel.FormatCondition)Range.FormatConditions.Add(Excel.XlFormatConditionType.xlCellValue, Operator, Formula);
+            fc.Font.Color = ColorTranslator.ToOle(InventoryRateTiles.ColorOf(Result));
+            fc.Font.Bold = true;
+        }
+
         //Keep the header visible while scrolling, on the active sheet (cosmetic only: export continues if it fails)
         private static void FreezeHeader(Excel.Workbook xlWorkBook, int HeaderRow)
         {
@@ -704,9 +850,14 @@ namespace MachineDeptApp.Inventory.MC_SD
 
         private void BtnSearch_Click(object sender, EventArgs e)
         {
-            if (tabCtrl.SelectedTab == tabVerify)
+            //The tiles at the top count every search, whichever tab is shown
+            LoadVerify();
+            lblSubtitle.Text = "Date & Time : " + DateTime.Now.ToString("dd-MM-yyyy hh:mm:ss tt", CultureInfo.InvariantCulture) +
+                "  ·  Counted labels vs MC stock of WIR1  ·  Diff = Count - Stock";
+            if (ShowingVerify)
             {
-                LoadVerify();
+                //The labels are read again when their tab is opened : no count until then
+                btnTabDetail.Text = DetailCaption;
             }
             else
             {
@@ -720,11 +871,13 @@ namespace MachineDeptApp.Inventory.MC_SD
             dgvVerify.Rows.Clear();
             Cursor = Cursors.WaitCursor;
             DataTable dtVerify = new DataTable();
+            string ErrorText = "";
             try
             {
                 //Master Code = Code that SD MC > 0 (same as 'ទិន្នន័យស្តុក MC' >> SD MC) + Code that counted in tbSDMCStockInventory
                 string query = "SELECT COALESCE(c.Code, s.Code) AS Code, COALESCE(c.RMName, s.RMDes) AS RMName, " +
-                    "ISNULL(s.StockQty, 0) AS StockQty, ISNULL(c.CountQty, 0) AS CountQty, ISNULL(c.BobbinQty, 0) AS BobbinQty " +
+                    "ISNULL(s.StockQty, 0) AS StockQty, ISNULL(c.CountQty, 0) AS CountQty, ISNULL(c.BobbinQty, 0) AS BobbinQty, " +
+                    "CASE WHEN c.Code IS NULL THEN 0 ELSE 1 END AS Counted " +
                     "FROM (SELECT Code, MAX(RMDes) AS RMDes, SUM(StockValue) AS StockQty FROM tbSDMCAllTransaction " +
                     "      WHERE LocCode = 'WIR1' AND CancelStatus = 0 " +
                     "      AND CAST(RegDate AS date) BETWEEN '2023-11-01' AND CAST(GETDATE() AS date) GROUP BY Code) s " +
@@ -742,48 +895,78 @@ namespace MachineDeptApp.Inventory.MC_SD
             }
             catch (Exception ex)
             {
-                MessageBox.Show("មានបញ្ហាបច្ចេកទេស​ សូមទាក់ទងទៅ​ IT ​(Phanun) 2 !" + ex.Message, "Error SearchVerify", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                ErrorText = ex.Message;
             }
-            int okCount = 0;
-            int ngCount = 0;
+            con.con.Close();
+            Cursor = Cursors.Default;
+
+            //Diff and Result of every Code, then the counts of the tiles (before the Result filter)
+            dtVerify.Columns.Add("Diff", typeof(double));
+            dtVerify.Columns.Add("Result", typeof(string));
+            VerifyTotal = dtVerify.Rows.Count;
+            VerifyCounted = VerifyMatching = VerifyOver = VerifyMinus = 0;
             foreach (DataRow row in dtVerify.Rows)
             {
-                double stock = Convert.ToDouble(row["StockQty"]);
-                double count = Convert.ToDouble(row["CountQty"]);
-                double diff = Math.Round(count - stock, 2);
-                //Filter by Result : 0 = ទាំងអស់, 1 = ត្រឹមត្រូវ, 2 = ខុស
-                if ((cboResult.SelectedIndex == 1 && diff != 0) || (cboResult.SelectedIndex == 2 && diff == 0))
+                double diff = Math.Round(Convert.ToDouble(row["CountQty"]) - Convert.ToDouble(row["StockQty"]), 2);
+                string result = InventoryRateTiles.ResultOf(diff);
+                row["Diff"] = diff;
+                row["Result"] = result;
+                if (Convert.ToInt32(row["Counted"]) == 1)
+                    VerifyCounted++;
+                if (result == InventoryRateTiles.Matching)
+                    VerifyMatching++;
+                else if (result == InventoryRateTiles.Over)
+                    VerifyOver++;
+                else
+                    VerifyMinus++;
+            }
+            dtVerifyAll = dtVerify;
+
+            if (ErrorText != "")
+            {
+                tilesVerify.ShowNothing();
+                LbStatus.Text = "មានបញ្ហា!";
+                MessageBox.Show("មានបញ្ហាបច្ចេកទេស​ សូមទាក់ទងទៅ​ IT ​(Phanun) 2 !" + ErrorText, "Error SearchVerify", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+            tilesVerify.ShowCounts(VerifyTotal, VerifyCounted, VerifyMatching, VerifyOver, VerifyMinus);
+            ShowVerify();
+        }
+
+        //The Codes read by LoadVerify that pass the Result filter (cboResult / the tiles)
+        private void ShowVerify()
+        {
+            string Filter = ResultFilter();
+            tilesVerify.Filter = Filter;
+            dgvVerify.SuspendLayout();
+            dgvVerify.Rows.Clear();
+            foreach (DataRow row in dtVerifyAll.Rows)
+            {
+                string result = row["Result"].ToString();
+                if (Filter != InventoryRateTiles.All && result != Filter)
                 {
                     continue;
                 }
                 DataGridViewRow dgvRow = dgvVerify.Rows[dgvVerify.Rows.Add()];
                 dgvRow.Cells["vcode"].Value = row["Code"].ToString();
                 dgvRow.Cells["vname"].Value = row["RMName"].ToString();
-                dgvRow.Cells["vstock"].Value = stock;
-                dgvRow.Cells["vcount"].Value = count;
+                dgvRow.Cells["vstock"].Value = Convert.ToDouble(row["StockQty"]);
+                dgvRow.Cells["vcount"].Value = Convert.ToDouble(row["CountQty"]);
                 dgvRow.Cells["vbobbin"].Value = Convert.ToDouble(row["BobbinQty"]);
-                dgvRow.Cells["vdiff"].Value = diff;
-                dgvRow.Cells["vresult"].Value = diff == 0 ? "ត្រឹមត្រូវ" : "ខុស";
-                if (diff == 0)
-                {
-                    okCount++;
-                }
-                else
-                {
-                    ngCount++;
-                }
-                if (diff != 0)
-                {
-                    dgvRow.Cells["vdiff"].Style.ForeColor = Color.Red;
-                    dgvRow.Cells["vresult"].Style.ForeColor = Color.Red;
-                }
+                dgvRow.Cells["vdiff"].Value = Convert.ToDouble(row["Diff"]);
+                dgvRow.Cells["vresult"].Value = result;
+                //Green / orange / red like the tiles
+                Color Fore = InventoryRateTiles.ColorOf(result);
+                dgvRow.Cells["vdiff"].Style.ForeColor = Fore;
+                dgvRow.Cells["vresult"].Style.ForeColor = Fore;
             }
+            dgvVerify.ResumeLayout();
             dgvVerify.ClearSelection();
+            btnTabVerify.Text = VerifyCaption + "  " + dgvVerify.Rows.Count.ToString("#,##0", CultureInfo.InvariantCulture);
             LbStatus.Text = "រកឃើញទិន្នន័យចំនួន " + dgvVerify.Rows.Count.ToString("N0") +
-                "  |  ត្រឹមត្រូវ : " + okCount.ToString("N0") +
-                "  |  ខុស : " + ngCount.ToString("N0");
-            con.con.Close();
-            Cursor = Cursors.Default;
+                "  |  Matching : " + VerifyMatching.ToString("N0") +
+                "  |  Over : " + VerifyOver.ToString("N0") +
+                "  |  Minus : " + VerifyMinus.ToString("N0");
         }
 
         //Tab 'លម្អិត' : every counted label
@@ -852,6 +1035,7 @@ namespace MachineDeptApp.Inventory.MC_SD
                 dgvSearchResult.Rows[dgvSearchResult.RowCount - 1].Tag = row;
             }
             dgvSearchResult.ClearSelection();
+            btnTabDetail.Text = DetailCaption + "  " + dgvSearchResult.Rows.Count.ToString("#,##0", CultureInfo.InvariantCulture);
             LbStatus.Text = "រកឃើញទិន្នន័យចំនួន " + dgvSearchResult.Rows.Count.ToString("N0");
             con.con.Close();
             Cursor = Cursors.Default;

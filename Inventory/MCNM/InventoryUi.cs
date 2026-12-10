@@ -37,8 +37,8 @@ namespace MachineDeptApp.Inventory.MCNM
         public static readonly Color EditFillHover = Color.FromArgb(191, 219, 254);
         public static readonly Color DeleteFill = Color.FromArgb(254, 226, 226);
         public static readonly Color DeleteFillHover = Color.FromArgb(254, 202, 202);
-        public static readonly Color PrintFill = Color.FromArgb(237, 233, 254);
-        public static readonly Color PrintFillHover = Color.FromArgb(221, 214, 254);
+        public static readonly Color PrintFill = Color.FromArgb(219, 234, 254);         //blue like the MC app (it was violet)
+        public static readonly Color PrintFillHover = Color.FromArgb(191, 219, 254);
 
         //The colours of a material type (OBS MstMatType) : the pill in the lists and the meter of the Report
         public class TypeLook
@@ -289,12 +289,16 @@ namespace MachineDeptApp.Inventory.MCNM
 
         #region Grid
 
-        //The look of the Master Sample lists : white rows, light blue header and selection, a line between the rows only
+        //The colours of the other MC app grids : LightCyan header with black titles, Lavender alternate rows, black text.
+        //The selection is a light blue (not the dark system blue) : the green / orange / red GAP and the grey of a deleted label stay readable on it.
         public static void StyleGrid(Guna.UI2.WinForms.Guna2DataGridView Grid, int RowHeight)
         {
-            Color Line = Color.FromArgb(226, 234, 247);
-            Color HeaderBack = Color.FromArgb(239, 246, 255);
-            Color Selection = Color.FromArgb(219, 234, 254);
+            Color Line = Color.FromArgb(215, 220, 240);
+            Color HeaderBack = Color.LightCyan;
+            Color HeaderFore = Color.Black;
+            Color RowFore = Color.Black;
+            Color AlternateBack = Color.Lavender;
+            Color Selection = Color.FromArgb(191, 219, 254);
             Color SelectionFore = Color.FromArgb(30, 58, 138);
             Font RowFont = new Font("Segoe UI", 9.5F, FontStyle.Regular);
             Font HeaderFont = new Font("Segoe UI", 9F, FontStyle.Bold);
@@ -311,33 +315,33 @@ namespace MachineDeptApp.Inventory.MCNM
             Grid.AllowUserToResizeRows = false;
 
             Grid.ColumnHeadersDefaultCellStyle.BackColor = HeaderBack;
-            Grid.ColumnHeadersDefaultCellStyle.ForeColor = BlueFore;
+            Grid.ColumnHeadersDefaultCellStyle.ForeColor = HeaderFore;
             Grid.ColumnHeadersDefaultCellStyle.SelectionBackColor = HeaderBack;
-            Grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = BlueFore;
+            Grid.ColumnHeadersDefaultCellStyle.SelectionForeColor = HeaderFore;
             Grid.ColumnHeadersDefaultCellStyle.Font = HeaderFont;
             Grid.ColumnHeadersDefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleLeft;
             Grid.ColumnHeadersDefaultCellStyle.Padding = new Padding(8, 0, 0, 0);
             Grid.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
 
             Grid.DefaultCellStyle.BackColor = Color.White;
-            Grid.DefaultCellStyle.ForeColor = TextFore;
+            Grid.DefaultCellStyle.ForeColor = RowFore;
             Grid.DefaultCellStyle.SelectionBackColor = Selection;
             Grid.DefaultCellStyle.SelectionForeColor = SelectionFore;
             Grid.DefaultCellStyle.Font = RowFont;
             Grid.DefaultCellStyle.Padding = new Padding(8, 0, 4, 0);
             Grid.DefaultCellStyle.WrapMode = DataGridViewTriState.False;
-            Grid.AlternatingRowsDefaultCellStyle.BackColor = Color.FromArgb(248, 251, 255);
+            Grid.AlternatingRowsDefaultCellStyle.BackColor = AlternateBack;
 
             Grid.ThemeStyle.BackColor = Color.White;
             Grid.ThemeStyle.GridColor = Line;
-            Grid.ThemeStyle.AlternatingRowsStyle.BackColor = Color.FromArgb(248, 251, 255);
+            Grid.ThemeStyle.AlternatingRowsStyle.BackColor = AlternateBack;
             Grid.ThemeStyle.HeaderStyle.BackColor = HeaderBack;
-            Grid.ThemeStyle.HeaderStyle.ForeColor = BlueFore;
+            Grid.ThemeStyle.HeaderStyle.ForeColor = HeaderFore;
             Grid.ThemeStyle.HeaderStyle.Font = HeaderFont;
             Grid.ThemeStyle.HeaderStyle.Height = 38;
             Grid.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
             Grid.ThemeStyle.RowsStyle.BackColor = Color.White;
-            Grid.ThemeStyle.RowsStyle.ForeColor = TextFore;
+            Grid.ThemeStyle.RowsStyle.ForeColor = RowFore;
             Grid.ThemeStyle.RowsStyle.Font = RowFont;
             Grid.ThemeStyle.RowsStyle.Height = RowHeight;
             Grid.ThemeStyle.RowsStyle.SelectionBackColor = Selection;
@@ -595,7 +599,7 @@ namespace MachineDeptApp.Inventory.MCNM
         //The three buttons the Inventory lists use
         public static ActionButton PrintButton()
         {
-            return new ActionButton { Key = "Print", Icon = InventoryUi.IconKind.Print, Fill = InventoryUi.PrintFill, FillHover = InventoryUi.PrintFillHover, Fore = InventoryUi.VioletFore, Tip = "Print the label again" };
+            return new ActionButton { Key = "Print", Icon = InventoryUi.IconKind.Print, Fill = InventoryUi.PrintFill, FillHover = InventoryUi.PrintFillHover, Fore = InventoryUi.BlueFore, Tip = "Print the label again" };
         }
 
         public static ActionButton EditButton()
