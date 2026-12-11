@@ -215,6 +215,7 @@
             "E",
             "J",
             "M",
+            "MCA",
             "N",
             "S",
             "U"});
@@ -247,7 +248,8 @@
             this.cbsupplier.Items.AddRange(new object[] {
             "",
             "IPO",
-            "Hear office"});
+            "Head office",
+            "Local"});
             this.cbsupplier.Location = new System.Drawing.Point(255, 217);
             this.cbsupplier.Name = "cbsupplier";
             this.cbsupplier.Size = new System.Drawing.Size(159, 32);

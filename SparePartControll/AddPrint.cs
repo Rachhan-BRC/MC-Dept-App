@@ -140,14 +140,17 @@ namespace MachineDeptApp.SparePartControll
             if (e.RowIndex >= 0 && e.ColumnIndex >= 0)
             {
                 var cellValue = dgvSearch.Rows[e.RowIndex].Cells["code"].Value;
+                // Same Code can exist for several suppliers: load the exact row that was clicked
+                string cellSupplier = dgvSearch.Rows[e.RowIndex].Cells["supplier"].Value?.ToString() ?? "";
                 if (cellValue != null)
                 {
                     try
                     {
                         con.con.Open();
-                        string query = "SELECT * FROM MstMCSparePart WHERE Code = @Code AND Dept = '" + dept +"'";
+                        string query = "SELECT * FROM MstMCSparePart WHERE Code = @Code AND ISNULL(Supplier, '') = @Supplier AND Dept = '" + dept +"'";
                         SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
                         sda.SelectCommand.Parameters.AddWithValue("@Code", cellValue);
+                        sda.SelectCommand.Parameters.AddWithValue("@Supplier", cellSupplier);
 
                         DataTable dtsearch = new DataTable();
                         sda.Fill(dtsearch);
@@ -198,9 +201,10 @@ namespace MachineDeptApp.SparePartControll
                 var cellValue = dgvmst.Rows[e.RowIndex].Cells["partnumber1"].Value;
                 if (cellValue != null)
                 {
-                    txtSearch.Text = cellValue.ToString();
+                    // Hide first so setting the text does not refilter (clear) this grid inside its own click event
                     dgvmst.Visible = false;
                     dgvmst.ClearSelection();
+                    txtSearch.Text = cellValue.ToString();
                 }
             }
         }
@@ -212,7 +216,7 @@ namespace MachineDeptApp.SparePartControll
             {
                 DataTable dtDgv = new DataTable();
                 con.con.Open();
-                string query = "SELECT * FROM MstMCSparePart WHERE Dept = '"+dept+"' AND  Part_Name LIKE '%" + txtSearch.Text.Trim() + "%' ORDER BY Code";
+                string query = "SELECT * FROM MstMCSparePart WHERE Dept = '"+dept+"' AND  Part_Name LIKE '%" + txtSearch.Text.Trim() + "%' ORDER BY Code, Supplier";
                 SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
                 Console.WriteLine(query);
                 sda.Fill(dtDgv);
@@ -220,9 +224,11 @@ namespace MachineDeptApp.SparePartControll
                 {
                     string code = row["Code"].ToString();
                     string partName = row["Part_Name"].ToString();
+                    string supplier = row["Supplier"].ToString();
                     dgvSearch.Rows.Add();
                     dgvSearch.Rows[dgvSearch.Rows.Count - 1].Cells["code"].Value = code;
                     dgvSearch.Rows[dgvSearch.Rows.Count - 1].Cells["partname"].Value = partName;
+                    dgvSearch.Rows[dgvSearch.Rows.Count - 1].Cells["supplier"].Value = supplier;
                 }
             }
             catch(Exception ex)
@@ -244,24 +250,43 @@ namespace MachineDeptApp.SparePartControll
                 dgvmst.Visible = false;
                 return;
             }
-                try
+            FillMstList();
+        }
+
+        // Fill the master popup, keeping only rows whose Code, Part Name or Supplier contains the search text
+        private void FillMstList()
+        {
+            string filter = txtSearch.Text.Trim();
+            try
+            {
+                dgvmst.Rows.Clear();
+                foreach (DataRow row1 in dtSearch.Rows)
                 {
-                    foreach (DataRow row1 in dtSearch.Rows)
+                    string code = row1["Code"].ToString();
+                    string partName = row1["Part_Name"].ToString();
+                    string supplier = row1["Supplier"].ToString();
+                    if (filter == "" ||
+                        code.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        partName.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0 ||
+                        supplier.IndexOf(filter, StringComparison.OrdinalIgnoreCase) >= 0)
                     {
-                        string code = row1["Code"].ToString();
-                        string partName = row1["Part_Name"].ToString();
-                        dgvmst.Rows.Add(code, partName);
+                        dgvmst.Rows.Add(code, partName, supplier);
                     }
                 }
-                catch
-                {
-                    MessageBox.Show("Error while fill data !", "Error.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                }
+            }
+            catch
+            {
+                MessageBox.Show("Error while fill data !", "Error.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
             dgvmst.ClearSelection();
         }
 
         private void TxtSearch_TextChanged(object sender, EventArgs e)
         {
+            if (dgvmst.Visible)
+            {
+                FillMstList();
+            }
             if (txtSearch.Text.Trim() != "")
             {
                 btnSearch.PerformClick();
@@ -278,7 +303,7 @@ namespace MachineDeptApp.SparePartControll
             try
             {
                 con.con.Open();
-                string query = "SELECT Code, Part_Name FROM MstMCSparePart WHERE Dept = '"+dept+"' ORDER BY Code";
+                string query = "SELECT Code, Part_Name, Supplier FROM MstMCSparePart WHERE Dept = '"+dept+"' ORDER BY Code, Supplier";
                 SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
                 sda.Fill(dtSearch);
             }
@@ -287,6 +312,23 @@ namespace MachineDeptApp.SparePartControll
                 MessageBox.Show("Error while selecting data !", "Error.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             con.con.Close();
+
+            // Supplier list: the fixed items (IPO, Head office, Local) plus every supplier already used in the master
+            SortedSet<string> masterSuppliers = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (dtSearch.Columns.Contains("Supplier"))
+            {
+                foreach (DataRow row in dtSearch.Rows)
+                {
+                    string sup = row["Supplier"].ToString().Trim();
+                    if (sup != "")
+                        masterSuppliers.Add(sup);
+                }
+            }
+            foreach (string sup in masterSuppliers)
+            {
+                if (cbsupplier.FindStringExact(sup) < 0)
+                    cbsupplier.Items.Add(sup);
+            }
             Cursor = Cursors.Default;
         }
         private void SaveToDb()

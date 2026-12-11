@@ -20,6 +20,8 @@ namespace MachineDeptApp
         string AddOrUpdate;
         DataGridView dgvMain;
         string dept = "MC";
+        // Supplier of the row being edited: Code + Supplier identify a row, so the UPDATE must target the original pair
+        string originalSupplier = "";
         public RegUpdateForm(string type1, DataGridView dgv1)
         {
             con.Connection();
@@ -78,10 +80,10 @@ namespace MachineDeptApp
                 try
                 {
                     con.con.Open();
-                    string SQLQuery = "DECLARE @LastID VARCHAR(6); " +
+                    string SQLQuery = "DECLARE @LastID VARCHAR(20); " +
                         " DECLARE @Number int; " +
-                        " DECLARE @NewID VARCHAR(6) ; " +
-                        " DECLARE @PreFix VARCHAR(6) ='" + cbcodeprefix.Text.Trim().ToString() + "'; " +
+                        " DECLARE @NewID VARCHAR(20) ; " +
+                        " DECLARE @PreFix VARCHAR(20) ='" + cbcodeprefix.Text.Trim().ToString() + "'; " +
                         " Select @LastID = Max(Code) from MstMCSparePart where Code like @PreFix + '%' AND ISNUMERIC(SUBSTRING(Code, LEN(@PreFix) + 1, LEN(Code))) = 1 " +
                         " IF @LastID IS NULL    BEGIN        SET @NewID = @PreFix+'0001' " +
                         " END " +
@@ -185,15 +187,11 @@ namespace MachineDeptApp
               
                 if (AddOrUpdate == "Add")
                 {
-                    foreach (DataGridViewRow row in dgvMain.Rows)
+                    // Same Code is allowed with a different Supplier; only Code + Supplier must be unique
+                    if (CodeSupplierExists(Code.Trim(), sup.Trim()))
                     {
-                        string dgvcode = row.Cells["code"].Value?.ToString();
-                        string textcode = txtcode.Text.Trim();
-                        if (dgvcode == textcode)
-                        {
-                            MessageBox.Show("Code already exists. Please use a different code.", "Duplicate Code", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-                            return;
-                        }
+                        MessageBox.Show("Code '" + Code.Trim() + "' with supplier '" + sup.Trim() + "' already exists.\nPlease use a different code or supplier.", "Duplicate Code", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
                     }
                     Cursor = Cursors.WaitCursor;
                     try
@@ -215,7 +213,7 @@ namespace MachineDeptApp
                         cmd.Parameters.AddWithValue("@moq", moq); 
                         cmd.Parameters.AddWithValue("@up", up);
                         cmd.Parameters.AddWithValue("@upcn", upcn);
-                        cmd.Parameters.AddWithValue("@upjp", upcn);
+                        cmd.Parameters.AddWithValue("@upjp", upjp);
                         cmd.Parameters.AddWithValue("@rm", "New Item" + date);
                         cmd.Parameters.AddWithValue("@st", cbstatus.Text);
                         cmd.Parameters.AddWithValue("@box", txtbox.Text);
@@ -250,28 +248,17 @@ namespace MachineDeptApp
                     }
                     con.con.Close();
                     Cursor = Cursors.Default;
-                    //Update the DataGridView
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["code"].Value = Code;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["Pno"].Value = pnum;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["Pname"].Value = pname;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["category"].Value = cate;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["maker"].Value = maker;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["usefor"].Value = use;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["supplier"].Value = sup;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["safetystock"].Value = safe;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["LTWeek"].Value = LT;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["moq"].Value = moq;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["unitprice"].Value = up;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["unitpricecn"].Value = upcn;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["unitpricejp"].Value = upjp;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["status"].Value = cbstatus.Text;
-                    dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["box"].Value = txtbox.Text;
-                    dgvMain.ClearSelection();
-                    dgvMain.CurrentCell = null;
                 }
                 //Update
                 else
                 {
+                    // Changing the supplier must not collide with another row of the same Code
+                    if (!string.Equals(sup.Trim(), originalSupplier.Trim(), StringComparison.OrdinalIgnoreCase)
+                        && CodeSupplierExists(Code.Trim(), sup.Trim()))
+                    {
+                        MessageBox.Show("Code '" + Code.Trim() + "' with supplier '" + sup.Trim() + "' already exists.\nPlease choose a different supplier.", "Duplicate Code", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
                     try
                     {
                         int success = 0;
@@ -298,9 +285,10 @@ namespace MachineDeptApp
 
                         con.con.Open();
                         string queryUpdate = "UPDATE MstMCSparePart SET Part_No = @pno, Part_Name = @pname, Category = @cate, Maker = @maker, Use_For = @usefor, " +
-                            "Supplier = @sup, Safety_Stock = @safe, Lead_Time_Week = @LT, MOQ = @moq, Remark = @rm, "+ Up + " = @up, Box = @box, Status = @st, Description = @desc WHERE Code = @code AND Dept = @dept";
+                            "Supplier = @sup, Safety_Stock = @safe, Lead_Time_Week = @LT, MOQ = @moq, Remark = @rm, "+ Up + " = @up, Box = @box, Status = @st, Description = @desc WHERE Code = @code AND Supplier = @oldsup AND Dept = @dept";
                         SqlCommand cmd = new SqlCommand(queryUpdate, con.con);
                         cmd.Parameters.AddWithValue("@code", Code);
+                        cmd.Parameters.AddWithValue("@oldsup", originalSupplier);
                         cmd.Parameters.AddWithValue("@pno", pnum);
                         cmd.Parameters.AddWithValue("@dept", dept);
                         cmd.Parameters.AddWithValue("@pname", pname);
@@ -353,6 +341,29 @@ namespace MachineDeptApp
                 MessageBox.Show("Please enter all data.", "Input Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
         }
 
+        // True if a row with this Code + Supplier already exists (also true when the check itself fails, so nothing is saved unverified)
+        private bool CodeSupplierExists(string code, string supplier)
+        {
+            bool exists = false;
+            try
+            {
+                con.con.Open();
+                string query = "SELECT COUNT(*) FROM MstMCSparePart WHERE Code = @code AND Supplier = @sup AND Dept = @dept";
+                SqlCommand cmd = new SqlCommand(query, con.con);
+                cmd.Parameters.AddWithValue("@code", code);
+                cmd.Parameters.AddWithValue("@sup", supplier);
+                cmd.Parameters.AddWithValue("@dept", dept);
+                exists = Convert.ToInt32(cmd.ExecuteScalar()) > 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error while checking duplicate code !\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                exists = true;
+            }
+            con.con.Close();
+            return exists;
+        }
+
         private void BtnClear_Click(object sender, EventArgs e)
         {
            
@@ -388,6 +399,7 @@ namespace MachineDeptApp
                 cbmaker.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["maker"].Value.ToString();
                 cbusefor.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["usefor"].Value.ToString();
                 cbsupplier.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["supplier"].Value.ToString();
+                originalSupplier = cbsupplier.Text;
                 txtsafetystock.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["safetystock"].Value.ToString(); 
                 txtleadtime.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["LTWeek"].Value.ToString();
                 txtmoq.Text = dgvMain.Rows[dgvMain.CurrentCell.RowIndex].Cells["moq"].Value.ToString();

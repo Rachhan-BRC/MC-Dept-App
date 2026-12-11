@@ -36,6 +36,7 @@
             this.dgvSearch = new System.Windows.Forms.DataGridView();
             this.code = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.partname = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.searchsupplier = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dtpeta = new System.Windows.Forms.DateTimePicker();
             this.label7 = new System.Windows.Forms.Label();
             this.cbsupplier = new System.Windows.Forms.ComboBox();
@@ -64,6 +65,7 @@
             this.txtSearch = new System.Windows.Forms.TextBox();
             this.partnumber1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.code1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.supplier1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dgvmst = new System.Windows.Forms.DataGridView();
             this.btnAddtoDgv = new System.Windows.Forms.Button();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSearch)).BeginInit();
@@ -100,7 +102,8 @@
             this.dgvSearch.ColumnHeadersVisible = false;
             this.dgvSearch.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.code,
-            this.partname});
+            this.partname,
+            this.searchsupplier});
             dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -122,15 +125,24 @@
             this.code.HeaderText = "Code";
             this.code.Name = "code";
             this.code.ReadOnly = true;
-            // 
+            this.code.Width = 75;
+            //
             // partname
-            // 
+            //
             this.partname.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
             this.partname.HeaderText = "Part Name";
             this.partname.Name = "partname";
             this.partname.ReadOnly = true;
-            this.partname.Width = 300;
-            // 
+            this.partname.Width = 125;
+            //
+            // searchsupplier
+            //
+            this.searchsupplier.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.searchsupplier.HeaderText = "Supplier";
+            this.searchsupplier.Name = "supplier";
+            this.searchsupplier.ReadOnly = true;
+            this.searchsupplier.Width = 70;
+            //
             // dtpeta
             // 
             this.dtpeta.CalendarFont = new System.Drawing.Font("Khmer OS Battambang", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -158,7 +170,8 @@
             this.cbsupplier.Items.AddRange(new object[] {
             "",
             "IPO",
-            "Hear office"});
+            "Head office",
+            "Local"});
             this.cbsupplier.Location = new System.Drawing.Point(13, 362);
             this.cbsupplier.Name = "cbsupplier";
             this.cbsupplier.Size = new System.Drawing.Size(159, 32);
@@ -409,7 +422,7 @@
             this.partnumber1.HeaderText = "Part Number";
             this.partnumber1.Name = "partnumber1";
             this.partnumber1.ReadOnly = true;
-            this.partnumber1.Width = 250;
+            this.partnumber1.Width = 210;
             // 
             // code1
             // 
@@ -417,7 +430,15 @@
             this.code1.HeaderText = "Code";
             this.code1.Name = "code1";
             this.code1.ReadOnly = true;
-            this.code1.Width = 50;
+            this.code1.Width = 90;
+            // 
+            // supplier1
+            // 
+            this.supplier1.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.supplier1.HeaderText = "Supplier";
+            this.supplier1.Name = "supplier1";
+            this.supplier1.ReadOnly = true;
+            this.supplier1.Width = 90;
             // 
             // dgvmst
             // 
@@ -428,7 +449,8 @@
             this.dgvmst.ColumnHeadersVisible = false;
             this.dgvmst.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.code1,
-            this.partnumber1});
+            this.partnumber1,
+            this.supplier1});
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.SystemColors.Window;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -537,8 +559,10 @@
         private System.Windows.Forms.TextBox txtSearch;
         private System.Windows.Forms.DataGridViewTextBoxColumn code;
         private System.Windows.Forms.DataGridViewTextBoxColumn partname;
+        private System.Windows.Forms.DataGridViewTextBoxColumn searchsupplier;
         private System.Windows.Forms.DataGridViewTextBoxColumn partnumber1;
         private System.Windows.Forms.DataGridViewTextBoxColumn code1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn supplier1;
         private System.Windows.Forms.DataGridView dgvmst;
         private System.Windows.Forms.Button btnAddtoDgv;
     }
