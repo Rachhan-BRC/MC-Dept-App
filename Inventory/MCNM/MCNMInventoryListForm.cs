@@ -26,6 +26,7 @@ namespace MachineDeptApp.Inventory.MCNM
         readonly ErrorMsgClass EMsg = new ErrorMsgClass();
         readonly ToolTip Tips = new ToolTip();
         readonly Timer SearchTimer = new Timer { Interval = 250 };      //the list is filtered when the typing stops
+        readonly Timer ReloadTimer = new Timer { Interval = 100 };      //the read of ReadAgainIfOld : after the click that activated the form
         DataTable dtAll = new DataTable();          //the labels of the days, Active and Deleted
         DataTable dtShown;                          //what the grid shows : dtAll after the search and the filters
         GridActionButtons Actions;
@@ -102,7 +103,8 @@ namespace MachineDeptApp.Inventory.MCNM
         {
             this.Load += (s, e) => { PlaceToolbar(); LoadList(false); };
             //The tab stays open while labels are counted in another tab : read again when it is shown (not twice in a row)
-            this.Activated += (s, e) => { if ((DateTime.Now - LastLoad).TotalSeconds > 2) LoadList(true); };
+            this.Activated += (s, e) => ReadAgainIfOld();
+            ReloadTimer.Tick += ReloadTimer_Tick;
             this.KeyDown += Form_KeyDown;
             this.FormClosed += (s, e) => DisposeImages();
 
@@ -127,6 +129,7 @@ namespace MachineDeptApp.Inventory.MCNM
         private void DisposeImages()
         {
             SearchTimer.Dispose();
+            ReloadTimer.Dispose();
             Tips.Dispose();
             picBadge.Image?.Dispose();
             txtSearch.IconLeft?.Dispose();
@@ -188,6 +191,7 @@ namespace MachineDeptApp.Inventory.MCNM
         //Silent : no message (the form was only shown again; a message box would activate it and load again)
         private void LoadList(bool Silent)
         {
+            ReloadTimer.Stop();             //this read is the one ReadAgainIfOld was waiting for
             string Error;
             Cursor = Cursors.WaitCursor;
             DataTable dt = DB.Load(dtpFrom.Value.Date, dtpTo.Value.Date, true, out Error);
@@ -211,6 +215,23 @@ namespace MachineDeptApp.Inventory.MCNM
             dtAll = dt;
             FillTypes();
             RefreshView();
+        }
+
+        //The form is shown again (another tab, another program, a dialog closed) : the labels counted meanwhile, here or on another PC, are read.
+        //Not at once : when a click on the grid is what activated the form, new labels (newest first) would come in at the top before
+        //that click, the rows would move under the mouse and the Print of a row would print another label. The timer waits for the click.
+        private void ReadAgainIfOld()
+        {
+            if ((DateTime.Now - LastLoad).TotalSeconds > 2)
+                ReloadTimer.Start();
+        }
+
+        //A timer tick comes only when no mouse message is waiting : the click (and its Print) is done unless the button is still down
+        private void ReloadTimer_Tick(object sender, EventArgs e)
+        {
+            if (Control.MouseButtons != MouseButtons.None)
+                return;
+            LoadList(true);
         }
 
         //The types of the labels read (Terminal, Wire ...). The type chosen stays chosen.
