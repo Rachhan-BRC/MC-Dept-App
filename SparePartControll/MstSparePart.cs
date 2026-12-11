@@ -139,10 +139,13 @@ namespace MachineDeptApp
                 try
                 {
                     string code = dgvMst.Rows[dgvMst.CurrentCell.RowIndex].Cells["code"].Value.ToString();
+                    string supplier = dgvMst.Rows[dgvMst.CurrentCell.RowIndex].Cells["supplier"].Value?.ToString() ?? "";
                     con.con.Open();
-                    string query = "DELETE FROM MstMCSparePart WHERE Code = @code AND Dept = '" +dept+ "'";
+                    // Same Code can exist for several suppliers: delete only the selected Code + Supplier row
+                    string query = "DELETE FROM MstMCSparePart WHERE Code = @code AND Supplier = @sup AND Dept = '" +dept+ "'";
                     SqlCommand cmd = new SqlCommand(query, con.con);
                     cmd.Parameters.AddWithValue("@code" , code);
+                    cmd.Parameters.AddWithValue("@sup", supplier);
                     cmd.ExecuteNonQuery();
                     dgvMst.Rows.RemoveAt(dgvMst.CurrentCell.RowIndex);
                     MessageBox.Show("Delete successfully !", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
