@@ -8,18 +8,17 @@ using System.Text;
 namespace MachineDeptApp.Inventory.MCNM
 {
     //The MC stock count of OBS location MCNM (MC None Movement), menu រាប់ស្តុក > MCNM Inventory (cloned from the QC app's Inventory).
-    //One row per counted label in MCDeptDB.dbo.tbMCNMInventory (script Inventory\MCNM\MCNMInventory_CreateTable.sql).
-    //The app connects to MachineDB (SystemSetting.ini); MCDeptDB is on the same SQL server, so the table is read with its 3-part name.
+    //One row per counted label in MachineDB.dbo.tbMCNMInventory (script Inventory\MCNM\MCNMInventory_CreateTable.sql),
+    //the database the app connects to (SystemSetting.ini), like every other table of the MC app.
     //The Name / Maker / Type / Unit of a material code come from the item master of OBS (Marunix mstitem), the same source
     //as the RM warehouse count (RawMaterialWHDB.tbInventoryData), and are copied into the row when it is saved.
     internal class MCNMInventoryData
     {
-        const int SqlNoSuchObject = 208;                //Invalid object name (the table / MCDeptDB was not created yet)
-        const int SqlNoDatabaseAccess = 916;            //the login has no user in MCDeptDB
+        const int SqlNoSuchObject = 208;                //Invalid object name (the table was not created yet)
         const int ObsTimeoutSeconds = 5;                //OBS is another server : don't freeze the form for 15 s when it is off
 
         //Not a const only so that a test can point it at another table
-        internal static string TableName = "MCDeptDB.dbo.tbMCNMInventory";
+        internal static string TableName = "dbo.tbMCNMInventory";
 
         public const string StatusActive = "Active";
         public const string StatusDeleted = "Deleted";
@@ -687,11 +686,8 @@ namespace MachineDeptApp.Inventory.MCNM
         {
             SqlException SqlEx = ex as SqlException;
             if (SqlEx != null && SqlEx.Number == SqlNoSuchObject)
-                return Step + " : the table " + TableName + " does not exist in the database yet.\n" +
-                       "Run Inventory\\MCNM\\MCNMInventory_CreateTable.sql on this SQL server first (it creates MCDeptDB and the table).";
-            if (SqlEx != null && SqlEx.Number == SqlNoDatabaseAccess)
-                return Step + " : the SQL login of the program can't open MCDeptDB.\n" +
-                       "Run Inventory\\MCNM\\MCNMInventory_CreateTable.sql on this SQL server (it gives the login access), or ask IT.\n\n" + ex.Message;
+                return Step + " : the table " + TableName + " does not exist in MachineDB yet.\n" +
+                       "Run Inventory\\MCNM\\MCNMInventory_CreateTable.sql on this SQL server first (it creates the table).";
             return Step + " : " + ex.Message;
         }
 

@@ -2,7 +2,7 @@
    MCNM Inventory compared to OBS  -  view in MCA_DB
    = the "ទិន្នន័យសរុប (Combine Data)" tab and the 4 tiles of the MCNM Inventory Report
      (Inventory\MCNM\MCNMInventoryReportForm), made like vw_GetRM_RM1InventoryVsOBS (the RM warehouse report)
-   Servers : 192.168.1.22 and IT06-PC  (MCDeptDB and PEDeptDB on the same server, OBS = linked server [192.168.1.21].[Marunix])
+   Servers : 192.168.1.22 and IT06-PC  (MachineDB and PEDeptDB on the same server, OBS = linked server [192.168.1.21].[Marunix])
    Run it in SSMS as the login PPN : the linked server to OBS is mapped for PPN only.
 
    vw_GetMC_MCNMInventoryVsOBS : one row per material code that was counted (an Active label) or that OBS has in MCNM
@@ -10,15 +10,15 @@
      RMType                      PEDeptDB.dbo.tbRawMaterial.Type, else the type of the label, else OBS (MstMatType)
      Unit                        the label, else OBS
      Labels                      how many Active labels the code has (0 : not counted)
-     InventoryQty                the Active labels added up (MCDeptDB.dbo.tbMCNMInventory) ; NULL : not counted
+     InventoryQty                the Active labels added up (MachineDB.dbo.tbMCNMInventory) ; NULL : not counted
      OBS_StockQty                OBS stock of location MCNM (MC None Movement) now : prgstock TypeCode 1
                                  minus the transactions dated after today, lots / boxes still above 0 ; NULL : none in OBS
      GAP                         InventoryQty - OBS_StockQty (an empty one counts as 0)
      Result                      Matching (GAP = 0) / Over (GAP > 0) / Minus (GAP < 0), the tiles of the report
 
    As in the report there is no date range : every Active label counts, deleted labels are left out.
-   The labels themselves (the "ទិន្នន័យឡាប៊ែល (Label Data)" tab) are the rows of MCDeptDB.dbo.tbMCNMInventory.
-   It can be run again safely (CREATE OR ALTER).
+   The labels themselves (the "ទិន្នន័យឡាប៊ែល (Label Data)" tab) are the rows of MachineDB.dbo.tbMCNMInventory.
+   It can be run again safely (CREATE OR ALTER). Run MCNMInventory_CreateTable.sql first : the view reads its table.
    ===================================================================== */
 USE MCA_DB;
 GO
@@ -29,7 +29,7 @@ Lbl AS (       -- Active labels, the newest of each code first (the report keeps
     SELECT UPPER(LTRIM(RTRIM(L.Code))) AS ItemKey, LTRIM(RTRIM(L.Code)) AS Code,
            L.Name, L.Maker, L.Type, L.Unit, L.Qty,
            ROW_NUMBER() OVER (PARTITION BY UPPER(LTRIM(RTRIM(L.Code))) ORDER BY L.RegDate DESC, L.ID DESC) AS Newest
-    FROM MCDeptDB.dbo.tbMCNMInventory L
+    FROM MachineDB.dbo.tbMCNMInventory L
     WHERE L.Status = N'Active'
 ),
 Cnt AS (       -- count by code

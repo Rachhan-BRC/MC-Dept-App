@@ -1,5 +1,5 @@
 ﻿/*
-  MCDeptDB.dbo.tbMCNMInventory : the MC stock count of OBS location MCNM (MC None Movement)
+  MachineDB.dbo.tbMCNMInventory : the MC stock count of OBS location MCNM (MC None Movement)
   Menu រាប់ស្តុក > MCNM Inventory (forms in Inventory\MCNM, cloned from the QC app's Inventory / tbQCInventory) :
     បញ្ចូលរាប់ស្តុក (MCNM)         (MCNMInventoryInputForm)    : scan / type a material code, type the count, Save (one row = one counted label)
     កែប្រែ/លុបរាប់ស្តុក (MCNM)     (MCNMInventoryScanEditForm) : scan a label to change or delete it
@@ -20,17 +20,15 @@
     RegBy / RegDate             who counted it and when (RegDate is the count date of the reports)
     UpdateBy / UpdateDate       the last change (Edit or Delete)
 
-  Database : MCDeptDB, created here when it does not exist yet, on the SQL server of the MC app (SystemSetting.ini :
-  IT06-PC for test, 192.168.1.22 for the real one). The app connects to MachineDB and reads the table with its 3-part name,
-  so MCDeptDB must be on the same server as MachineDB.
-  Run it as a sysadmin (SSMS). It can be run again safely : nothing is created twice.
+  Database : MachineDB, the database of the MC app (SystemSetting.ini : IT06-PC for test, 192.168.1.22 for the real one),
+  so the SQL login of the app reads / writes it like every other MachineDB table.
+  The table was first made in MCDeptDB.dbo.tbMCNMInventory : when that one is there, its rows are copied here with their ID
+  (= the Label No printed on the labels) and the next label goes on after the last one. The old table is left as it is
+  (to remove it : the end of the script). Give the PCs the new MC app right after : the old one still writes to MCDeptDB.
+  Run it as a sysadmin (SSMS). It can be run again safely : nothing is created or copied twice.
 */
 
-IF DB_ID(N'MCDeptDB') IS NULL
-    CREATE DATABASE MCDeptDB;
-GO
-
-USE MCDeptDB;
+USE MachineDB;
 GO
 
 IF OBJECT_ID('dbo.tbMCNMInventory', 'U') IS NULL
@@ -67,35 +65,47 @@ IF NOT EXISTS (SELECT 1 FROM sys.indexes WHERE name = 'IX_tbMCNMInventory_Code' 
     CREATE INDEX IX_tbMCNMInventory_Code ON dbo.tbMCNMInventory (Code);
 GO
 
--- The SQL login of the MC app must read / write the table : BRC (192.168.1.22) or PPN (IT06-PC).
--- A sysadmin login needs nothing; any other of these logins on this server gets a user in MCDeptDB with read / write.
-DECLARE @Login sysname, @Sql nvarchar(max);
-DECLARE AppLogins CURSOR LOCAL FAST_FORWARD FOR
-    SELECT sp.name
-    FROM sys.server_principals sp
-    WHERE sp.name IN (N'BRC', N'PPN') AND sp.type = 'S' AND IS_SRVROLEMEMBER('sysadmin', sp.name) = 0;
-OPEN AppLogins;
-FETCH NEXT FROM AppLogins INTO @Login;
-WHILE @@FETCH_STATUS = 0
+-- The rows of the old table MCDeptDB.dbo.tbMCNMInventory that are not here yet, with their ID.
+-- In EXEC : a server without MCDeptDB must not stop the script.
+IF OBJECT_ID(N'MCDeptDB.dbo.tbMCNMInventory', 'U') IS NOT NULL
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM sys.database_principals dp JOIN sys.server_principals sp ON sp.sid = dp.sid WHERE sp.name = @Login)
-    BEGIN
-        SET @Sql = N'CREATE USER ' + QUOTENAME(@Login) + N' FOR LOGIN ' + QUOTENAME(@Login) + N';';
-        EXEC (@Sql);
-    END
-    SELECT @Sql = N'ALTER ROLE db_datareader ADD MEMBER ' + QUOTENAME(dp.name) + N'; ALTER ROLE db_datawriter ADD MEMBER ' + QUOTENAME(dp.name) + N';'
-    FROM sys.database_principals dp JOIN sys.server_principals sp ON sp.sid = dp.sid
-    WHERE sp.name = @Login;
-    EXEC (@Sql);
-    PRINT N'MCDeptDB : read / write for login ' + @Login;
-    FETCH NEXT FROM AppLogins INTO @Login;
+    DECLARE @Copied int, @Clash int;
+    EXEC sp_executesql N'
+        SET XACT_ABORT ON;
+        BEGIN TRAN;
+        SET IDENTITY_INSERT dbo.tbMCNMInventory ON;
+        INSERT INTO dbo.tbMCNMInventory (ID, Code, Name, Maker, Type, Unit, Summary, Qty, Remark, Status, RegBy, RegDate, UpdateBy, UpdateDate)
+        SELECT O.ID, O.Code, O.Name, O.Maker, O.Type, O.Unit, O.Summary, O.Qty, O.Remark, O.Status, O.RegBy, O.RegDate, O.UpdateBy, O.UpdateDate
+        FROM MCDeptDB.dbo.tbMCNMInventory O
+        WHERE NOT EXISTS (SELECT 1 FROM dbo.tbMCNMInventory N WHERE N.ID = O.ID);
+        SET @Copied = @@ROWCOUNT;
+        SET IDENTITY_INSERT dbo.tbMCNMInventory OFF;
+        COMMIT;
+        -- the same Label No here and there but not the same label : saved in the old table by an old MC app after the move
+        SELECT @Clash = COUNT(*)
+        FROM MCDeptDB.dbo.tbMCNMInventory O
+        JOIN dbo.tbMCNMInventory N ON N.ID = O.ID
+        WHERE N.Code <> O.Code OR N.RegDate <> O.RegDate;',
+        N'@Copied int OUTPUT, @Clash int OUTPUT', @Copied = @Copied OUTPUT, @Clash = @Clash OUTPUT;
+    PRINT N'MCDeptDB.dbo.tbMCNMInventory -> MachineDB.dbo.tbMCNMInventory : ' + CAST(@Copied AS nvarchar(10)) + N' row(s) copied';
+    IF @Clash > 0
+        PRINT N'CHECK : ' + CAST(@Clash AS nvarchar(10)) + N' label(s) of MCDeptDB have a Label No already used here by another label : not copied';
 END
-CLOSE AppLogins;
-DEALLOCATE AppLogins;
 GO
 
--- Check : the columns of the table
+-- Check : the columns of the table, and its rows
 SELECT c.name, TYPE_NAME(c.user_type_id) AS data_type, c.max_length, c.precision, c.scale, c.is_nullable
 FROM sys.columns c
 WHERE c.object_id = OBJECT_ID('dbo.tbMCNMInventory')
 ORDER BY c.column_id;
+
+SELECT COUNT(*) AS Labels, SUM(CASE WHEN Status = N'Active' THEN 1 ELSE 0 END) AS Active, MAX(ID) AS LastLabelNo,
+       IDENT_CURRENT('dbo.tbMCNMInventory') AS IdentityNow
+FROM dbo.tbMCNMInventory;
+GO
+
+/* When the new MC app runs on every PC and the rows above are right, the old table can go
+   (MCDeptDB was made only for it : drop the database too if nothing else is in it) :
+DROP TABLE MCDeptDB.dbo.tbMCNMInventory;
+DROP DATABASE MCDeptDB;
+*/
