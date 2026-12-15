@@ -51,6 +51,13 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle27 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle28 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle29 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelFooter = new System.Windows.Forms.Panel();
             this.LbStatus = new System.Windows.Forms.Label();
             this.panelHeader = new System.Windows.Forms.Panel();
@@ -87,6 +94,13 @@
             this.dataGridViewTextBoxColumn3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dataGridViewTextBoxColumn4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.tabPage3 = new System.Windows.Forms.TabPage();
+            this.dgvSummary = new System.Windows.Forms.DataGridView();
+            this.colSumShipOri = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSumDocNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSumAmount = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSumMCStart = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colSumMCFinish = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.txtDocNo = new System.Windows.Forms.TextBox();
             this.label10 = new System.Windows.Forms.Label();
@@ -107,6 +121,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResult)).BeginInit();
             this.tabPage2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResult2)).BeginInit();
+            this.tabPage3.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSummary)).BeginInit();
             this.groupBox1.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -191,6 +207,7 @@
             // 
             this.tabControl1.Controls.Add(this.tabPage1);
             this.tabControl1.Controls.Add(this.tabPage2);
+            this.tabControl1.Controls.Add(this.tabPage3);
             this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabControl1.Location = new System.Drawing.Point(3, 26);
             this.tabControl1.Name = "tabControl1";
@@ -549,7 +566,102 @@
             this.dataGridViewTextBoxColumn4.HeaderText = "(%)";
             this.dataGridViewTextBoxColumn4.Name = "dataGridViewTextBoxColumn4";
             this.dataGridViewTextBoxColumn4.ReadOnly = true;
-            // 
+            //
+            // tabPage3
+            //
+            this.tabPage3.Controls.Add(this.dgvSummary);
+            this.tabPage3.Location = new System.Drawing.Point(4, 31);
+            this.tabPage3.Name = "tabPage3";
+            this.tabPage3.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage3.Size = new System.Drawing.Size(1150, 348);
+            this.tabPage3.TabIndex = 2;
+            this.tabPage3.Text = "Summary";
+            this.tabPage3.UseVisualStyleBackColor = true;
+            //
+            // dgvSummary
+            //
+            this.dgvSummary.AllowUserToAddRows = false;
+            this.dgvSummary.AllowUserToDeleteRows = false;
+            this.dgvSummary.AllowUserToResizeRows = false;
+            dataGridViewCellStyle23.BackColor = System.Drawing.Color.Lavender;
+            dataGridViewCellStyle23.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle23.ForeColor = System.Drawing.Color.Blue;
+            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.Color.White;
+            this.dgvSummary.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle23;
+            this.dgvSummary.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.AllCells;
+            this.dgvSummary.ClipboardCopyMode = System.Windows.Forms.DataGridViewClipboardCopyMode.EnableWithoutHeaderText;
+            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle24.BackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            dataGridViewCellStyle24.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle24.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle24.SelectionBackColor = System.Drawing.SystemColors.GradientActiveCaption;
+            dataGridViewCellStyle24.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle24.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dgvSummary.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle24;
+            this.dgvSummary.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvSummary.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.colSumShipOri,
+            this.colSumDocNo,
+            this.colSumAmount,
+            this.colSumMCStart,
+            this.colSumMCFinish});
+            this.dgvSummary.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvSummary.EnableHeadersVisualStyles = false;
+            this.dgvSummary.Location = new System.Drawing.Point(3, 3);
+            this.dgvSummary.Name = "dgvSummary";
+            this.dgvSummary.ReadOnly = true;
+            this.dgvSummary.RowHeadersVisible = false;
+            this.dgvSummary.RowHeadersWidth = 60;
+            dataGridViewCellStyle25.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle25.ForeColor = System.Drawing.Color.Blue;
+            dataGridViewCellStyle25.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle25.SelectionForeColor = System.Drawing.Color.White;
+            this.dgvSummary.RowsDefaultCellStyle = dataGridViewCellStyle25;
+            this.dgvSummary.RowTemplate.Height = 25;
+            this.dgvSummary.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.CellSelect;
+            this.dgvSummary.Size = new System.Drawing.Size(1144, 342);
+            this.dgvSummary.TabIndex = 14;
+            //
+            // colSumShipOri
+            //
+            dataGridViewCellStyle26.Format = "dd-MM-yyyy";
+            this.colSumShipOri.DefaultCellStyle = dataGridViewCellStyle26;
+            this.colSumShipOri.HeaderText = "Ship Ori.";
+            this.colSumShipOri.Name = "colSumShipOri";
+            this.colSumShipOri.ReadOnly = true;
+            //
+            // colSumDocNo
+            //
+            this.colSumDocNo.HeaderText = "IT Doc No";
+            this.colSumDocNo.Name = "colSumDocNo";
+            this.colSumDocNo.ReadOnly = true;
+            //
+            // colSumAmount
+            //
+            dataGridViewCellStyle29.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle29.Format = "N2";
+            this.colSumAmount.DefaultCellStyle = dataGridViewCellStyle29;
+            this.colSumAmount.HeaderText = "Amount ($)";
+            this.colSumAmount.Name = "colSumAmount";
+            this.colSumAmount.ReadOnly = true;
+            //
+            // colSumMCStart
+            //
+            dataGridViewCellStyle27.Format = "dd-MM-yyyy";
+            this.colSumMCStart.DefaultCellStyle = dataGridViewCellStyle27;
+            this.colSumMCStart.HeaderText = "MC Start";
+            this.colSumMCStart.Name = "colSumMCStart";
+            this.colSumMCStart.ReadOnly = true;
+            //
+            // colSumMCFinish
+            //
+            dataGridViewCellStyle28.Format = "dd-MM-yyyy";
+            this.colSumMCFinish.DefaultCellStyle = dataGridViewCellStyle28;
+            this.colSumMCFinish.HeaderText = "MC Finish";
+            this.colSumMCFinish.Name = "colSumMCFinish";
+            this.colSumMCFinish.ReadOnly = true;
+            //
             // groupBox1
             // 
             this.groupBox1.Controls.Add(this.txtDocNo);
@@ -693,6 +805,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResult)).EndInit();
             this.tabPage2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvSearchResult2)).EndInit();
+            this.tabPage3.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvSummary)).EndInit();
             this.groupBox1.ResumeLayout(false);
             this.groupBox1.PerformLayout();
             this.ResumeLayout(false);
@@ -745,6 +859,13 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn3;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn2;
         private System.Windows.Forms.DataGridViewTextBoxColumn dataGridViewTextBoxColumn4;
+        private System.Windows.Forms.TabPage tabPage3;
+        public System.Windows.Forms.DataGridView dgvSummary;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSumShipOri;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSumDocNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSumAmount;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSumMCStart;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colSumMCFinish;
         private System.Windows.Forms.Button btnPrint;
         private System.Windows.Forms.TextBox txtDocNo;
         private System.Windows.Forms.Label label10;

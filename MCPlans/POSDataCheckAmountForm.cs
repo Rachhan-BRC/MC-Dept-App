@@ -138,6 +138,7 @@ namespace MachineDeptApp.MCPlans
             Cursor = Cursors.WaitCursor;
             dgvSearchResult.Rows.Clear();
             dgvSearchResult2.Rows.Clear();
+            dgvSummary.Rows.Clear();
             DataTable dtSQLCond = new DataTable();
             dtSQLCond.Columns.Add("Col");
             dtSQLCond.Columns.Add("Value");
@@ -397,7 +398,7 @@ namespace MachineDeptApp.MCPlans
             dgvSearchResult.ClearSelection();
 
             CalcAmount();
-
+            CalcSummary();
 
 
             Cursor = Cursors.Default;
@@ -503,6 +504,62 @@ namespace MachineDeptApp.MCPlans
 
             }
             dgvSearchResult2.ClearSelection();
+        }
+
+        //Summary tab : POS Status rows grouped by Ship Ori. + IT Doc No, with MC Start / MC Finish from POS Schedule
+        private void CalcSummary()
+        {
+            dgvSummary.Rows.Clear();
+
+            //MC Start / MC Finish from POS Schedule (Active), matched by Ship Ori. = ShipmentDate
+            DataTable dtSchedule = new DataTable();
+            try
+            {
+                cnn.con.Open();
+                SqlDataAdapter sda = new SqlDataAdapter("SELECT ShipmentDate, MCStart, MCFinish FROM [PPDeptDB].[dbo].[tbPOSSchedule] " +
+                                                        "WHERE Status = 'Active' AND ShipmentDate BETWEEN '" + dtpFrom.Value.ToString("yyyy-MM-dd") + " 00:00:00' AND '" + dtpToo.Value.ToString("yyyy-MM-dd") + " 23:59:59'", cnn.con);
+                sda.Fill(dtSchedule);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("មានបញ្ហា!\n" + ex.Message, "Rachhan System", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            cnn.con.Close();
+
+            var groups = dgvSearchResult.Rows.Cast<DataGridViewRow>()
+                .GroupBy(r => new
+                {
+                    ShipOri = Convert.ToDateTime(r.Cells[4].Value).Date,
+                    DocNo = r.Cells[6].Value?.ToString() ?? ""
+                })
+                .OrderBy(g => g.Key.ShipOri)
+                .ThenBy(g => g.Key.DocNo);
+
+            double TotalAmount = 0;
+            foreach (var g in groups)
+            {
+                double Amount = g.Sum(r => Convert.ToDouble(r.Cells[11].Value));
+
+                object MCStart = null;
+                object MCFinish = null;
+                DataRow Schedule = dtSchedule.Rows.Cast<DataRow>().FirstOrDefault(s => Convert.ToDateTime(s["ShipmentDate"]).Date == g.Key.ShipOri);
+                if (Schedule != null)
+                {
+                    if (Schedule["MCStart"] != DBNull.Value) MCStart = Convert.ToDateTime(Schedule["MCStart"]);
+                    if (Schedule["MCFinish"] != DBNull.Value) MCFinish = Convert.ToDateTime(Schedule["MCFinish"]);
+                }
+
+                dgvSummary.Rows.Add(g.Key.ShipOri, g.Key.DocNo, Amount, MCStart, MCFinish);
+                TotalAmount += Amount;
+            }
+
+            if (dgvSummary.Rows.Count > 0)
+            {
+                dgvSummary.Rows.Add(null, "TOTAL", TotalAmount, null, null);
+                dgvSummary.Rows[dgvSummary.Rows.Count - 1].DefaultCellStyle.ForeColor = Color.Red;
+                dgvSummary.Rows[dgvSummary.Rows.Count - 1].DefaultCellStyle.Font = new Font("Khmer OS Battambang", 9, FontStyle.Bold);
+            }
+            dgvSummary.ClearSelection();
         }
     }
 }
