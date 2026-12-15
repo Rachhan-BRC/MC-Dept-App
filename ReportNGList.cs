@@ -18,6 +18,8 @@ namespace MachineDeptApp
     public partial class ReportNGList : Form
     {
         SQLConnect con = new SQLConnect();
+        // DB collation SQL_Latin1_General_CP1_CI_AS treats all Khmer names as equal; this one compares them properly
+        const string KhmerCollate = " COLLATE Latin1_General_100_CI_AS";
         public ReportNGList()
         {
             InitializeComponent();
@@ -426,11 +428,9 @@ namespace MachineDeptApp
         {
             DataTable dtconds = new DataTable();
             dtconds.Columns.Add("Val");
-            string date = "";
             if (chkdate.Checked == true)
             {
                 dtconds.Rows.Add("tbNG.RegDate BETWEEN '" + dtpfrom.Value.ToString("yyyy-MM-dd 00:00:00.000") + "' AND '" + dtpto.Value.ToString("yyyy-MM-dd 23:59:59.000") + "'");
-                date = "AND tbNG.RegDate BETWEEN '" + dtpfrom.Value.ToString("yyyy-MM-dd 00:00:00.000") + "' AND '" + dtpto.Value.ToString("yyyy-MM-dd 23:59:59.000") + "'";
             }
             if (searchcode.Text.Trim() != "")
             {
@@ -440,21 +440,22 @@ namespace MachineDeptApp
             {
                 dtconds.Rows.Add("tbNG.POSC LIKE '%" + searchposc.Text.Trim() + "%'");
             }
+            // Khmer text: N'' keeps the Unicode, and KhmerCollate stops different Khmer names comparing as equal
             if (searchcbstop.Text.Trim() != "")
             {
-                dtconds.Rows.Add("tbNG.StopInfo = '" + searchcbstop.Text.Trim() + "'");
+                dtconds.Rows.Add("tbNG.StopInfo = N'" + searchcbstop.Text.Trim() + "'" + KhmerCollate);
             }
             if (searchcbng.Text.Trim() != "")
             {
-                dtconds.Rows.Add("tbNG.Type = '" + searchcbng.Text.Trim() + "'");
+                dtconds.Rows.Add("tbNG.Type = N'" + searchcbng.Text.Trim() + "'" + KhmerCollate);
             }
             if (searchcbmachine.Text.Trim() != "")
             {
-                dtconds.Rows.Add("tbNG.MCName = '" + searchcbmachine.Text.Trim() + "'");
+                dtconds.Rows.Add("tbNG.MCName = N'" + searchcbmachine.Text.Trim() + "'" + KhmerCollate);
             }
             if (txtpic.Text.Trim() != "")
             {
-                dtconds.Rows.Add("tbpo.Name = '" + txtpic.Text.Trim() + "'");
+                dtconds.Rows.Add("tbNG.PIC = N'" + txtpic.Text.Trim() + "'" + KhmerCollate);
             }
             if (cbshift.Text.Trim() != "")
             {
@@ -489,27 +490,26 @@ namespace MachineDeptApp
                 dgvCost.Rows.Clear();
                 DataTable dtsearch = new DataTable();
                 string query = "SELECT * FROM tbNGTypeDetails tbNG " + 
-                    "LEFT JOIN (SELECT Type AS Position, Name FROM tbNGTypeMst) tbpo ON tbNG.PIC = tbpo.Name " +
+                    "LEFT JOIN (SELECT Type AS Position, Name FROM tbNGTypeMst) tbpo ON tbNG.PIC = tbpo.Name" + KhmerCollate + " " +
                     "LEFT JOIN (SELECT ItemCode, Resv4 FROM [192.168.1.21].[Marunix].[dbo].[mstitem] WHERE ItemType = 1) tbp ON tbNG.ItemCode = tbp.ItemCode" + where + " ORDER BY tbNG.ItemCode";
                 Console.WriteLine(query);
                 SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
                 sda.Fill(dtsearch);
+
+                // RM: one BOM line per NG record, using the same filters as the Sub Part list
                 DataTable dtsearch2 = new DataTable();
+                string query2 = "SELECT tbNG.*, tbBom.LowItemCode, tbBom.LowQty, tbP.RMName, tbP.UnitPrice FROM tbNGTypeDetails tbNG " +
+                    "LEFT JOIN (SELECT Type AS Position, Name FROM tbNGTypeMst) tbpo ON tbNG.PIC = tbpo.Name" + KhmerCollate + " " +
+                    "INNER JOIN (SELECT UpItemCode, LowItemCode, LowQty FROM MstBOM) tbBom ON tbNG.ItemCode = tbBom.UpItemCode " +
+                    "LEFT JOIN (SELECT RMCode, RMName, UnitPrice FROM [RawMaterialWHDB].[dbo].[tbMstUnitPrice]) tbP ON tbBom.LowItemCode = tbP.RMCode" + where + " ORDER BY tbNG.ItemCode";
+                SqlDataAdapter sda2 = new SqlDataAdapter(query2, con.con);
+                sda2.Fill(dtsearch2);
 
                 double totalqty = 0, ttlCostNG = 0, totalsubprice = 0, totalrm = 0;
 
                 foreach (DataRow row in dtsearch.Rows)
                 {
-                    string code = row["ItemCode"].ToString();
-                    string query2 = @"SELECT * FROM tbNGTypeDetails tbNG 
-                                                LEFT JOIN 
-                                                (SELECT UpItemCode, LowItemCode, LowQty FROM MstBOM )tbBom ON tbNG.ItemCode = tbBom.UpItemCode
-                                                LEFT JOIN 
-                                                (SELECT RMCode, RMName, UnitPrice FROM [RawMaterialWHDB].[dbo].[tbMstUnitPrice]) tbP ON tbBom.LowItemCode = tbP.RMCode
-                                                WHERE tbNG.ItemCode = '" + code + "' "+date+" ";
-                    SqlDataAdapter sda2 = new SqlDataAdapter(query2, con.con);
-                    sda2.Fill(dtsearch2);
-                    double qty = Convert.ToDouble(row["Qty"]), price = Convert.ToDouble(row["Resv4"]);
+                    double qty = ToDouble(row["Qty"]), price = ToDouble(row["Resv4"]);
                     double subprice = qty * price;
                     string stopinfo = row["StopInfo"].ToString();
                     string cellValue = stopinfo;
@@ -542,7 +542,7 @@ namespace MachineDeptApp
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["code"].Value = row["ItemCode"].ToString();
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["stopinfo"].Value = stopinfo;
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["type"].Value = type;
-                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["qty"].Value = Convert.ToDouble(row["Qty"]);
+                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["qty"].Value = qty;
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["price"].Value = subprice;
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["pic"].Value = row["PIC"].ToString();
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["position"].Value = row["Position"].ToString();
@@ -561,12 +561,13 @@ namespace MachineDeptApp
                     {
                         dgvList.Rows[dgvList.Rows.Count - 1].Cells["staffname"].Value = row["StaffName"] == DBNull.Value ? "" : row["StaffName"].ToString();
                     }
-                    totalqty += Convert.ToDouble(row["Qty"]);
+                    totalqty += qty;
                     totalsubprice += subprice;
                 }
                 foreach (DataRow row in dtsearch2.Rows)
                 {
-                    double lowqty = Convert.ToDouble(row["LowQty"]), price = Convert.ToDouble(row["UnitPrice"]), qty = Convert.ToDouble(row["Qty"]);
+                    // UnitPrice is NULL when the RM code is missing from tbMstUnitPrice -> cost 0
+                    double lowqty = ToDouble(row["LowQty"]), price = ToDouble(row["UnitPrice"]), qty = ToDouble(row["Qty"]);
                     double ttlqty = lowqty * qty;
                     double costNG = ttlqty * price;
                     string stopinfo = row["StopInfo"].ToString();
@@ -591,7 +592,7 @@ namespace MachineDeptApp
                     dgvCost.Rows.Add();
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["posc2"].Value = row["POSC"].ToString();
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["itemcode2"].Value = row["ItemCode"].ToString();
-                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["rmcode2"].Value = row["RMCode"].ToString();
+                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["rmcode2"].Value = row["LowItemCode"].ToString();
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["rmname2"].Value = row["RMName"].ToString();
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["stopinfo2"].Value = stopinfo;
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["type2"].Value = type;
@@ -619,6 +620,14 @@ namespace MachineDeptApp
             con.con.Close();
             dgvList.ClearSelection();
             dgvCost.ClearSelection();
+        }
+
+        // NULL / empty / non-numeric -> 0 (Convert.ToDouble throws on DBNull)
+        private double ToDouble(object value)
+        {
+            if (value == null || value == DBNull.Value) return 0;
+            double result;
+            return double.TryParse(value.ToString(), out result) ? result : 0;
         }
 
         // Duration = End Time (UpdateDate) - Start Time (RegDate), shown as HH:mm:ss (hours can exceed 24)
