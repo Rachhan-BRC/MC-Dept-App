@@ -288,10 +288,58 @@ namespace MachineDeptApp.InputTransferSemi
                                         sda.Fill(dt);
                                         if (dt.Rows.Count > 0)
                                         {
-                                            txtBarcode.Text = "";
-                                            txtBarcode.Focus();
-                                            InputTransferSemiConfirmForm itscf = new InputTransferSemiConfirmForm(this);
-                                            itscf.ShowDialog();
+                                            //Check MQC for JAM machine type
+                                            bool isRejected = false;
+                                            SqlDataAdapter sdaMCType = new SqlDataAdapter(
+                                                "SELECT T2.MCType, T1.WIPCode, T1.FGCode, T1.PosCNo, T1.PosCQty FROM tbPOSDetailofMC T1 " +
+                                                "INNER JOIN (SELECT * FROM tbMasterMCType) T2 ON T1.MC1Name = T2.MCName " +
+                                                "WHERE T1.WIPCode = @WipCode AND T1.PosCNo = @PosNo", cnn.con);
+                                            sdaMCType.SelectCommand.Parameters.AddWithValue("@WipCode", WipCode);
+                                            sdaMCType.SelectCommand.Parameters.AddWithValue("@PosNo", PosNo);
+                                            DataTable dtMCType = new DataTable();
+                                            sdaMCType.Fill(dtMCType);
+
+                                            foreach (DataRow rowMCType in dtMCType.Rows)
+                                            {
+                                                //Not JAM -> skip MQC check
+                                                if (rowMCType["MCType"].ToString().Trim().ToUpper() != "JAM")
+                                                {
+                                                   
+                                                    continue;
+
+                                                }
+                                                else
+                                                {
+                                                    SqlDataAdapter sdaMQC = new SqlDataAdapter(
+                                                        "SELECT PosCNo, BoxNo, Qty FROM tbMQCData " +
+                                                        "WHERE PosCNo = @PosNo AND BoxNo = @BoxNo AND Qty = @Qty", cnn.con);
+                                                    sdaMQC.SelectCommand.Parameters.AddWithValue("@PosNo", PosNo);
+                                                    sdaMQC.SelectCommand.Parameters.AddWithValue("@BoxNo", BoxNo);
+                                                    sdaMQC.SelectCommand.Parameters.AddWithValue("@Qty", Qty);
+                                                    DataTable dtMqcData = new DataTable();
+                                                    sdaMQC.Fill(dtMqcData);
+
+                                                    if (dtMqcData.Rows.Count == 0)
+                                                    {
+                                                        isRejected = true;
+                                                        break;
+                                                    }
+                                                }
+                                            }
+
+                                            if (isRejected)
+                                            {
+                                                MessageBox.Show("ឡាប៊ែលនេះមិនទាន់បានពិនិត្យដោយMQCទេ!", "Rachhan System", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                                txtBarcode.SelectAll();
+                                                txtBarcode.Focus();
+                                            }
+                                            else
+                                            {
+                                                txtBarcode.Text = "";
+                                                txtBarcode.Focus();
+                                                InputTransferSemiConfirmForm itscf = new InputTransferSemiConfirmForm(this);
+                                                itscf.ShowDialog();
+                                            }
                                         }
                                         else
                                         {
