@@ -419,7 +419,7 @@ namespace MachineDeptApp
                 {
                     con.con.Open();
                     string SQLQuery = "SELECT I.Code, I.Part_No, I.Part_Name, Use_For, Maker, Box, COALESCE(SUM(T.Stock_Value),0) AS StockRemain " +
-                        "\r\nFROM [MstMCSparePart] I " +
+                        "\r\nFROM " + SparePartMaster.OnePerCode(Dept) + " I " +
                         "\r\nLEFT JOIN SparePartTrans T ON I.Code = T.Code AND T.Dept = '"+Dept+"' " +
                         "\r\nWHERE I.Code = '"+txtCode.Text+"' " +
                         "\r\nGROUP BY I.Code, I.Part_No, I.Part_Name, Use_For, Maker, Box";

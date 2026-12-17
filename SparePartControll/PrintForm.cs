@@ -871,7 +871,7 @@ namespace MachineDeptApp.SparePartControll
                 DataTable dtOBS = new DataTable();
                 string queryselectOBS = "SELECT TOP 1 tbInvoice.ItemCode, tbInvoice.DONo, tbName.Part_Name, tbName.Part_No, tbPono.PurchaseNo " +
                     "FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].[prgrecvresult] tbInvoice " +
-                    "INNER JOIN (SELECT Code, Part_Name, Part_No FROM MstMCSparePart) tbName ON tbInvoice.ItemCode = tbName.Code " +
+                    "INNER JOIN " + SparePartMaster.OnePerCode(dept) + " tbName ON tbInvoice.ItemCode = tbName.Code " +
                     "INNER JOIN (SELECT ItemCode, ItemType FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].mstitem) tbType ON tbInvoice.ItemCode = tbType.ItemCode " +
                     "INNER JOIN (SELECT PurchaseNo, PurchaseOrderCode FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].prgpurchaseorderheader) tbPono ON tbInvoice.PurchaseOrderCode = tbPono.PurchaseOrderCode " +
                     "WHERE tbType.ItemType = 4 AND tbInvoice.ItemCode = @code AND tbPono.PurchaseNo = @pono";
