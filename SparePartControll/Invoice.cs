@@ -103,7 +103,7 @@ namespace MachineDeptApp
                             con.con.Open();
                             string queryselectOBS = "SELECT tbInvoice.ItemCode,tbInvoice.DONo, tbName.Part_Name,tbName.Part_No, tbInvoice.Qty, tbInvoice.UnitPrice, tbInvoice.Amount, tbInvoice.RecvDate, tbType.ItemType, tbPono.PurchaseNo " +
                                 "FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].[prgrecvresult] tbInvoice " +
-                                "INNER JOIN (SELECT  Code, Part_Name, Part_No FROM MstMCSparePart) tbName ON tbInvoice.ItemCode = tbName.Code " +
+                                "INNER JOIN " + SparePartMaster.OnePerCode(dept) + " tbName ON tbInvoice.ItemCode = tbName.Code " +
                                 "INNER JOIN (SELECT ItemCode, ItemType FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].mstitem) tbType ON tbInvoice.ItemCode = tbType.ItemCode " +
                                 "INNER JOIN (SELECT PurchaseNo, PurchaseOrderCode FROM [" + conOBS.server + "].[" + conOBS.db + "].[dbo].prgpurchaseorderheader) tbPono ON tbInvoice.PurchaseOrderCode = tbPono.PurchaseOrderCode " +
                                 "WHERE ItemType = 4 AND tbInvoice.DONo = '" + txtInvoice.Text + "'";
@@ -119,7 +119,7 @@ namespace MachineDeptApp
                         try
                         {
                             con.con.Open();
-                            string querymaster = "SELECT Code FROM MstMCSparePart WHERE Dept = '" + dept+"'" ;
+                            string querymaster = "SELECT Code FROM " + SparePartMaster.OnePerCode(dept) + " M";
                             SqlDataAdapter sda = new SqlDataAdapter(querymaster, con.con);
                             sda.Fill(dtmaster);
                         }
@@ -165,7 +165,7 @@ namespace MachineDeptApp
                                         {
                                             dgvInvoice.Rows[dgvInvoice.Rows.Count - 1].Cells["invoicedate"].Value = date;
                                         }
-
+                                        break; // one grid row per invoice line, even if master has the code twice
                                     }
                                 }
                             }
@@ -237,7 +237,7 @@ namespace MachineDeptApp
             try
             {
                 con.con.Open();
-                string query = "SELECT Code, Part_No, Part_Name FROM MstMCSparePart WHERE Dept =  '" + dept + "' AND Code IN " + codelist + "ORDER BY Code";
+                string query = "SELECT Code, Part_No, Part_Name FROM " + SparePartMaster.OnePerCode(dept) + " M WHERE Code IN " + codelist + " ORDER BY Code";
                 SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
                 sda.Fill(dtMst);
             }
@@ -385,7 +385,7 @@ namespace MachineDeptApp
                         foreach (DataRow row2 in dtMst.Rows)
                         {
                             string CodeSelect = row2["Code"]?.ToString() ?? "";
-                            string Partname = row2["Part_Name"]?.ToString() ?? "";
+                            string Partname = row1.Cells["partname"]?.Value?.ToString() ?? "";
                             if (CodeIN == CodeSelect)
                             {
                                 DataTable dtTran = new DataTable();
@@ -443,6 +443,7 @@ namespace MachineDeptApp
                                     error++;
                                 }
                                 con.con.Close();
+                                break; // insert once per invoice line, even if master has the code twice
                             }
                         }
                     }

@@ -1013,6 +1013,7 @@
     <Compile Include="SQLConnectAllSection.cs" />
     <Compile Include="SQLConnectOBS.cs" />
     <Compile Include="SQLConnectUpdate.cs" />
+    <Compile Include="SparePartControll\SparePartMaster.cs" />
     <Compile Include="SparePartControll\StockINOut.cs">
       <SubType>Form</SubType>
     </Compile>

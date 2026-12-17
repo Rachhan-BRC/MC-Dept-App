@@ -153,7 +153,7 @@ namespace MachineDeptApp.SparePartControll
                         worksheet.Cells[startRow + i, 13] = row.Cells["amount"].Value?.ToString();
                         worksheet.Cells[startRow + i + 1, 13] = totalAmount.ToString();
                         DataTable dtmaster = new DataTable();
-                        string querymaster = "SELECT Use_For, Supplier, Maker, Description FROM MstMCSparePart WHERE Code = '" + code + "'";
+                        string querymaster = "SELECT Use_For, Supplier, Maker, Description FROM " + SparePartMaster.OnePerCode(dept) + " M WHERE Code = '" + code + "'";
                         SqlDataAdapter sda = new SqlDataAdapter(querymaster, con.con);
                         sda.Fill(dtmaster);
                         if (dtmaster.Rows.Count > 0)
@@ -676,7 +676,7 @@ namespace MachineDeptApp.SparePartControll
                 string query = "SELECT R.Code, R.PO_No, R.IssueDate, R.ETA, R.Order_Qty, R.UnitPrice, R.Amount, R.ReceiveQTY, " +
                     "R.Balance, R.RemainAmount, R.Receive_Date, R.Order_State, R.Remark, R.UpdateDate, R.MCDocNo, (R.UnitPrice * R.ReceiveQTY) AS ReceiveAmount," +
                     " M.Part_No, M.Part_Name " +
-                    "FROM MCSparePartRequest R  LEFT JOIN MstMCSparePart M ON R.Code = M.Code where R.Dept = '" + dept + "'" + Conds;
+                    "FROM MCSparePartRequest R LEFT JOIN " + SparePartMaster.OnePerCode(dept) + " M ON R.Code = M.Code where R.Dept = '" + dept + "'" + Conds;
                 SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
                 sda.Fill(dt);
 
