@@ -34,6 +34,7 @@ namespace MachineDeptApp.SparePartControll
             this.txtPno.TextChanged += TxtPno_TextChanged;
             this.txtdocno.TextChanged += Txtdocno_TextChanged;
             this.txtpono.TextChanged += Txtpono_TextChanged;
+            this.txtdono.TextChanged += Txtdono_TextChanged;
             this.txtremark.TextChanged += Txtremark_TextChanged;
 
             //dtp
@@ -418,6 +419,11 @@ namespace MachineDeptApp.SparePartControll
             }
         }
 
+        private void Txtdono_TextChanged(object sender, EventArgs e)
+        {
+            chkdono.Checked = txtdono.Text.Trim() != "";
+        }
+
         private void Txtdocno_TextChanged(object sender, EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtdocno.Text))
@@ -617,6 +623,14 @@ namespace MachineDeptApp.SparePartControll
                         cond.Rows.Add($"R.PO_No LIKE '%{val}%'");
                     }
                 }
+                if (chkdono.Checked == true)
+                {
+                    string val = txtdono.Text.Trim().Replace("'", "''");
+                    if (!string.IsNullOrEmpty(val))
+                    {
+                        cond.Rows.Add($"R.DO_No LIKE '%{val}%'");
+                    }
+                }
                 if (chkremark.Checked == true)
                 {
                     string val = txtremark.Text;
@@ -674,7 +688,7 @@ namespace MachineDeptApp.SparePartControll
                 con.con.Open();
                 DataTable dt = new DataTable();
                 string query = "SELECT R.Code, R.PO_No, R.IssueDate, R.ETA, R.Order_Qty, R.UnitPrice, R.Amount, R.ReceiveQTY, " +
-                    "R.Balance, R.RemainAmount, R.Receive_Date, R.Order_State, R.Remark, R.UpdateDate, R.MCDocNo, (R.UnitPrice * R.ReceiveQTY) AS ReceiveAmount," +
+                    "R.Balance, R.RemainAmount, R.Receive_Date, R.Order_State, R.Remark, R.UpdateDate, R.MCDocNo, R.DO_No, (R.UnitPrice * R.ReceiveQTY) AS ReceiveAmount," +
                     " M.Part_No, M.Part_Name " +
                     "FROM MCSparePartRequest R LEFT JOIN " + SparePartMaster.OnePerCode(dept) + " M ON R.Code = M.Code where R.Dept = '" + dept + "'" + Conds;
                 SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
@@ -688,6 +702,7 @@ namespace MachineDeptApp.SparePartControll
                     string code = row["Code"]?.ToString() ?? string.Empty;    
                     string Docno = row["MCDocNo"]?.ToString() ?? string.Empty;
                     string Pono = row["PO_No"]?.ToString() ?? string.Empty;
+                    string Dono = row["DO_No"]?.ToString() ?? string.Empty;
                     string pno = row["Part_No"]?.ToString() ?? string.Empty;
                     string pname = row["Part_Name"]?.ToString() ?? string.Empty;
 
@@ -722,6 +737,7 @@ namespace MachineDeptApp.SparePartControll
                     dgvRequest.Rows[dgvRequest.Rows.Count - 1].Cells["eta"].Value = eta;
                     dgvRequest.Rows[dgvRequest.Rows.Count - 1].Cells["pono"].Value = Pono;
                     dgvRequest.Rows[dgvRequest.Rows.Count - 1].Cells["mcdocno"].Value = Docno;
+                    dgvRequest.Rows[dgvRequest.Rows.Count - 1].Cells["dono"].Value = Dono;
                     dgvRequest.Rows[dgvRequest.Rows.Count - 1].Cells["receivedate"].Value = receivedate;
                     dgvRequest.Rows[dgvRequest.Rows.Count - 1].Cells["receiveqty"].Value = receiveqty;
                     dgvRequest.Rows[dgvRequest.Rows.Count - 1].Cells["balance"].Value = balance;

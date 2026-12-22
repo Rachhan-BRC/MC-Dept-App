@@ -128,7 +128,12 @@ namespace MachineDeptApp
                                     DateTime update = DateTime.Now;
 
                                     string updatePOQuery = "UPDATE MCSparePartRequest SET ReceiveQTY =  @rec, Balance = @bal, RemainAmount = @amount, Order_State = @status, Remark = @remark" +
-                                                                       ", UpdateDate = @update WHERE PO_No = @PONo AND Code = @Code";
+                                                                       ", UpdateDate = @update" +
+                                                                       //DO No. of the receives that remain after this transaction is deleted
+                                                                       ", DO_No = STUFF((SELECT ', ' + T.Invoice FROM SparePartTrans T WHERE T.Dept = MCSparePartRequest.Dept AND T.Code = MCSparePartRequest.Code " +
+                                                                       "AND T.PO_No = MCSparePartRequest.PO_No AND T.Stock_In > 0 AND ISNULL(T.Invoice, '') <> '' AND T.TransNo <> @TransNo " +
+                                                                       "GROUP BY T.Invoice ORDER BY MIN(T.RegDate) FOR XML PATH(''), TYPE).value('.', 'NVARCHAR(255)'), 1, 2, '')" +
+                                                                       " WHERE PO_No = @PONo AND Code = @Code";
                                     SqlCommand cmd = new SqlCommand(updatePOQuery, con.con);
                                     cmd.Parameters.AddWithValue("@rec", rec);
                                     cmd.Parameters.AddWithValue("@bal", balQ);
@@ -136,6 +141,7 @@ namespace MachineDeptApp
                                     cmd.Parameters.AddWithValue("@status", status);
                                     cmd.Parameters.AddWithValue("@remark", remark);
                                     cmd.Parameters.AddWithValue("@update", update);
+                                    cmd.Parameters.AddWithValue("@TransNo", transNo);
                                     cmd.Parameters.AddWithValue("@PONo", pono);
                                     cmd.Parameters.AddWithValue("@Code", Code);
                                     cmd.ExecuteNonQuery();

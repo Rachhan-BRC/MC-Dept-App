@@ -321,6 +321,7 @@ namespace MachineDeptApp
                         double recqty = double.TryParse(row1.Cells["qty"]?.Value?.ToString(), out var q) ? q : 0;
                         double amount = double.TryParse(row1.Cells["amountusd"]?.Value?.ToString(), out var a) ? a : 0;
                         string invoicedate = row1.Cells["invoicedate"]?.Value?.ToString() ?? "";
+                        string dono = row1.Cells["invoiceno"]?.Value?.ToString().Trim() ?? "";
                         foreach (DataRow row2 in dtselect.Rows)
                         {
                             string MCdocNo = row2["MCDocNo"].ToString();
@@ -347,7 +348,11 @@ namespace MachineDeptApp
                                 {
                                     con.con.Open();
                                     string query = "UPDATE MCSparePartRequest SET ReceiveQTY =  @recqty, Balance = @balance, RemainAmount = @reamount, Receive_Date = @recdate, Order_State = @orderstate, " +
-                                " Remark = @remark, UpdateDate = @update" +
+                                " Remark = @remark, UpdateDate = @update," +
+                                //Keep every DO No. when the request is received in several deliveries, don't repeat the same one
+                                " DO_No = CASE WHEN ISNULL(DO_No, '') = '' THEN @dono " +
+                                "WHEN CHARINDEX(', ' + @dono + ',', ', ' + DO_No + ',') > 0 THEN DO_No " +
+                                "ELSE DO_No + ', ' + @dono END" +
                                 " WHERE Code = @code AND PO_No = @pono AND Dept = @dept AND Order_State <> 'Completed' ";
                                     SqlCommand cmd = new SqlCommand(query, con.con);
                                     cmd.Parameters.AddWithValue("@recqty", finalQty);
@@ -357,6 +362,7 @@ namespace MachineDeptApp
                                     cmd.Parameters.AddWithValue("@orderstate", status);
                                     cmd.Parameters.AddWithValue("@remark", "Update: " + now.ToString("dd-MM-yyyy"));
                                     cmd.Parameters.AddWithValue("@update", now);
+                                    cmd.Parameters.AddWithValue("@dono", dono);
                                     cmd.Parameters.AddWithValue("@code", CodeSelect);
                                     cmd.Parameters.AddWithValue("@pono", ponoIN);
                                     cmd.Parameters.AddWithValue("@dept", dept);

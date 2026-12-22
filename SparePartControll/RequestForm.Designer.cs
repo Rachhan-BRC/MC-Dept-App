@@ -50,6 +50,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
             this.panelHeader = new System.Windows.Forms.Panel();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnExport = new System.Windows.Forms.Button();
@@ -67,8 +68,10 @@
             this.dtpetafrom = new System.Windows.Forms.DateTimePicker();
             this.dtprecdatefrom = new System.Windows.Forms.DateTimePicker();
             this.txtpono = new System.Windows.Forms.TextBox();
+            this.txtdono = new System.Windows.Forms.TextBox();
             this.txtPno = new System.Windows.Forms.TextBox();
             this.chkpono = new System.Windows.Forms.CheckBox();
+            this.chkdono = new System.Windows.Forms.CheckBox();
             this.chkPno = new System.Windows.Forms.CheckBox();
             this.chkissue = new System.Windows.Forms.CheckBox();
             this.txtremark = new System.Windows.Forms.TextBox();
@@ -104,6 +107,7 @@
             this.eta = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pono = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.mcdocno = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.dono = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.receivedate = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.receiveqty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.balance = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -223,6 +227,8 @@
             // gpbsearch
             // 
             this.gpbsearch.BackColor = System.Drawing.SystemColors.ControlLightLight;
+            this.gpbsearch.Controls.Add(this.txtdono);
+            this.gpbsearch.Controls.Add(this.chkdono);
             this.gpbsearch.Controls.Add(this.cbstatus);
             this.gpbsearch.Controls.Add(this.dtpissueto);
             this.gpbsearch.Controls.Add(this.dtpetato);
@@ -259,6 +265,25 @@
             this.gpbsearch.TabIndex = 56;
             this.gpbsearch.TabStop = false;
             this.gpbsearch.Text = "Search Condition";
+            // 
+            // txtdono
+            // 
+            this.txtdono.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtdono.Location = new System.Drawing.Point(920, 29);
+            this.txtdono.Name = "txtdono";
+            this.txtdono.Size = new System.Drawing.Size(121, 30);
+            this.txtdono.TabIndex = 122;
+            // 
+            // chkdono
+            // 
+            this.chkdono.AutoSize = true;
+            this.chkdono.Font = new System.Drawing.Font("Khmer OS Battambang", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkdono.Location = new System.Drawing.Point(851, 31);
+            this.chkdono.Name = "chkdono";
+            this.chkdono.Size = new System.Drawing.Size(68, 26);
+            this.chkdono.TabIndex = 117;
+            this.chkdono.Text = "DO No.";
+            this.chkdono.UseVisualStyleBackColor = true;
             // 
             // cbstatus
             // 
@@ -626,6 +651,7 @@
             this.eta,
             this.pono,
             this.mcdocno,
+            this.dono,
             this.receivedate,
             this.receiveqty,
             this.balance,
@@ -762,6 +788,16 @@
             this.mcdocno.Name = "mcdocno";
             this.mcdocno.ReadOnly = true;
             // 
+            // dono
+            // 
+            this.dono.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.dono.DefaultCellStyle = dataGridViewCellStyle21;
+            this.dono.HeaderText = "DO No.";
+            this.dono.Name = "dono";
+            this.dono.ReadOnly = true;
+            this.dono.Width = 150;
+            // 
             // receivedate
             // 
             this.receivedate.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
@@ -874,6 +910,8 @@
         private System.Windows.Forms.DateTimePicker dtprecdatefrom;
         private System.Windows.Forms.TextBox txtpono;
         private System.Windows.Forms.CheckBox chkpono;
+        private System.Windows.Forms.TextBox txtdono;
+        private System.Windows.Forms.CheckBox chkdono;
         private System.Windows.Forms.TextBox txtremark;
         private System.Windows.Forms.CheckBox chkremark;
         private System.Windows.Forms.TextBox txtdocno;
@@ -906,6 +944,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn eta;
         private System.Windows.Forms.DataGridViewTextBoxColumn pono;
         private System.Windows.Forms.DataGridViewTextBoxColumn mcdocno;
+        private System.Windows.Forms.DataGridViewTextBoxColumn dono;
         private System.Windows.Forms.DataGridViewTextBoxColumn receivedate;
         private System.Windows.Forms.DataGridViewTextBoxColumn receiveqty;
         private System.Windows.Forms.DataGridViewTextBoxColumn balance;
