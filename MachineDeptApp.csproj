@@ -86,6 +86,12 @@
     <Compile Include="MCPlans\RestRoomTimeForm.Designer.cs">
       <DependentUpon>RestRoomTimeForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="MCPlans\ReportMCPlanForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="MCPlans\ReportMCPlanForm.Designer.cs">
+      <DependentUpon>ReportMCPlanForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="MCPlans\PlanMCCompleteQtyForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -229,6 +235,7 @@
       <DependentUpon>MCNMInventoryScanEditForm.cs</DependentUpon>
     </Compile>
     <Compile Include="OtherClass\ConsoleDatatableClass.cs" />
+    <Compile Include="OtherClass\NGStopEndTime.cs" />
     <Compile Include="OtherClass\OBSMatReqPrintClass.cs" />
     <Compile Include="OtherClass\SafeGradientPanel.cs">
       <SubType>Component</SubType>
@@ -910,6 +917,12 @@
     <Compile Include="OBS\OBSStockForm.Designer.cs">
       <DependentUpon>OBSStockForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="OBS\OBSStockSearchForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="OBS\OBSStockSearchForm.Designer.cs">
+      <DependentUpon>OBSStockSearchForm.cs</DependentUpon>
+    </Compile>
     <Compile Include="OBS\OBSTransactionForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1064,6 +1077,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="MCPlans\RestRoomTimeForm.resx">
       <DependentUpon>RestRoomTimeForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="MCPlans\ReportMCPlanForm.resx">
+      <DependentUpon>ReportMCPlanForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="MCPlans\PlanMCCompleteQtyForm.resx">
       <DependentUpon>PlanMCCompleteQtyForm.cs</DependentUpon>
@@ -1470,6 +1486,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="OBS\OBSStockForm.resx">
       <DependentUpon>OBSStockForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="OBS\OBSStockSearchForm.resx">
+      <DependentUpon>OBSStockSearchForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="OBS\OBSTransactionForm.resx">
       <DependentUpon>OBSTransactionForm.cs</DependentUpon>

@@ -1044,17 +1044,31 @@ namespace MachineDeptApp.MCPlans
 
             if (query.Trim() != "")
             {
+                //MC1Status / MC2Status / MC3Status changed to RUN (1) or FINISH (2) >> the stop of this POS has ended
+                bool StopEnded = (UpdateColName == "MC1Status" || UpdateColName == "MC2Status" || UpdateColName == "MC3Status")
+                                 && (UpdateValue == "1" || UpdateValue == "2");
+                string MCNo = UpdateColName.Replace("Status", "");
                 try
                 {
                     cnn.con.Open();
+                    if (StopEnded && NGStopEndTime.IsRunning(cnn.con, MCNo, UpdatePosCNo))
+                    {
+                        StopEnded = false;
+                    }
                     SqlCommand cmd = new SqlCommand(query, cnn.con);
                     cmd.ExecuteNonQuery();
                 }
                 catch (Exception ex)
                 {
+                    StopEnded = false;
                     MessageBox.Show("មានបញ្ហា!\n" + ex.Message, "Rachhan System", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
                 cnn.con.Close();
+
+                if (StopEnded)
+                {
+                    NGStopEndTime.Close(cnn.con, MCNo, UpdatePosCNo, MenuFormV2.UserForNextForm);
+                }
             }
         }
 

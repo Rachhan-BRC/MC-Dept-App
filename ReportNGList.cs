@@ -20,6 +20,9 @@ namespace MachineDeptApp
         SQLConnect con = new SQLConnect();
         // DB collation SQL_Latin1_General_CP1_CI_AS treats all Khmer names as equal; this one compares them properly
         const string KhmerCollate = " COLLATE Latin1_General_100_CI_AS";
+        // Machine = name saved by the tablet; records saved without it (since 14-Nov-2026) take the machine of the POS plan
+        const string MachineJoin = " LEFT JOIN (SELECT PosCNo, MC1Name, MC2Name, MC3Name FROM tbPOSDetailofMC) tbPlan ON tbNG.POSC = tbPlan.PosCNo";
+        const string MachineName = "COALESCE(NULLIF(tbNG.MCName, ''), CASE tbNG.MC WHEN 'MC1' THEN tbPlan.MC1Name WHEN 'MC2' THEN tbPlan.MC2Name WHEN 'MC3' THEN tbPlan.MC3Name END, '')";
         public ReportNGList()
         {
             InitializeComponent();
@@ -222,14 +225,14 @@ namespace MachineDeptApp
 
                 //machine (grouped distinct values of the same column shown in dgvList's Machine column)
                 DataTable dtmc = new DataTable();
-                string querymc = "SELECT MCName FROM tbNGTypeDetails WHERE MCName IS NOT NULL AND MCName <> '' GROUP BY MCName ORDER BY MCName";
+                string querymc = "SELECT DISTINCT " + MachineName + " AS Machine FROM tbNGTypeDetails tbNG" + MachineJoin + " WHERE " + MachineName + " <> '' ORDER BY Machine";
                 SqlDataAdapter sdamc = new SqlDataAdapter(querymc, con.con);
                 sdamc.Fill(dtmc);
                 if (dtmc.Rows.Count > 0)
                 {
                     foreach (DataRow row in dtmc.Rows)
                     {
-                        searchcbmachine.Items.Add(row["MCName"].ToString());
+                        searchcbmachine.Items.Add(row["Machine"].ToString());
                     }
                 }
 
@@ -451,7 +454,7 @@ namespace MachineDeptApp
             }
             if (searchcbmachine.Text.Trim() != "")
             {
-                dtconds.Rows.Add("tbNG.MCName = N'" + searchcbmachine.Text.Trim() + "'" + KhmerCollate);
+                dtconds.Rows.Add(MachineName + " = N'" + searchcbmachine.Text.Trim() + "'" + KhmerCollate);
             }
             if (txtpic.Text.Trim() != "")
             {
@@ -489,9 +492,9 @@ namespace MachineDeptApp
                 dgvList.Rows.Clear();
                 dgvCost.Rows.Clear();
                 DataTable dtsearch = new DataTable();
-                string query = "SELECT * FROM tbNGTypeDetails tbNG " + 
+                string query = "SELECT *, " + MachineName + " AS Machine FROM tbNGTypeDetails tbNG " + 
                     "LEFT JOIN (SELECT Type AS Position, Name FROM tbNGTypeMst) tbpo ON tbNG.PIC = tbpo.Name" + KhmerCollate + " " +
-                    "LEFT JOIN (SELECT ItemCode, Resv4 FROM [192.168.1.21].[Marunix].[dbo].[mstitem] WHERE ItemType = 1) tbp ON tbNG.ItemCode = tbp.ItemCode" + where + " ORDER BY tbNG.ItemCode";
+                    "LEFT JOIN (SELECT ItemCode, Resv4 FROM [192.168.1.21].[Marunix].[dbo].[mstitem] WHERE ItemType = 1) tbp ON tbNG.ItemCode = tbp.ItemCode" + MachineJoin + where + " ORDER BY tbNG.ItemCode";
                 Console.WriteLine(query);
                 SqlDataAdapter sda = new SqlDataAdapter(query, con.con);
                 sda.Fill(dtsearch);
@@ -501,7 +504,7 @@ namespace MachineDeptApp
                 string query2 = "SELECT tbNG.*, tbBom.LowItemCode, tbBom.LowQty, tbP.RMName, tbP.UnitPrice FROM tbNGTypeDetails tbNG " +
                     "LEFT JOIN (SELECT Type AS Position, Name FROM tbNGTypeMst) tbpo ON tbNG.PIC = tbpo.Name" + KhmerCollate + " " +
                     "INNER JOIN (SELECT UpItemCode, LowItemCode, LowQty FROM MstBOM) tbBom ON tbNG.ItemCode = tbBom.UpItemCode " +
-                    "LEFT JOIN (SELECT RMCode, RMName, UnitPrice FROM [RawMaterialWHDB].[dbo].[tbMstUnitPrice]) tbP ON tbBom.LowItemCode = tbP.RMCode" + where + " ORDER BY tbNG.ItemCode";
+                    "LEFT JOIN (SELECT RMCode, RMName, UnitPrice FROM [RawMaterialWHDB].[dbo].[tbMstUnitPrice]) tbP ON tbBom.LowItemCode = tbP.RMCode" + MachineJoin + where + " ORDER BY tbNG.ItemCode";
                 SqlDataAdapter sda2 = new SqlDataAdapter(query2, con.con);
                 sda2.Fill(dtsearch2);
 
@@ -546,13 +549,14 @@ namespace MachineDeptApp
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["price"].Value = subprice;
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["pic"].Value = row["PIC"].ToString();
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["position"].Value = row["Position"].ToString();
-                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["machine"].Value = row["MCName"].ToString();
+                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["machine"].Value = row["Machine"].ToString();
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["shift"].Value = period;
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["regdate"].Value = Convert.ToDateTime(row["RegDate"]);
                     dgvList.Rows[dgvList.Rows.Count - 1].Cells["regby"].Value = row["RegBy"].ToString();
-                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["update"].Value = row["UpdateDate"] == DBNull.Value ? (object)null : Convert.ToDateTime(row["UpdateDate"]);
-                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["duration"].Value = FormatDuration(row["RegDate"], row["UpdateDate"]);
-                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["upby"].Value = row["UpdateBy"].ToString();
+                    bool ended = IsEnded(row["RegDate"], row["UpdateDate"]);
+                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["update"].Value = ended ? Convert.ToDateTime(row["UpdateDate"]) : (object)null;
+                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["duration"].Value = ended ? FormatDuration(row["RegDate"], row["UpdateDate"]) : "";
+                    dgvList.Rows[dgvList.Rows.Count - 1].Cells["upby"].Value = ended ? row["UpdateBy"].ToString() : "";
                     if (dtsearch.Columns.Contains("StaffComment"))
                     {
                         dgvList.Rows[dgvList.Rows.Count - 1].Cells["staffcomment"].Value = row["StaffComment"] == DBNull.Value ? "" : row["StaffComment"].ToString();
@@ -601,9 +605,10 @@ namespace MachineDeptApp
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["pic2"].Value = row["PIC"].ToString();
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["regdate2"].Value = Convert.ToDateTime(row["RegDate"]);
                     dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["regby2"].Value = row["RegBy"].ToString();
-                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["updatedate2"].Value = row["UpdateDate"] == DBNull.Value ? (object)null : Convert.ToDateTime(row["UpdateDate"]);
-                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["duration2"].Value = FormatDuration(row["RegDate"], row["UpdateDate"]);
-                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["updateby2"].Value = row["UpdateBy"].ToString();
+                    bool ended = IsEnded(row["RegDate"], row["UpdateDate"]);
+                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["updatedate2"].Value = ended ? Convert.ToDateTime(row["UpdateDate"]) : (object)null;
+                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["duration2"].Value = ended ? FormatDuration(row["RegDate"], row["UpdateDate"]) : "";
+                    dgvCost.Rows[dgvCost.Rows.Count - 1].Cells["updateby2"].Value = ended ? row["UpdateBy"].ToString() : "";
                     ttlCostNG += costNG;
                     totalrm += ttlqty;
                 }
@@ -628,6 +633,13 @@ namespace MachineDeptApp
             if (value == null || value == DBNull.Value) return 0;
             double result;
             return double.TryParse(value.ToString(), out result) ? result : 0;
+        }
+
+        // The tablet saves a new record with UpdateDate = RegDate: same time = not ended yet -> End Time / Durations / End By stay blank
+        private bool IsEnded(object start, object end)
+        {
+            if (start == DBNull.Value || end == DBNull.Value) return false;
+            return Convert.ToDateTime(end) != Convert.ToDateTime(start);
         }
 
         // Duration = End Time (UpdateDate) - Start Time (RegDate), shown as HH:mm:ss (hours can exceed 24)

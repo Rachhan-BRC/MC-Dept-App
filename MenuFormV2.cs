@@ -590,6 +590,52 @@ namespace MachineDeptApp
                     dtOpenForm.Rows.Add("PlanMCCompleteQtyForm", "MC Complete Qty");
                 }
             }
+            if (currentClkNode.Text == "Report MC Plan")
+            {
+                //Check if already open >> Focus on that Form
+                int FoundOpened = 0;
+                for (int i = 0; i < dtOpenForm.Rows.Count; i++)
+                {
+                    if (treeViewMenu.SelectedNode.Text.ToString() == dtOpenForm.Rows[i][1].ToString())
+                    {
+                        tabControlOpenForm.SelectedIndex = i;
+                        FoundOpened++;
+                        break;
+                    }
+                }
+
+                if (FoundOpened == 0)
+                {
+                    ReportMCPlanForm Uf = new ReportMCPlanForm();
+                    Uf.MdiParent = MenuFormV2.ActiveForm;
+                    Uf.Show();
+                    tabControlOpenForm.TabPages.Add("Report MC Plan");
+                    dtOpenForm.Rows.Add("ReportMCPlanForm", "Report MC Plan");
+                }
+            }
+            if (currentClkNode.Text == "ស្តុក OBS")
+            {
+                //Check if already open >> Focus on that Form
+                int FoundOpened = 0;
+                for (int i = 0; i < dtOpenForm.Rows.Count; i++)
+                {
+                    if (treeViewMenu.SelectedNode.Text.ToString() == dtOpenForm.Rows[i][1].ToString())
+                    {
+                        tabControlOpenForm.SelectedIndex = i;
+                        FoundOpened++;
+                        break;
+                    }
+                }
+
+                if (FoundOpened == 0)
+                {
+                    OBSStockSearchForm Uf = new OBSStockSearchForm();
+                    Uf.MdiParent = MenuFormV2.ActiveForm;
+                    Uf.Show();
+                    tabControlOpenForm.TabPages.Add("ស្តុក OBS");
+                    dtOpenForm.Rows.Add("OBSStockSearchForm", "ស្តុក OBS");
+                }
+            }
             if (currentClkNode.Text == "Sub Leader Register")
             {
                 //Check if already open >> Focus on that Form
@@ -2784,6 +2830,7 @@ namespace MachineDeptApp
             dtRoot.Rows.Add("PP Data");
             dtRoot.Rows.Add("RM over SPQ");
             dtRoot.Rows.Add("MC Monthly Report");
+            dtRoot.Rows.Add("OBS");
             dtRoot.Rows.Add("Admin");
             foreach (DataRow row in dtRoot.Rows)
             {
@@ -2853,6 +2900,7 @@ namespace MachineDeptApp
          
 
             dtChildRoot.Rows.Add(6, "MC Complete Qty", "PlanMCCompleteQtyForm");
+            dtChildRoot.Rows.Add(6, "Report MC Plan", "ReportMCPlanForm");
 
             //8
             dtChildRoot.Rows.Add(7, "MC Kitting Inventory", "");
@@ -2889,6 +2937,8 @@ namespace MachineDeptApp
             dtChildRoot.Rows.Add(11, "Quality Control", "QualityControlForm");
             dtChildRoot.Rows.Add(11, "Monthly Customer Claim", "MonthlyCustomerClaimFrom");
             dtChildRoot.Rows.Add(11, "Defect Out Flow", "DefectOutFlow");
+            // 12 : cloned from the PP Dept App
+            dtChildRoot.Rows.Add(12, "ស្តុក OBS", "OBSStockSearchForm");
             //The last one
             dtChildRoot.Rows.Add(dtRoot.Rows.Count -1 , "User Account", "UserForm");
             dtChildRoot.Rows.Add(dtRoot.Rows.Count - 1, "MC List", "MachineTypeMasterForm");
