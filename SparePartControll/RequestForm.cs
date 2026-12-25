@@ -148,22 +148,22 @@ namespace MachineDeptApp.SparePartControll
                         worksheet.Cells[startRow + i, 2] = row.Cells["Code"].Value?.ToString();
                         worksheet.Cells[startRow + i, 3] = row.Cells["Pno"].Value?.ToString();
                         worksheet.Cells[startRow + i, 4] = row.Cells["Pname"].Value?.ToString();
-                        worksheet.Cells[startRow + i, 9] = Convert.ToDateTime(row.Cells["eta"].Value).ToString("01-MMM-yyyy");
-                        worksheet.Cells[startRow + i, 10] = row.Cells["orderqty"].Value?.ToString();
-                        worksheet.Cells[startRow + i, 12] = row.Cells["unitprice"].Value?.ToString();
-                        worksheet.Cells[startRow + i, 13] = row.Cells["amount"].Value?.ToString();
-                        worksheet.Cells[startRow + i + 1, 13] = totalAmount.ToString();
+                        worksheet.Cells[startRow + i, 10] = Convert.ToDateTime(row.Cells["eta"].Value).ToString("01-MMM-yyyy");
+                        worksheet.Cells[startRow + i, 11] = row.Cells["orderqty"].Value?.ToString();
+                        worksheet.Cells[startRow + i, 13] = row.Cells["unitprice"].Value?.ToString();
+                        worksheet.Cells[startRow + i, 14] = row.Cells["amount"].Value?.ToString();
+                        worksheet.Cells[startRow + i + 1, 14] = totalAmount.ToString();
                         DataTable dtmaster = new DataTable();
-                        string querymaster = "SELECT Use_For, Supplier, Maker, Description FROM " + SparePartMaster.OnePerCode(dept) + " M WHERE Code = '" + code + "'";
+                        string querymaster = "SELECT Use_For, Supplier, Maker, Description, Category FROM " + SparePartMaster.OnePerCode(dept) + " M WHERE Code = '" + code + "'";
                         SqlDataAdapter sda = new SqlDataAdapter(querymaster, con.con);
                         sda.Fill(dtmaster);
-                        if (dtmaster.Rows.Count > 0)
-                        {
-                            worksheet.Cells[startRow + i, 5] = dtmaster.Rows[0]["Description"].ToString();
-                            worksheet.Cells[startRow + i, 6] = dtmaster.Rows[0]["Use_For"].ToString();
-                            worksheet.Cells[startRow + i, 7] = dtmaster.Rows[0]["Supplier"].ToString();
-                            worksheet.Cells[startRow + i, 8] = dtmaster.Rows[0]["Maker"].ToString();
-                        }
+                        //always write, the row was copied from the first one and still has its values
+                        DataRow master = dtmaster.Rows.Count > 0 ? dtmaster.Rows[0] : null;
+                        worksheet.Cells[startRow + i, 5] = master?["Description"].ToString() ?? "";
+                        worksheet.Cells[startRow + i, 6] = master?["Category"].ToString() ?? "";
+                        worksheet.Cells[startRow + i, 7] = master?["Use_For"].ToString() ?? "";
+                        worksheet.Cells[startRow + i, 8] = master?["Supplier"].ToString() ?? "";
+                        worksheet.Cells[startRow + i, 9] = master?["Maker"].ToString() ?? "";
                     }
 
                     // Save Excel
@@ -172,7 +172,7 @@ namespace MachineDeptApp.SparePartControll
 
                     string fullPath = Path.Combine(SavePath, fileName);
 
-                    worksheet.Cells[3, 8] = docid.Trim();
+                    worksheet.Cells[3, 9] = docid.Trim();
                     worksheet.Cells[3, 4] = "Expend In: " + month;
                     worksheet.Cells[3, 2] = "MC";
                     worksheet.Cells[2, 2] = DateExcel;
