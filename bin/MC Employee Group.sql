@@ -1,0 +1,9 @@
+﻿CREATE TABLE MstEmployeeGroup (
+    Staff_No NVARCHAR(25) NOT NULL,
+    GroupName NVARCHAR(50) NOT NULL,
+    RegDate DATETIME NOT NULL,
+    RegBy NVARCHAR(50) NOT NULL,
+    UpdateDate DATETIME NOT NULL,
+    UpdateBy NVARCHAR(50) NOT NULL,
+    PRIMARY KEY (Staff_No)
+);
