@@ -125,7 +125,7 @@
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(58, 24);
             this.label1.TabIndex = 39;
-            this.label1.Text = "គោលដៅ";
+            this.label1.Text = "ផលិតភាព";
             // 
             // panel6
             // 
@@ -401,7 +401,7 @@
             // Target
             // 
             this.Target.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
-            this.Target.HeaderText = "គោលដៅ";
+            this.Target.HeaderText = "ផលិតភាព";
             this.Target.MinimumWidth = 100;
             this.Target.Name = "Target";
             this.Target.ReadOnly = true;
