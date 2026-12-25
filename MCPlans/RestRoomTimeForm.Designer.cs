@@ -58,6 +58,7 @@
             this.NameEng = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.NameKH = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.SubLName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.GroupName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.StaffName = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Date = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.TimeOut = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -72,6 +73,10 @@
             this.dtpSDate = new System.Windows.Forms.DateTimePicker();
             this.label1 = new System.Windows.Forms.Label();
             this.txtSubLName = new System.Windows.Forms.TextBox();
+            this.txtIDCard = new System.Windows.Forms.TextBox();
+            this.chkIDCard = new System.Windows.Forms.CheckBox();
+            this.cboGroup = new System.Windows.Forms.ComboBox();
+            this.chkGroup = new System.Windows.Forms.CheckBox();
             this.chkNameEng = new System.Windows.Forms.CheckBox();
             this.chkNameKH = new System.Windows.Forms.CheckBox();
             this.chkSubLName = new System.Windows.Forms.CheckBox();
@@ -212,6 +217,7 @@
             this.NameEng,
             this.NameKH,
             this.SubLName,
+            this.GroupName,
             this.StaffName,
             this.Date,
             this.TimeOut,
@@ -284,6 +290,15 @@
             this.SubLName.ReadOnly = true;
             this.SubLName.Width = 130;
             // 
+            // GroupName
+            // 
+            this.GroupName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
+            this.GroupName.DefaultCellStyle = dataGridViewCellStyle45;
+            this.GroupName.HeaderText = "ក្រុម";
+            this.GroupName.Name = "GroupName";
+            this.GroupName.ReadOnly = true;
+            this.GroupName.Width = 90;
+            // 
             // StaffName
             // 
             this.StaffName.AutoSizeMode = System.Windows.Forms.DataGridViewAutoSizeColumnMode.None;
@@ -347,6 +362,10 @@
             // 
             // grbSCondition
             // 
+            this.grbSCondition.Controls.Add(this.txtIDCard);
+            this.grbSCondition.Controls.Add(this.chkIDCard);
+            this.grbSCondition.Controls.Add(this.cboGroup);
+            this.grbSCondition.Controls.Add(this.chkGroup);
             this.grbSCondition.Controls.Add(this.txtSubLName);
             this.grbSCondition.Controls.Add(this.txtNameKH);
             this.grbSCondition.Controls.Add(this.chkSubLName);
@@ -363,7 +382,7 @@
             this.grbSCondition.Margin = new System.Windows.Forms.Padding(2);
             this.grbSCondition.Name = "grbSCondition";
             this.grbSCondition.Padding = new System.Windows.Forms.Padding(2);
-            this.grbSCondition.Size = new System.Drawing.Size(978, 71);
+            this.grbSCondition.Size = new System.Drawing.Size(978, 108);
             this.grbSCondition.TabIndex = 0;
             this.grbSCondition.TabStop = false;
             this.grbSCondition.Text = "លក្ខខណ្ឌស្វែងរក";
@@ -465,6 +484,46 @@
             this.chkSubLName.Text = "ប្រធានក្រុម";
             this.chkSubLName.UseVisualStyleBackColor = true;
             // 
+            // chkIDCard
+            // 
+            this.chkIDCard.AutoSize = true;
+            this.chkIDCard.Font = new System.Drawing.Font("Kh Battambang", 9.75F);
+            this.chkIDCard.Location = new System.Drawing.Point(297, 65);
+            this.chkIDCard.Name = "chkIDCard";
+            this.chkIDCard.Size = new System.Drawing.Size(72, 28);
+            this.chkIDCard.TabIndex = 8;
+            this.chkIDCard.Text = "លេខកាត";
+            this.chkIDCard.UseVisualStyleBackColor = true;
+            // 
+            // txtIDCard
+            // 
+            this.txtIDCard.Font = new System.Drawing.Font("Kh Battambang", 9.75F);
+            this.txtIDCard.Location = new System.Drawing.Point(376, 63);
+            this.txtIDCard.Name = "txtIDCard";
+            this.txtIDCard.Size = new System.Drawing.Size(115, 32);
+            this.txtIDCard.TabIndex = 9;
+            // 
+            // chkGroup
+            // 
+            this.chkGroup.AutoSize = true;
+            this.chkGroup.Font = new System.Drawing.Font("Kh Battambang", 9.75F);
+            this.chkGroup.Location = new System.Drawing.Point(497, 65);
+            this.chkGroup.Name = "chkGroup";
+            this.chkGroup.Size = new System.Drawing.Size(54, 28);
+            this.chkGroup.TabIndex = 10;
+            this.chkGroup.Text = "ក្រុម";
+            this.chkGroup.UseVisualStyleBackColor = true;
+            // 
+            // cboGroup
+            // 
+            this.cboGroup.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cboGroup.Font = new System.Drawing.Font("Kh Battambang", 9.75F);
+            this.cboGroup.FormattingEnabled = true;
+            this.cboGroup.Location = new System.Drawing.Point(616, 63);
+            this.cboGroup.Name = "cboGroup";
+            this.cboGroup.Size = new System.Drawing.Size(130, 32);
+            this.cboGroup.TabIndex = 11;
+            // 
             // RestRoomTimeForm
             // 
             this.AcceptButton = this.btnSearch;
@@ -515,6 +574,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn NameEng;
         private System.Windows.Forms.DataGridViewTextBoxColumn NameKH;
         private System.Windows.Forms.DataGridViewTextBoxColumn SubLName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn GroupName;
         private System.Windows.Forms.DataGridViewTextBoxColumn StaffName;
         private System.Windows.Forms.DataGridViewTextBoxColumn Date;
         private System.Windows.Forms.DataGridViewTextBoxColumn TimeOut;
@@ -525,5 +585,9 @@
         private System.Windows.Forms.CheckBox chkNameEng;
         private System.Windows.Forms.CheckBox chkNameKH;
         private System.Windows.Forms.CheckBox chkSubLName;
+        private System.Windows.Forms.TextBox txtIDCard;
+        private System.Windows.Forms.CheckBox chkIDCard;
+        private System.Windows.Forms.ComboBox cboGroup;
+        private System.Windows.Forms.CheckBox chkGroup;
     }
 }
