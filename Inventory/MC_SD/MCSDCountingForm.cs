@@ -20,6 +20,8 @@ namespace MachineDeptApp
     public partial class MCSDCountingForm : Form
     {
         SQLConnect con = new SQLConnect();
+        //The Code that the name and Label No on tab 'បញ្ចូលកូដ' belong to ("" = nothing loaded by Enter yet)
+        string loadedCode = "";
         public MCSDCountingForm()
         {
             con.Connection();
@@ -120,6 +122,10 @@ namespace MachineDeptApp
             }
             if (tabControl1.SelectedTab == tabcode)
             {
+                if (!CodeIsLoaded())
+                {
+                    return;
+                }
                 for (int i = 0; i < numPrintQty.Value; i++)
                 {
                     Excel.Application excelApp = new Excel.Application();
@@ -253,6 +259,7 @@ namespace MachineDeptApp
                 string input = txtcode.Text.Trim();
                 if (!string.IsNullOrEmpty(input))
                 {
+                    loadedCode = "";
                     //Compare Code
                     DataTable dtcompare = new DataTable();
                     Cursor = Cursors.WaitCursor;
@@ -352,6 +359,7 @@ namespace MachineDeptApp
                     txtcount.Text = count.ToString();
                     txtstockcard.Text = dtstock.Rows[0]["StockRemain"].ToString();
                     txtlabel.Text = labelNo.ToString("D4");
+                    loadedCode = input;
                     txtremainL.Focus();
                 }
 
@@ -360,6 +368,10 @@ namespace MachineDeptApp
         }
         private void BtnSave_Click(object sender, EventArgs e)
         {
+            if (!CodeIsLoaded())
+            {
+                return;
+            }
             Cursor = Cursors.WaitCursor;
             if (!string.IsNullOrWhiteSpace(txtrmname2.Text) &&
                 !string.IsNullOrWhiteSpace(txtremainL.Text) &&
@@ -867,8 +879,24 @@ namespace MachineDeptApp
             return true;
         }
 
+        //The name and Label No are read only when Enter is pressed in txtcode : a Code changed after that
+        //would be saved / printed with the name and Label No of the Code before it
+        //Returns false when Enter must be pressed first (message already shown)
+        private bool CodeIsLoaded()
+        {
+            if (loadedCode != "" && txtcode.Text.Trim() == loadedCode)
+            {
+                return true;
+            }
+            MessageBox.Show("សូមចុច Enter លើលេខកូដ ដើម្បីទាញឈ្មោះ និងលេខឡាប៊ែលជាមុនសិន !", "Alert", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            txtcode.Focus();
+            txtcode.SelectAll();
+            return false;
+        }
+
         private void ClearFields()
         {
+            loadedCode = "";
             txtname.Clear();
             txtremainw.Clear();
             txtbobinw.Clear();
