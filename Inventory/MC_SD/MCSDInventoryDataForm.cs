@@ -907,8 +907,13 @@ namespace MachineDeptApp.Inventory.MC_SD
             VerifyCounted = VerifyMatching = VerifyOver = VerifyMinus = 0;
             foreach (DataRow row in dtVerify.Rows)
             {
-                double diff = Math.Round(Convert.ToDouble(row["CountQty"]) - Convert.ToDouble(row["StockQty"]), 2);
+                //Only whole numbers are compared and shown : 260463.15 in stock = 260463 counted
+                double stock = WholeQty(row["StockQty"]);
+                double count = WholeQty(row["CountQty"]);
+                double diff = count - stock;
                 string result = InventoryRateTiles.ResultOf(diff);
+                row["StockQty"] = stock;
+                row["CountQty"] = count;
                 row["Diff"] = diff;
                 row["Result"] = result;
                 if (Convert.ToInt32(row["Counted"]) == 1)
@@ -931,6 +936,12 @@ namespace MachineDeptApp.Inventory.MC_SD
             }
             tilesVerify.ShowCounts(VerifyTotal, VerifyCounted, VerifyMatching, VerifyOver, VerifyMinus);
             ShowVerify();
+        }
+
+        //The Qty without what is after the '.' (rounded to 3 first : a float sum of 99.9999999 is 100, not 99)
+        private static double WholeQty(object Qty)
+        {
+            return Math.Truncate(Math.Round(Convert.ToDouble(Qty), 3));
         }
 
         //The Codes read by LoadVerify that pass the Result filter (cboResult / the tiles)
